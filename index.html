@@ -876,6 +876,196 @@
       text-underline-offset: 3px;
     }
 
+    /* Recognition & Reviews Section */
+    .recog-grid {
+      display: grid;
+      gap: 1.25rem;
+      margin-block-end: 1.75rem;
+    }
+
+    @media (min-width: 840px) {
+      .recog-grid {
+        grid-template-columns: 1.25fr 0.75fr;
+      }
+    }
+
+    .award-box {
+      padding: 1.5rem;
+      border-radius: var(--radius-lg);
+      background:
+        linear-gradient(135deg, rgba(195, 62, 21, 0.24), rgba(22, 25, 30, 0.96)),
+        var(--surface);
+      border: 2px solid var(--rust);
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .award-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-block-start: 0.35rem;
+    }
+
+    .award-poster {
+      margin: 0;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      aspect-ratio: 460 / 604;
+      background: var(--bg);
+    }
+
+    .award-poster img {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+    }
+
+    .rating-box {
+      padding: 1.5rem;
+      border-radius: var(--radius-lg);
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      gap: 0.8rem;
+      align-content: center;
+    }
+
+    .section--alt .rating-box {
+      background: var(--bg);
+    }
+
+    .rating-big {
+      display: flex;
+      align-items: baseline;
+      gap: 0.7rem;
+    }
+
+    .rating-score {
+      font-size: 2.8rem;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--rust-aa);
+    }
+
+    .rating-stars {
+      color: var(--rust-aa);
+      font-size: 1.15rem;
+      letter-spacing: 0.08em;
+    }
+
+    .topic-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .topic-chip {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--cream-muted);
+    }
+
+    .review-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-block-end: 1.25rem;
+    }
+
+    .filter-pill {
+      min-block-size: 38px;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--cream);
+      border: 1px solid var(--border-strong);
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-pill[aria-pressed="true"] {
+      background: var(--rust);
+      color: var(--cream);
+      border-color: var(--rust);
+    }
+
+    .review-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.8rem;
+      padding: 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .review-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .reviewer-name {
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .reviewer-meta {
+      font-size: 0.78rem;
+      color: var(--cream-muted);
+    }
+
+    .review-stars {
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: var(--rust-aa);
+      white-space: nowrap;
+    }
+
+    .review-quote {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--cream);
+    }
+
+    .owner-reply {
+      padding: 0.75rem 0.9rem;
+      background: var(--bg);
+      border-inline-start: 3px solid var(--rust-aa);
+      border-radius: 8px;
+      font-size: 0.83rem;
+      color: var(--cream-muted);
+    }
+
+    .owner-reply strong {
+      display: block;
+      color: var(--rust-aa);
+      margin-block-end: 0.2rem;
+    }
+
+    .price-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--rust-aa);
+    }
+
+    .menu-desc {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--cream-muted);
+    }
+
     /* Location & Hours */
     .two-col {
       display: grid;
@@ -982,6 +1172,7 @@
           <li><a href="#highlights">Highlights</a></li>
           <li><a href="#story">Our Story</a></li>
           <li><a href="#instagram">Instagram</a></li>
+          <li><a href="#reviews">Reviews</a></li>
           <li><a href="#location">Location &amp; Hours</a></li>
         </ul>
       </nav>
@@ -1001,6 +1192,7 @@
           <li><a href="#highlights">Highlights <span aria-hidden="true">→</span></a></li>
           <li><a href="#story">Our Story <span aria-hidden="true">→</span></a></li>
           <li><a href="#instagram">Instagram <span aria-hidden="true">→</span></a></li>
+          <li><a href="#reviews">Awards &amp; Reviews <span aria-hidden="true">→</span></a></li>
           <li><a href="#location">Location &amp; Hours <span aria-hidden="true">→</span></a></li>
         </ul>
       </nav>
@@ -1075,7 +1267,7 @@
             <div class="card-body">
               <span class="card-cat">Burgers</span>
               <h3 class="card-title">Smashed Cheeseburger</h3>
-              <p class="placeholder-note">[Price &amp; ingredient description placeholder · ₹400–₹1,200 range]</p>
+              <p class="placeholder-note">[Exact menu SKU &amp; price placeholder · OG Smash ₹485 / Cheap A$$ ₹345 on printed menu]</p>
             </div>
           </article>
 
@@ -1086,7 +1278,8 @@
             <div class="card-body">
               <span class="card-cat">Smokehouse</span>
               <h3 class="card-title">Brisket and Mac Cheese</h3>
-              <p class="placeholder-note">[Price &amp; ingredient description placeholder · ₹400–₹1,200 range]</p>
+              <span class="price-badge">Brisket Plate ₹940 · Mac &amp; Cheese ₹365</span>
+              <p class="menu-desc">200gm brisket with smoked honey mustard dip, BBQ sauce, house pickles &amp; 1 brioche slice; baked Mac &amp; Cheese (+₹230 brisket add-on).</p>
             </div>
           </article>
 
@@ -1096,8 +1289,9 @@
             </div>
             <div class="card-body">
               <span class="card-cat">Burgers</span>
-              <h3 class="card-title">Nashville Burger</h3>
-              <p class="placeholder-note">[Price &amp; ingredient description placeholder · ₹400–₹1,200 range]</p>
+              <h3 class="card-title">Nashville Fried Chicken Burger</h3>
+              <span class="price-badge">₹445</span>
+              <p class="menu-desc">Crispy Nashville fried chicken burger served with skinny slaw.</p>
             </div>
           </article>
 
@@ -1108,7 +1302,8 @@
             <div class="card-body">
               <span class="card-cat">Burgers</span>
               <h3 class="card-title">Truffle Mushroom Swiss Burger</h3>
-              <p class="placeholder-note">[Price &amp; ingredient description placeholder · ₹400–₹1,200 range]</p>
+              <span class="price-badge">₹645</span>
+              <p class="menu-desc">Double smash patties, cheese, SS special sauce, pickles, truffle mayo &amp; butter garlic mushrooms.</p>
             </div>
           </article>
 
@@ -1119,7 +1314,8 @@
             <div class="card-body">
               <span class="card-cat">Smokehouse</span>
               <h3 class="card-title">Loaded Brisket Fries and Drink</h3>
-              <p class="placeholder-note">[Price &amp; ingredient description placeholder · ₹400–₹1,200 range]</p>
+              <span class="price-badge">Pulled Brisket Animal Fries ₹495</span>
+              <p class="menu-desc">Crispy fries, peri peri mayo, onions &amp; jalapenos topped with pulled brisket. [Drink pairing price placeholder]</p>
             </div>
           </article>
 
@@ -1130,7 +1326,7 @@
             <div class="card-body">
               <span class="card-cat">Burgers</span>
               <h3 class="card-title">Smash Burger with Chili Pepper</h3>
-              <p class="placeholder-note">[Price &amp; ingredient description placeholder · ₹400–₹1,200 range]</p>
+              <p class="placeholder-note">[Exact menu SKU &amp; price placeholder · Chili Garlic Smash ₹575 beef / ₹585 lamb on printed menu]</p>
             </div>
           </article>
         </div>
@@ -1175,20 +1371,23 @@
         <div class="grid-3">
           <article class="highlight-card" data-reveal>
             <span class="highlight-num">01</span>
-            <h3 class="highlight-title">Smash Burgers</h3>
-            <p class="placeholder-note">[Highlight placeholder — confirm patty weight, grind blend, bun recipe &amp; sear notes before publishing.]</p>
+            <h3 class="highlight-title">Double Smash Patties</h3>
+            <p class="menu-desc">Double smash patties seared crisp with American cheese, pickles &amp; SS Special Sauce (OG Smash ₹485, Brisket Smash ₹795).</p>
+            <p class="placeholder-note">[Patty weight &amp; beef/lamb grind blend placeholder]</p>
           </article>
 
           <article class="highlight-card" data-reveal>
             <span class="highlight-num">02</span>
-            <h3 class="highlight-title">Smokehouse</h3>
-            <p class="placeholder-note">[Highlight placeholder — confirm smoker fuel, cook duration &amp; brisket cut details before publishing.]</p>
+            <h3 class="highlight-title">14-Hour Smoked Brisket &amp; Brioche</h3>
+            <p class="menu-desc">14-hour smoked brisket trays (₹940 serves 1 up to ₹4,995 serves 3–4) paired with house-made brioche buns.</p>
+            <p class="placeholder-note">[Smoker wood &amp; daily bake schedule placeholder]</p>
           </article>
 
           <article class="highlight-card" data-reveal>
             <span class="highlight-num">03</span>
-            <h3 class="highlight-title">Specialty Coffee</h3>
-            <p class="placeholder-note">[Highlight placeholder — confirm roaster, espresso machine &amp; signature cold-brew notes before publishing.]</p>
+            <h3 class="highlight-title">Specialty Coffee &amp; Shakes</h3>
+            <p class="menu-desc">Espresso bar (₹140–₹295), cold coffees (₹295–₹325), and thick shakes including Tiramisu &amp; Lotus Biscoff (₹375–₹395).</p>
+            <p class="placeholder-note">[Coffee bean origin &amp; roast profile placeholder]</p>
           </article>
         </div>
       </div>
@@ -1206,10 +1405,10 @@
           <p class="eyebrow">Our Story</p>
           <h2 class="section-title">Coimbatore’s Burger, Smoke &amp; Coffee Counter</h2>
           <p style="color:var(--cream-muted);margin-block:1rem;">
-            Located at 49, Nava India Rd in Avarampalayam, Smokesmash brings smash burgers, smokehouse brisket, and specialty coffee together under one roof every day from 12:00 PM to 10:30 PM.
+            Located at 49, Nava India Rd in Avarampalayam, Smokesmash pairs double smash burgers, 14-hour smoked brisket, and house-made brioche buns with specialty coffee every day from 12:00 PM to 10:30 PM — recognised at the Times Hospitality Icons Coimbatore 2026 awards.
           </p>
           <p class="placeholder-note">
-            [Our story placeholder — add verified founder story, kitchen inspiration &amp; sourcing details here. No unconfirmed claims added.]
+            [Founder story, kitchen origin &amp; sourcing details placeholder — confirm directly with the Smokesmash team.]
           </p>
         </div>
       </div>
@@ -1274,8 +1473,64 @@
       </div>
     </section>
 
+    <!-- 7B. RECOGNITION & GOOGLE REVIEWS -->
+    <section id="reviews" class="section">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="eyebrow">Verified Recognition &amp; Diners</p>
+            <h2 class="section-title">Awards &amp; Guest Reviews</h2>
+          </div>
+          <p class="section-sub">
+            Verified recognition and Google review excerpts from screenshots shared by Smokesmash.
+          </p>
+        </div>
+
+        <div class="recog-grid">
+          <article class="award-box" data-reveal>
+            <span class="fact-label">Times Hospitality Icons · Coimbatore 2026</span>
+            <h3 class="card-title" style="font-size:1.35rem;">Iconic Burger &amp; Brisket Joint — Best Burgers &amp; Brisket in Coimbatore</h3>
+            <p class="menu-desc">Awarded at the Times Hospitality Awards 2026 (shared via @smokesmash.in).</p>
+            <div class="award-gallery">
+              <figure class="award-poster">
+                <img src="images/award-plaque.webp" alt="Times Hospitality Icons Coimbatore 2026 plaque for Smoke Smash" width="460" height="604" loading="lazy">
+              </figure>
+              <figure class="award-poster">
+                <img src="images/award-stage.webp" alt="Smoke Smash team accepting Times Hospitality Icons Coimbatore 2026 plaque" width="460" height="604" loading="lazy">
+              </figure>
+            </div>
+          </article>
+
+          <aside class="rating-box" aria-label="Google Rating Summary" data-reveal>
+            <div class="rating-big">
+              <span class="rating-score">4.3</span>
+              <div>
+                <div class="rating-stars" aria-label="4.3 out of 5 stars">★★★★☆</div>
+                <div style="font-size:0.9rem;color:var(--cream-muted);font-weight:700;">158 Google reviews</div>
+              </div>
+            </div>
+            <div class="topic-chips" aria-label="Mentioned topics">
+              <span class="topic-chip">smash burgers · 17</span>
+              <span class="topic-chip">brisket · 18</span>
+              <span class="topic-chip">shakes · 8</span>
+              <span class="topic-chip">animal fries · 4</span>
+            </div>
+          </aside>
+        </div>
+
+        <div class="review-filters" role="group" aria-label="Filter guest reviews">
+          <button type="button" class="filter-pill" aria-pressed="true" data-rfilter="all">All (8)</button>
+          <button type="button" class="filter-pill" aria-pressed="false" data-rfilter="5">5 ★ Reviews</button>
+          <button type="button" class="filter-pill" aria-pressed="false" data-rfilter="4">4 ★ Reviews</button>
+          <button type="button" class="filter-pill" aria-pressed="false" data-rfilter="reply">With Owner Reply</button>
+        </div>
+
+        <div id="reviews-grid" class="grid-3"></div>
+      </div>
+    </section>
+
     <!-- 8. LOCATION, HOURS & FOOTER -->
-    <section id="location" class="section">
+    <section id="location" class="section section--alt">
       <div class="container">
         <div class="section-head" data-reveal>
           <div>
@@ -1334,22 +1589,35 @@
   <script>
     (() => {
       const ITEMS = [
-        { name: "Cheeseburger with Pickles and Chilli", cat: "burgers", img: "images/cheeseburger-with-pickles-and-chilli.webp", flag: "Flagged: halved cheeseburger shown; pickles/chilli not prominent from this angle." },
-        { name: "Chicken Truffle Mushroom Smash", cat: "burgers", img: "images/chicken-truffle-mushroom-smash.webp", flag: "Flagged: top-bun angle with side pickles/chilli; filling details unclear visually." },
-        { name: "Nashville Burger", cat: "burgers", img: "images/nashville-burger.webp", flag: "" },
-        { name: "Smash Burger with Chili Pepper", cat: "burgers", img: "images/smash-burger-with-chili-pepper.webp", flag: "" },
-        { name: "Smashed Cheeseburger", cat: "burgers", img: "images/smashed-cheeseburger.webp", flag: "" },
-        { name: "Truffle Mushroom Swiss Burger", cat: "burgers", img: "images/truffle-mushroom-swiss-burger.webp", flag: "" },
-        { name: "Brisket and Mac Cheese", cat: "smokehouse", img: "images/brisket-and-mac-cheese.webp", flag: "Flagged: table spread also shows burgers and loaded fries alongside brisket tray & mac." },
-        { name: "Loaded Brisket Fries and Drink", cat: "smokehouse", img: "images/loaded-brisket-fries-and-drink.webp", flag: "" },
-        { name: "Animal Fries Chicken", cat: "other", img: "images/animal-fries-chicken.webp", flag: "" },
-        { name: "Corn Ribs Side", cat: "other", img: "images/corn-ribs-side.webp", flag: "" },
-        { name: "Crispy Chicken Bombs", cat: "other", img: "images/crispy-chicken-bombs.webp", flag: "" },
-        { name: "French Toast", cat: "other", img: "images/french-toast.webp", flag: "" },
-        { name: "Popcorn Chicken", cat: "other", img: "images/popcorn-chicken.webp", flag: "Flagged: visually overlaps with Crispy Chicken Bombs photo." },
-        { name: "Slaw", cat: "other", img: "images/slaw.webp", flag: "" },
-        { name: "Tempura Oyster Mushrooms", cat: "other", img: "images/tempura-oyster-mushrooms.webp", flag: "" },
-        { name: "Tiramisu with Cocoa Dusting", cat: "other", img: "images/tiramisu-with-cocoa-dusting.webp", flag: "" }
+        { name: "Cheeseburger with Pickles and Chilli", cat: "burgers", img: "images/cheeseburger-with-pickles-and-chilli.webp", price: "", desc: "", flag: "Flagged: halved cheeseburger shown; exact menu SKU placeholder." },
+        { name: "Chicken Truffle Mushroom Smash", cat: "burgers", img: "images/chicken-truffle-mushroom-smash.webp", price: "", desc: "", flag: "Flagged: top-bun angle; chicken truffle variant not listed separately on MENU4 (placeholder)." },
+        { name: "Nashville Fried Chicken Burger", cat: "burgers", img: "images/nashville-burger.webp", price: "₹445", desc: "Nashville Fried Chicken with Skinny Slaw.", flag: "" },
+        { name: "Smash Burger with Chili Pepper", cat: "burgers", img: "images/smash-burger-with-chili-pepper.webp", price: "", desc: "", flag: "Flagged: Chili Garlic Smash is ₹575 (beef) / ₹585 (lamb) on printed menu (exact SKU placeholder)." },
+        { name: "Smashed Cheeseburger", cat: "burgers", img: "images/smashed-cheeseburger.webp", price: "", desc: "", flag: "Flagged: OG Smash is ₹485 / Cheap A$$ Burger is ₹345 on printed menu (exact SKU placeholder)." },
+        { name: "Truffle Mushroom Swiss Burger", cat: "burgers", img: "images/truffle-mushroom-swiss-burger.webp", price: "₹645", desc: "Double Smash patties, Cheese, SS Special Sauce, Pickles, Truffle mayo & Butter Garlic Mushrooms.", flag: "" },
+        { name: "Brisket and Mac Cheese", cat: "smokehouse", img: "images/brisket-and-mac-cheese.webp", price: "Brisket Plate ₹940 · Mac & Cheese ₹365", desc: "Brisket 200gm, Smoked Honey Mustard Dip, BBQ Sauce, House Pickles & 1 Brioche slice; Mac & Cheese (+₹230 brisket add-on).", flag: "Flagged: table spread also shows burgers & fries." },
+        { name: "Loaded Brisket Fries and Drink", cat: "smokehouse", img: "images/loaded-brisket-fries-and-drink.webp", price: "Pulled Brisket Animal Fries ₹495", desc: "Crispy fries, Peri Peri Mayo, Onions & Jalapenos with Pulled Brisket. [Drink price placeholder]", flag: "" },
+        { name: "Cold Coffee (OG / Salted Peanut Butter)", cat: "coffee", img: "images/cold-coffee.webp", price: "OG ₹295 · Salted Peanut Butter ₹325", desc: "Chilled specialty cold coffee from MENU8.webp.", flag: "" },
+        { name: "Hot Stuff — Specialty Coffee", cat: "coffee", img: "", price: "₹140 – ₹295", desc: "Espresso ₹140 · Doppio ₹160 · Cortado ₹190 · Cappuccino ₹210 · Cafe Latte ₹210 · Machiato ₹230 · Hot Chocolate ₹295.", flag: "Flagged: [Hot coffee photo placeholder]" },
+        { name: "Animal Fries — Pulled Chicken", cat: "other", img: "images/animal-fries-chicken.webp", price: "₹395", desc: "Crispy fries, Peri Peri Mayo, Onions & Jalapenos with Pulled Chicken.", flag: "" },
+        { name: "Corn Ribs", cat: "other", img: "images/corn-ribs-side.webp", price: "₹295", desc: "Smoked Corn Ribs tossed in a Butter garlic sauce & topped with House Chili Seasoning.", flag: "" },
+        { name: "Crispy Chicken Bombs", cat: "other", img: "images/crispy-chicken-bombs.webp", price: "₹395", desc: "Small plates crispy chicken bites.", flag: "" },
+        { name: "French Toast Brioche Bread", cat: "other", img: "images/french-toast.webp", price: "₹345", desc: "Maple Honey, Toasted Almonds with Ice Cream.", flag: "" },
+        { name: "Popcorn Chicken", cat: "other", img: "images/popcorn-chicken.webp", price: "", desc: "", flag: "Flagged: visually overlaps with Crispy Chicken Bombs photo (not listed separately on MENU4)." },
+        { name: "Skinny Slaw", cat: "other", img: "images/slaw.webp", price: "₹60", desc: "Listed under Extra! Extra! on MENU3.webp.", flag: "" },
+        { name: "Tempura Oyster Mushroom", cat: "other", img: "images/tempura-oyster-mushrooms.webp", price: "₹295", desc: "With Wasabi Mayo and Thai Chili Sauce.", flag: "" },
+        { name: "Tiramisu with Cocoa Dusting", cat: "other", img: "images/tiramisu-with-cocoa-dusting.webp", price: "", desc: "", flag: "Flagged: dessert cup shown; MENU8 lists Tiramisu ₹375 under Shake It Up! shakes (item price placeholder)." }
+      ];
+
+      const REVIEWS = [
+        { name: "Krishna S", meta: "Local Guide · ₹1,200–1,400 · a week ago", stars: 4, quote: "Had a really good experience here! The burgers were delicious, freshly prepared and absolutely worth trying. Loved the ambience and the overall vibe of the place.", reply: null },
+        { name: "Richard Dev", meta: "Local Guide · ₹600–800 · 2 weeks ago", stars: 4, quote: "Amazing smash burger I've ever had in Coimbatore. Great service too. Bit expensive on the other side though. But definitely worth a try.", reply: null },
+        { name: "surya pb", meta: "Local Guide · ₹800–1,000 · 3 months ago", stars: 5, quote: "Went to Smoke Smash for dinner and tried their Nalli Lamb Burger — this was honestly SO good!", reply: "We're really glad you loved the Nalli Lamb Burger and enjoyed the ambience. We truly appreciate the honest feedback on the OG Chicken Smash, portions and pricing — we'll definitely take it into consideration." },
+        { name: "vishnu v nair", meta: "Local Guide · Dine in · 3 weeks ago", stars: 5, quote: "Food is good good. Well cooked brisket. Soft and tender meat.", reply: null },
+        { name: "Smita Mohan", meta: "Local Guide · 3 months ago", stars: 5, quote: "Found a new spot for some seriously juicy burgers and delicious beef brisket!", reply: "We're glad you enjoyed the burgers, brisket, ambience and the overall experience. Really appreciate the support, and we're excited to bring you more as we expand our menu!" },
+        { name: "Madusudhanan Ashokkumar", meta: "Local Guide · Dine in · ₹600–800 · 2 months ago", stars: 4, quote: "I've had one of the best beef burgers and steaks. Slow cooked up to 14 hours and their burgers were made in house. Ordered their brisket plate and OG smash burger which comes with 2 patties.", reply: null },
+        { name: "Christie Jerin Kumar R", meta: "Local Guide · Dine in · ₹800–1,000 · 2 months ago", stars: 4, quote: "The smash burgers are a must try at this place indeed. The Animal fries were really good too! (Noted brisket could use dedicated dry seasoning.)", reply: "Thank you for visiting us again and for the detailed feedback! We're so glad you enjoyed the Nashville Chicken Burger, Brisket Smash, Animal Fries, and Biscoff Milkshake." },
+        { name: "Santhosh Kumar", meta: "Local Guide · ₹1,000–1,200 · 2 months ago", stars: 4, quote: "The new burger joint in cbe which is worth visiting. Beef dishes here are quite good and have neat and clean ambience with ample parking space. (Food: 4/5 | Service: 4/5 | Atmosphere: 4/5 · Valet parking)", reply: null }
       ];
 
       // 1. Full-screen mobile menu dialog
@@ -1401,46 +1669,23 @@
       }
 
       function renderMenu(cat) {
-        if (cat === "coffee") {
-          grid.innerHTML = `
-            <article class="card">
-              <div class="card-body">
-                <span class="card-cat">Coffee</span>
-                <h3 class="card-title">Specialty Coffee</h3>
-                <p class="placeholder-note">[No labelled coffee photos were attached. Coffee item names, prices (₹400–₹1,200 overall range) &amp; roast descriptions placeholder.]</p>
-              </div>
-            </article>`;
-          return;
-        }
-
         const list = cat === "all" ? ITEMS : ITEMS.filter(i => i.cat === cat);
-        const cards = list.map(i => `
+        grid.innerHTML = list.map(i => `
           <article class="card">
-            <div class="card-media zoom-frame">
-              <img src="${esc(i.img)}" alt="${esc(i.name)}" loading="lazy">
-            </div>
+            ${i.img ? `
+              <div class="card-media zoom-frame">
+                <img src="${esc(i.img)}" alt="${esc(i.name)}" loading="lazy">
+              </div>
+            ` : ""}
             <div class="card-body">
               <span class="card-cat">${esc(i.cat)}</span>
               <h3 class="card-title">${esc(i.name)}</h3>
-              <p class="placeholder-note">[Price &amp; ingredients placeholder · ₹400–₹1,200 range]</p>
+              ${i.price ? `<span class="price-badge">${esc(i.price)}</span>` : ""}
+              ${i.desc ? `<p class="menu-desc">${esc(i.desc)}</p>` : `<p class="placeholder-note">[Price &amp; ingredient description placeholder · ₹400–₹1,200 range]</p>`}
               ${i.flag ? `<p class="flag-note">${esc(i.flag)}</p>` : ""}
             </div>
           </article>
-        `);
-
-        if (cat === "all") {
-          cards.push(`
-            <article class="card">
-              <div class="card-body">
-                <span class="card-cat">Coffee</span>
-                <h3 class="card-title">Specialty Coffee</h3>
-                <p class="placeholder-note">[No labelled coffee photos attached — menu items &amp; prices placeholder.]</p>
-              </div>
-            </article>
-          `);
-        }
-
-        grid.innerHTML = cards.join("");
+        `).join("");
       }
 
       function selectTab(tab) {
@@ -1471,6 +1716,48 @@
       });
 
       renderMenu("all");
+
+      // 3B. Reviews rendering & filtering
+      const reviewsGrid = document.getElementById("reviews-grid");
+      const filterBtns = Array.from(document.querySelectorAll("[data-rfilter]"));
+      let activeRFilter = "all";
+
+      function renderReviews() {
+        const list = REVIEWS.filter(r => {
+          if (activeRFilter === "5") return r.stars === 5;
+          if (activeRFilter === "4") return r.stars === 4;
+          if (activeRFilter === "reply") return Boolean(r.reply);
+          return true;
+        });
+
+        reviewsGrid.innerHTML = list.map(r => `
+          <article class="review-card">
+            <div class="review-head">
+              <div>
+                <div class="reviewer-name">${esc(r.name)}</div>
+                <div class="reviewer-meta">${esc(r.meta)}</div>
+              </div>
+              <div class="review-stars" aria-label="${r.stars} out of 5 stars">${"★".repeat(r.stars)}${r.stars < 5 ? "☆" : ""} ${r.stars}/5</div>
+            </div>
+            <p class="review-quote">“${esc(r.quote)}”</p>
+            ${r.reply ? `
+              <div class="owner-reply">
+                <strong>Smoke Smash (Owner)</strong>
+                ${esc(r.reply)}
+              </div>
+            ` : ""}
+          </article>
+        `).join("");
+      }
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeRFilter = btn.dataset.rfilter;
+          filterBtns.forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+          renderReviews();
+        });
+      });
+      renderReviews();
 
       // 4. Gentle fade-and-rise on scroll (once per element; safe if JS fails)
       const revealEls = document.querySelectorAll("[data-reveal]");
