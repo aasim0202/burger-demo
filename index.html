@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Smokesmash Coimbatore | Smash Burgers, Smokehouse &amp; Specialty Coffee</title>
+  <style>
+    :root {
+      --rust: #C33E15;
+      --rust-aa: #E05A2B;
+      --cream: #F9F8E3;
+      --cream-muted: #D9D7BE;
+      --bg: #16191E;
+      --surface: #1E2229;
+      --surface-alt: #252A33;
+      --border: rgba(249, 248, 227, 0.16);
+      --border-strong: rgba(249, 248, 227, 0.34);
+      --radius: 14px;
+      --radius-lg: 22px;
+      --max-w: 1180px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--cream);
+    }
+
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 1rem;
+      line-height: 1.55;
+      background-color: var(--bg);
+      color: var(--cream);
+      overflow-x: clip;
+    }
+
+    img {
+      display: block;
+      max-inline-size: 100%;
+      block-size: auto;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    :where(a:any-link, button):focus-visible {
+      outline: 3px solid var(--rust-aa);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: fixed;
+      inset-block-start: -100px;
+      inset-inline-start: 1rem;
+      z-index: 200;
+      background: var(--rust);
+      color: var(--cream);
+      font-weight: 800;
+      padding: 0.7rem 1.2rem;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      inset-block-start: 1rem;
+    }
+
+    .container {
+      inline-size: min(100% - 2rem, var(--max-w));
+      margin-inline: auto;
+    }
+
+    /* Unofficial Demo Banner */
+    .demo-banner {
+      background: var(--rust);
+      color: var(--cream);
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.88rem;
+      letter-spacing: 0.03em;
+      padding: 0.5rem 1rem;
+      border-block-end: 1px solid rgba(249, 248, 227, 0.25);
+    }
+
+    /* Subtle Flame Motion, Scroll Reveal & Hover Zoom */
+    @keyframes flame-pulse {
+      0%, 100% {
+        transform: translateY(0) scale(1);
+        opacity: 0.6;
+      }
+      50% {
+        transform: translateY(-6px) scale(1.04);
+        opacity: 0.92;
+      }
+    }
+
+    @keyframes ticker-scroll {
+      from {
+        transform: translateX(0);
+      }
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    .flame-aura {
+      position: absolute;
+      inset: -14%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(195, 62, 21, 0.42) 0%, transparent 68%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .flame-aura {
+        animation: flame-pulse 4.4s ease-in-out infinite;
+      }
+      .reveal-ready [data-reveal] {
+        opacity: 0;
+        transform: translateY(18px);
+        transition: opacity 420ms ease, transform 420ms ease;
+      }
+      .reveal-ready [data-reveal].is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .zoom-frame img {
+        transition: transform 380ms ease;
+      }
+      .zoom-frame:hover img {
+        transform: scale(1.045);
+      }
+      .ticker-track {
+        animation: ticker-scroll 34s linear infinite;
+      }
+      .ticker-track.is-paused {
+        animation-play-state: paused;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .ticker-track {
+        animation: none !important;
+      }
+    }
+
+    /* Header & Full-Screen Mobile Menu */
+    .site-header {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 50;
+      background: rgba(22, 25, 30, 0.94);
+      backdrop-filter: blur(10px);
+      border-block-end: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-block: 0.7rem;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-decoration: none;
+    }
+
+    .brand-link img {
+      inline-size: 44px;
+      block-size: 44px;
+      border-radius: 50%;
+    }
+
+    .brand-wordmark {
+      font-weight: 900;
+      font-size: 1.15rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 1.05;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--rust-aa);
+    }
+
+    .nav-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-inline-size: 44px;
+      min-block-size: 44px;
+      padding: 0.45rem 0.95rem;
+      background: var(--surface);
+      color: var(--cream);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      font: inherit;
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .desktop-nav {
+      display: none;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .nav-list a {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 40px;
+      padding: 0.4rem 0.75rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .nav-list a:hover {
+      background: var(--surface-alt);
+      color: var(--rust-aa);
+    }
+
+    @media (min-width: 900px) {
+      .nav-toggle {
+        display: none;
+      }
+      .desktop-nav {
+        display: block;
+      }
+    }
+
+    /* Native Full-Screen Mobile Menu Dialog */
+    .mobile-dialog {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      inline-size: 100%;
+      block-size: 100%;
+      max-inline-size: 100%;
+      max-block-size: 100%;
+      background: var(--bg);
+      color: var(--cream);
+    }
+
+    .mobile-dialog::backdrop {
+      background: rgba(22, 25, 30, 0.96);
+    }
+
+    .mobile-dialog-inner {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-block-size: 100dvh;
+      padding: 1.25rem 1.5rem 2rem;
+    }
+
+    .mobile-dialog-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .mobile-close {
+      min-inline-size: 44px;
+      min-block-size: 44px;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      background: var(--rust);
+      color: var(--cream);
+      border: 0;
+      font: inherit;
+      font-weight: 800;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+    }
+
+    .mobile-nav-list {
+      list-style: none;
+      margin: 2rem 0;
+      padding: 0;
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .mobile-nav-list a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.65rem 0;
+      font-size: clamp(1.65rem, 6vw, 2.35rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      border-block-end: 1px solid var(--border);
+    }
+
+    .mobile-nav-list a:hover {
+      color: var(--rust-aa);
+    }
+
+    .mobile-meta {
+      color: var(--cream-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-block-size: 48px;
+      padding: 0.75rem 1.45rem;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn--rust {
+      background: var(--rust);
+      color: var(--cream);
+    }
+
+    .btn--rust:hover {
+      background: #A9330F;
+    }
+
+    .btn--outline {
+      background: transparent;
+      color: var(--cream);
+      border-color: var(--cream);
+    }
+
+    .btn--outline:hover {
+      background: var(--surface-alt);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      padding-block: 2.5rem 3.25rem;
+      background:
+        radial-gradient(circle at 82% 22%, rgba(195, 62, 21, 0.2), transparent 50%),
+        var(--bg);
+    }
+
+    .hero-grid {
+      display: grid;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .hero {
+        padding-block: 3.75rem 4.25rem;
+      }
+      .hero-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+      }
+    }
+
+    .hero-kicker {
+      margin: 0 0 0.75rem;
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--rust-aa);
+    }
+
+    .hero-title {
+      margin: 0;
+      font-weight: 900;
+      font-size: clamp(2.65rem, 1.35rem + 5.2vw, 4.9rem);
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+    }
+
+    .hero-title span {
+      display: block;
+      color: var(--rust-aa);
+    }
+
+    .hero-copy {
+      margin: 1rem 0 1.6rem;
+      max-inline-size: 48ch;
+      color: var(--cream-muted);
+      font-size: 1.05rem;
+    }
+
+    .hero-figure {
+      margin: 0;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 2px solid var(--border-strong);
+      background: var(--surface);
+      aspect-ratio: 4 / 3;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .hero-figure img {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+    }
+
+    /* Ticker Band */
+    .ticker-band {
+      background: var(--rust);
+      color: var(--cream);
+      border-block: 1px solid rgba(249, 248, 227, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding-inline: 1rem;
+    }
+
+    .ticker-viewport {
+      flex: 1;
+      overflow: hidden;
+      padding-block: 0.8rem;
+    }
+
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      gap: 2rem;
+      font-weight: 900;
+      font-size: clamp(0.95rem, 2.2vw, 1.15rem);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .ticker-pause {
+      flex-shrink: 0;
+      min-block-size: 36px;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: var(--bg);
+      color: var(--cream);
+      border: 1px solid rgba(249, 248, 227, 0.45);
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    /* Sections */
+    .section {
+      padding-block: 3.5rem;
+    }
+
+    .section--alt {
+      background: var(--surface);
+      border-block: 1px solid var(--border);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-block-end: 2rem;
+    }
+
+    .eyebrow {
+      margin: 0 0 0.3rem;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--rust-aa);
+    }
+
+    .section-title {
+      margin: 0;
+      font-weight: 900;
+      font-size: clamp(1.9rem, 1.2rem + 2.5vw, 3rem);
+      line-height: 1;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+    }
+
+    .section-sub {
+      margin: 0;
+      max-inline-size: 48ch;
+      color: var(--cream-muted);
+      font-size: 0.96rem;
+    }
+
+    /* Cards & Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .section--alt .card {
+      background: var(--bg);
+    }
+
+    .card-media {
+      aspect-ratio: 4 / 3;
+      background: var(--surface-alt);
+      overflow: hidden;
+    }
+
+    .card-media img {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      flex: 1;
+    }
+
+    .card-cat {
+      align-self: flex-start;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: var(--rust);
+      color: var(--cream);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .placeholder-note {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--cream-muted);
+      padding: 0.45rem 0.6rem;
+      border-radius: 8px;
+      background: rgba(249, 248, 227, 0.04);
+      border: 1px dashed var(--border-strong);
+    }
+
+    .flag-note {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--rust-aa);
+      font-weight: 600;
+    }
+
+    /* Menu Category Tabs */
+    .tablist {
+      display: flex;
+      gap: 0.4rem;
+      overflow-x: auto;
+      scroll-snap-type: inline proximity;
+      padding-block-end: 0.35rem;
+      margin-block-end: 1.5rem;
+      border-block-end: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      position: relative;
+      flex: none;
+      scroll-snap-align: start;
+      min-block-size: 44px;
+      padding: 0.55rem 1rem;
+      background: transparent;
+      color: var(--cream-muted);
+      border: 0;
+      font: inherit;
+      font-weight: 800;
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .tab-btn:hover {
+      color: var(--cream);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      color: var(--rust-aa);
+    }
+
+    .tab-btn[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0.35rem;
+      inset-block-end: -1px;
+      border-block-end: 3px solid var(--rust-aa);
+    }
+
+    /* 3 Numbered Highlights */
+    .highlight-card {
+      padding: 1.65rem;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      display: grid;
+      gap: 0.7rem;
+      align-content: start;
+    }
+
+    .highlight-num {
+      font-size: 2.35rem;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--rust-aa);
+    }
+
+    .highlight-title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    /* Our Story */
+    .story-grid {
+      display: grid;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    @media (min-width: 820px) {
+      .story-grid {
+        grid-template-columns: 0.45fr 1fr;
+        gap: 3rem;
+      }
+    }
+
+    .story-emblem {
+      position: relative;
+      inline-size: min(240px, 62vw);
+      aspect-ratio: 1;
+      margin-inline: auto;
+      display: grid;
+      place-items: center;
+    }
+
+    .story-emblem img {
+      position: relative;
+      z-index: 1;
+      inline-size: 100%;
+      block-size: 100%;
+    }
+
+    /* Instagram Embeds */
+    .ig-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .ig-slot {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      min-block-size: 220px;
+      display: grid;
+      place-items: center;
+    }
+
+    .ig-slot blockquote.instagram-media {
+      margin: 0 auto !important;
+      inline-size: 100% !important;
+      max-inline-size: 540px !important;
+      background: var(--surface) !important;
+      border: 1px solid var(--border-strong) !important;
+      border-radius: 12px !important;
+      padding: 1.25rem !important;
+      color: var(--cream) !important;
+    }
+
+    .ig-fallback-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-weight: 800;
+      color: var(--cream);
+      text-underline-offset: 4px;
+    }
+
+    /* Location & Hours */
+    .two-col {
+      display: grid;
+      gap: 1.75rem;
+    }
+
+    @media (min-width: 820px) {
+      .two-col {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+      }
+    }
+
+    .info-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .info-item {
+      padding-block-end: 0.85rem;
+      border-block-end: 1px solid var(--border);
+    }
+
+    .info-item:last-child {
+      border-block-end: 0;
+      padding-block-end: 0;
+    }
+
+    .fact-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--rust-aa);
+    }
+
+    .fact-val {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .map-frame {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 2px solid var(--border-strong);
+      aspect-ratio: 16 / 10;
+      background: var(--surface);
+    }
+
+    .map-frame iframe {
+      display: block;
+      inline-size: 100%;
+      block-size: 100%;
+      border: 0;
+    }
+
+    .site-footer {
+      border-block-start: 1px solid var(--border);
+      background: var(--surface);
+      padding-block: 1.85rem;
+      font-size: 0.9rem;
+      color: var(--cream-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <div class="demo-banner" role="note">
+    Unofficial demo concept. Not affiliated with Smokesmash.
+  </div>
+
+  <!-- 1. HEADER WITH FULL-SCREEN MOBILE MENU -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand-link">
+        <img src="images/logo.png" alt="Smokesmash — Smash Burgers, Smokehouse, Specialty Coffee" width="44" height="44">
+        <span>
+          <span class="brand-wordmark">Smokesmash</span>
+          <span class="brand-sub">Coimbatore · Demo</span>
+        </span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="open-menu-btn" aria-haspopup="dialog" aria-controls="mobile-menu">
+        Menu
+      </button>
+
+      <nav class="desktop-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="#signatures">Signatures</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#highlights">Highlights</a></li>
+          <li><a href="#story">Our Story</a></li>
+          <li><a href="#instagram">Instagram</a></li>
+          <li><a href="#location">Location &amp; Hours</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <dialog id="mobile-menu" class="mobile-dialog" aria-labelledby="mobile-menu-title" closedby="any">
+    <div class="mobile-dialog-inner">
+      <div class="mobile-dialog-top">
+        <span id="mobile-menu-title" class="brand-wordmark">Smokesmash</span>
+        <button type="button" class="mobile-close" id="close-menu-btn">Close</button>
+      </div>
+      <nav aria-label="Mobile">
+        <ul class="mobile-nav-list">
+          <li><a href="#signatures">Signature Items <span aria-hidden="true">→</span></a></li>
+          <li><a href="#menu">Full Menu <span aria-hidden="true">→</span></a></li>
+          <li><a href="#highlights">Highlights <span aria-hidden="true">→</span></a></li>
+          <li><a href="#story">Our Story <span aria-hidden="true">→</span></a></li>
+          <li><a href="#instagram">Instagram <span aria-hidden="true">→</span></a></li>
+          <li><a href="#location">Location &amp; Hours <span aria-hidden="true">→</span></a></li>
+        </ul>
+      </nav>
+      <div class="mobile-meta">
+        49, Nava India Rd, Avarampalayam, Coimbatore · 12:00 PM – 10:30 PM · 6385294466
+      </div>
+    </div>
+  </dialog>
+
+  <main id="main" tabindex="-1">
+    <!-- 2. HERO -->
+    <section id="hero" class="hero">
+      <div class="container hero-grid">
+        <div data-reveal>
+          <p class="hero-kicker">Smash Burgers • Smokehouse • Specialty Coffee</p>
+          <h1 class="hero-title">
+            Smokesmash
+            <span>Coimbatore</span>
+          </h1>
+          <p class="hero-copy">
+            Smash burgers, smokehouse plates, and specialty coffee on Nava India Road, Avarampalayam. Open daily 12:00 PM – 10:30 PM. Typical spend ₹400–₹1,200.
+          </p>
+          <div class="btn-row">
+            <a href="#menu" class="btn btn--rust">See menu</a>
+            <a href="#location" class="btn btn--outline">Find us</a>
+          </div>
+        </div>
+
+        <figure class="hero-figure zoom-frame" data-reveal>
+          <img
+            src="images/smashed-cheeseburger.webp"
+            alt="Smashed Cheeseburger cross-section from Smokesmash"
+            width="800"
+            height="600"
+            fetchpriority="high"
+          >
+        </figure>
+      </div>
+    </section>
+
+    <!-- 3. TICKER -->
+    <div class="ticker-band" aria-label="Brand ticker">
+      <div class="ticker-viewport">
+        <div class="ticker-track" id="ticker-track">
+          <span>Smash Burgers • Smokehouse • Specialty Coffee •</span>
+          <span aria-hidden="true">Smash Burgers • Smokehouse • Specialty Coffee •</span>
+          <span aria-hidden="true">Smash Burgers • Smokehouse • Specialty Coffee •</span>
+          <span aria-hidden="true">Smash Burgers • Smokehouse • Specialty Coffee •</span>
+        </div>
+      </div>
+      <button type="button" class="ticker-pause" id="ticker-toggle">Pause</button>
+    </div>
+
+    <!-- 4A. SIX SIGNATURE ITEMS -->
+    <section id="signatures" class="section section--alt">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="eyebrow">Signature Lineup</p>
+            <h2 class="section-title">Six Signature Items</h2>
+          </div>
+          <p class="section-sub">
+            Taken from attached labelled photos. Individual prices and ingredient notes use placeholders (₹400–₹1,200 range).
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card" data-reveal>
+            <div class="card-media zoom-frame">
+              <img src="images/smashed-cheeseburger.webp" alt="Smashed Cheeseburger" loading="lazy">
+            </div>
+            <div class="card-body">
+              <span class="card-cat">Burgers</span>
+              <h3 class="card-title">Smashed Cheeseburger</h3>
+              <p class="placeholder-note">[Price &amp; ingredient description placeholder · ₹400–₹1,200 range]</p>
+            </div>
+          </article>
+
+          <article class="card" data-reveal>
+            <div class="card-media zoom-frame">
+              <img src="images/brisket-and-mac-cheese.webp" alt="Brisket and Mac Cheese" loading="lazy">
+            </div>
+            <div class="card-body">
+              <span class="card-cat">Smokehouse</span>
+              <h3 class="card-title">Brisket and Mac Cheese</h3>
+              <p class="placeholder-note">[Price &amp; ingredient description placeholder · ₹400–₹1,200 range]</p>
+            </div>
+          </article>
+
+          <article class="card" data-reveal>
+            <div class="card-media zoom-frame">
+              <img src="images/nashville-burger.webp" alt="Nashville Burger" loading="lazy">
+            </div>
+            <div class="card-body">
+              <span class="card-cat">Burgers</span>
+              <h3 class="card-title">Nashville Burger</h3>
+              <p class="placeholder-note">[Price &amp; ingredient description placeholder · ₹400–₹1,200 range]</p>
+            </div>
+          </article>
+
+          <article class="card" data-reveal>
+            <div class="card-media zoom-frame">
+              <img src="images/truffle-mushroom-swiss-burger.webp" alt="Truffle Mushroom Swiss Burger" loading="lazy">
+            </div>
+            <div class="card-body">
+              <span class="card-cat">Burgers</span>
+              <h3 class="card-title">Truffle Mushroom Swiss Burger</h3>
+              <p class="placeholder-note">[Price &amp; ingredient description placeholder · ₹400–₹1,200 range]</p>
+            </div>
+          </article>
+
+          <article class="card" data-reveal>
+            <div class="card-media zoom-frame">
+              <img src="images/loaded-brisket-fries-and-drink.webp" alt="Loaded Brisket Fries and Drink" loading="lazy">
+            </div>
+            <div class="card-body">
+              <span class="card-cat">Smokehouse</span>
+              <h3 class="card-title">Loaded Brisket Fries and Drink</h3>
+              <p class="placeholder-note">[Price &amp; ingredient description placeholder · ₹400–₹1,200 range]</p>
+            </div>
+          </article>
+
+          <article class="card" data-reveal>
+            <div class="card-media zoom-frame">
+              <img src="images/smash-burger-with-chili-pepper.webp" alt="Smash Burger with Chili Pepper" loading="lazy">
+            </div>
+            <div class="card-body">
+              <span class="card-cat">Burgers</span>
+              <h3 class="card-title">Smash Burger with Chili Pepper</h3>
+              <p class="placeholder-note">[Price &amp; ingredient description placeholder · ₹400–₹1,200 range]</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4B. FULL MENU WITH CATEGORY FILTERS -->
+    <section id="menu" class="section">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="eyebrow">Full Lineup</p>
+            <h2 class="section-title">Menu</h2>
+          </div>
+          <p class="section-sub">
+            Filter by category. Overall price range ₹400–₹1,200; individual prices and ingredients use placeholders.
+          </p>
+        </div>
+
+        <div class="tablist" role="tablist" aria-label="Menu categories" id="menu-tabs">
+          <button type="button" role="tab" id="tab-all" aria-selected="true" data-cat="all" tabindex="0" class="tab-btn">All</button>
+          <button type="button" role="tab" id="tab-burgers" aria-selected="false" data-cat="burgers" tabindex="-1" class="tab-btn">Burgers</button>
+          <button type="button" role="tab" id="tab-smokehouse" aria-selected="false" data-cat="smokehouse" tabindex="-1" class="tab-btn">Smokehouse</button>
+          <button type="button" role="tab" id="tab-coffee" aria-selected="false" data-cat="coffee" tabindex="-1" class="tab-btn">Coffee</button>
+          <button type="button" role="tab" id="tab-other" aria-selected="false" data-cat="other" tabindex="-1" class="tab-btn">Other</button>
+        </div>
+
+        <div id="menu-grid" class="grid-3" role="tabpanel" aria-labelledby="tab-all"></div>
+      </div>
+    </section>
+
+    <!-- 5. THREE NUMBERED HIGHLIGHTS -->
+    <section id="highlights" class="section section--alt">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="eyebrow">Three Pillars</p>
+            <h2 class="section-title">What Defines the Kitchen</h2>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <article class="highlight-card" data-reveal>
+            <span class="highlight-num">01</span>
+            <h3 class="highlight-title">Smash Burgers</h3>
+            <p class="placeholder-note">[Highlight placeholder — confirm patty weight, grind blend, bun recipe &amp; sear notes before publishing.]</p>
+          </article>
+
+          <article class="highlight-card" data-reveal>
+            <span class="highlight-num">02</span>
+            <h3 class="highlight-title">Smokehouse</h3>
+            <p class="placeholder-note">[Highlight placeholder — confirm smoker fuel, cook duration &amp; brisket cut details before publishing.]</p>
+          </article>
+
+          <article class="highlight-card" data-reveal>
+            <span class="highlight-num">03</span>
+            <h3 class="highlight-title">Specialty Coffee</h3>
+            <p class="placeholder-note">[Highlight placeholder — confirm roaster, espresso machine &amp; signature cold-brew notes before publishing.]</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. OUR STORY -->
+    <section id="story" class="section">
+      <div class="container story-grid">
+        <div class="story-emblem" data-reveal>
+          <div class="flame-aura" aria-hidden="true"></div>
+          <img src="images/logo.png" alt="Smokesmash emblem — Smash Burgers, Smokehouse, Specialty Coffee" width="240" height="240" loading="lazy">
+        </div>
+
+        <div data-reveal>
+          <p class="eyebrow">Our Story</p>
+          <h2 class="section-title">Coimbatore’s Burger, Smoke &amp; Coffee Counter</h2>
+          <p style="color:var(--cream-muted);margin-block:1rem;">
+            Located at 49, Nava India Rd in Avarampalayam, Smokesmash brings smash burgers, smokehouse brisket, and specialty coffee together under one roof every day from 12:00 PM to 10:30 PM.
+          </p>
+          <p class="placeholder-note">
+            [Our story placeholder — add verified founder story, kitchen inspiration &amp; sourcing details here. No unconfirmed claims added.]
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. INSTAGRAM -->
+    <section id="instagram" class="section section--alt">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="eyebrow">@smokesmash.in</p>
+            <h2 class="section-title">From our Instagram</h2>
+          </div>
+          <a href="http://instagram.com/smokesmash.in" target="_blank" rel="noopener noreferrer" class="btn btn--rust">
+            Follow us ↗
+          </a>
+        </div>
+
+        <div class="ig-grid">
+          <div class="ig-slot" data-reveal>
+            <blockquote
+              class="instagram-media"
+              data-instgrm-permalink="https://www.instagram.com/reel/DcoJy7IBT_E/?utm_source=ig_embed"
+              data-instgrm-version="14"
+            >
+              <a class="ig-fallback-link" href="https://www.instagram.com/reel/DcoJy7IBT_E/" target="_blank" rel="noopener noreferrer">
+                View Reel 1 on Instagram (@smokesmash.in) ↗
+              </a>
+            </blockquote>
+          </div>
+
+          <div class="ig-slot" data-reveal>
+            <blockquote
+              class="instagram-media"
+              data-instgrm-permalink="https://www.instagram.com/reel/Dd3tzHMTHIt/?utm_source=ig_embed"
+              data-instgrm-version="14"
+            >
+              <a class="ig-fallback-link" href="https://www.instagram.com/reel/Dd3tzHMTHIt/" target="_blank" rel="noopener noreferrer">
+                View Reel 2 on Instagram (@smokesmash.in) ↗
+              </a>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. LOCATION, HOURS & FOOTER -->
+    <section id="location" class="section">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="eyebrow">Visit Us</p>
+            <h2 class="section-title">Location &amp; Hours</h2>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="info-panel" data-reveal>
+            <div class="info-item">
+              <span class="fact-label">Address</span>
+              <div class="fact-val">49, Nava India Rd, Avarampalayam, Coimbatore, Tamil Nadu 641037</div>
+            </div>
+            <div class="info-item">
+              <span class="fact-label">Hours</span>
+              <div class="fact-val">12:00 PM – 10:30 PM</div>
+            </div>
+            <div class="info-item">
+              <span class="fact-label">Phone</span>
+              <div class="fact-val"><a href="tel:6385294466">6385294466</a></div>
+            </div>
+            <div class="info-item">
+              <span class="fact-label">Price Range</span>
+              <div class="fact-val">₹400 – ₹1,200</div>
+            </div>
+            <div class="info-item">
+              <span class="fact-label">Links</span>
+              <div class="btn-row" style="margin-block-start:0.5rem;">
+                <a href="https://share.google/ChCHTxM7MtKofoNg2" target="_blank" rel="noopener noreferrer" class="btn btn--rust">Google Maps ↗</a>
+                <a href="http://instagram.com/smokesmash.in" target="_blank" rel="noopener noreferrer" class="btn btn--outline">Follow us</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="map-frame" data-reveal>
+            <iframe
+              title="Smokesmash Coimbatore on Google Maps"
+              src="https://maps.google.com/maps?q=49,+Nava+India+Rd,+Avarampalayam,+Coimbatore,+Tamil+Nadu+641037&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <strong>Unofficial demo concept. Not affiliated with Smokesmash.</strong>
+      <span>49, Nava India Rd, Avarampalayam, Coimbatore · 12:00 PM – 10:30 PM · 6385294466</span>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const ITEMS = [
+        { name: "Cheeseburger with Pickles and Chilli", cat: "burgers", img: "images/cheeseburger-with-pickles-and-chilli.webp", flag: "Flagged: halved cheeseburger shown; pickles/chilli not prominent from this angle." },
+        { name: "Chicken Truffle Mushroom Smash", cat: "burgers", img: "images/chicken-truffle-mushroom-smash.webp", flag: "Flagged: top-bun angle with side pickles/chilli; filling details unclear visually." },
+        { name: "Nashville Burger", cat: "burgers", img: "images/nashville-burger.webp", flag: "" },
+        { name: "Smash Burger with Chili Pepper", cat: "burgers", img: "images/smash-burger-with-chili-pepper.webp", flag: "" },
+        { name: "Smashed Cheeseburger", cat: "burgers", img: "images/smashed-cheeseburger.webp", flag: "" },
+        { name: "Truffle Mushroom Swiss Burger", cat: "burgers", img: "images/truffle-mushroom-swiss-burger.webp", flag: "" },
+        { name: "Brisket and Mac Cheese", cat: "smokehouse", img: "images/brisket-and-mac-cheese.webp", flag: "Flagged: table spread also shows burgers and loaded fries alongside brisket tray & mac." },
+        { name: "Loaded Brisket Fries and Drink", cat: "smokehouse", img: "images/loaded-brisket-fries-and-drink.webp", flag: "" },
+        { name: "Animal Fries Chicken", cat: "other", img: "images/animal-fries-chicken.webp", flag: "" },
+        { name: "Corn Ribs Side", cat: "other", img: "images/corn-ribs-side.webp", flag: "" },
+        { name: "Crispy Chicken Bombs", cat: "other", img: "images/crispy-chicken-bombs.webp", flag: "" },
+        { name: "French Toast", cat: "other", img: "images/french-toast.webp", flag: "" },
+        { name: "Popcorn Chicken", cat: "other", img: "images/popcorn-chicken.webp", flag: "Flagged: visually overlaps with Crispy Chicken Bombs photo." },
+        { name: "Slaw", cat: "other", img: "images/slaw.webp", flag: "" },
+        { name: "Tempura Oyster Mushrooms", cat: "other", img: "images/tempura-oyster-mushrooms.webp", flag: "" },
+        { name: "Tiramisu with Cocoa Dusting", cat: "other", img: "images/tiramisu-with-cocoa-dusting.webp", flag: "" }
+      ];
+
+      // 1. Full-screen mobile menu dialog
+      const mobileDialog = document.getElementById("mobile-menu");
+      const openMenuBtn = document.getElementById("open-menu-btn");
+      const closeMenuBtn = document.getElementById("close-menu-btn");
+
+      openMenuBtn.addEventListener("click", () => {
+        if (typeof mobileDialog.showModal === "function") {
+          mobileDialog.showModal();
+        } else {
+          mobileDialog.setAttribute("open", "");
+        }
+      });
+
+      closeMenuBtn.addEventListener("click", () => {
+        if (typeof mobileDialog.close === "function") {
+          mobileDialog.close();
+        } else {
+          mobileDialog.removeAttribute("open");
+        }
+      });
+
+      mobileDialog.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => {
+          if (typeof mobileDialog.close === "function") {
+            mobileDialog.close();
+          } else {
+            mobileDialog.removeAttribute("open");
+          }
+        });
+      });
+
+      // 2. Ticker Pause / Play toggle
+      const tickerTrack = document.getElementById("ticker-track");
+      const tickerBtn = document.getElementById("ticker-toggle");
+      tickerBtn.addEventListener("click", () => {
+        const paused = tickerTrack.classList.toggle("is-paused");
+        tickerBtn.textContent = paused ? "Play" : "Pause";
+      });
+
+      // 3. Menu category tabs
+      const grid = document.getElementById("menu-grid");
+      const tablist = document.getElementById("menu-tabs");
+      const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+
+      function esc(s) {
+        return s.replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+      }
+
+      function renderMenu(cat) {
+        if (cat === "coffee") {
+          grid.innerHTML = `
+            <article class="card">
+              <div class="card-body">
+                <span class="card-cat">Coffee</span>
+                <h3 class="card-title">Specialty Coffee</h3>
+                <p class="placeholder-note">[No labelled coffee photos were attached. Coffee item names, prices (₹400–₹1,200 overall range) &amp; roast descriptions placeholder.]</p>
+              </div>
+            </article>`;
+          return;
+        }
+
+        const list = cat === "all" ? ITEMS : ITEMS.filter(i => i.cat === cat);
+        const cards = list.map(i => `
+          <article class="card">
+            <div class="card-media zoom-frame">
+              <img src="${esc(i.img)}" alt="${esc(i.name)}" loading="lazy">
+            </div>
+            <div class="card-body">
+              <span class="card-cat">${esc(i.cat)}</span>
+              <h3 class="card-title">${esc(i.name)}</h3>
+              <p class="placeholder-note">[Price &amp; ingredients placeholder · ₹400–₹1,200 range]</p>
+              ${i.flag ? `<p class="flag-note">${esc(i.flag)}</p>` : ""}
+            </div>
+          </article>
+        `);
+
+        if (cat === "all") {
+          cards.push(`
+            <article class="card">
+              <div class="card-body">
+                <span class="card-cat">Coffee</span>
+                <h3 class="card-title">Specialty Coffee</h3>
+                <p class="placeholder-note">[No labelled coffee photos attached — menu items &amp; prices placeholder.]</p>
+              </div>
+            </article>
+          `);
+        }
+
+        grid.innerHTML = cards.join("");
+      }
+
+      function selectTab(tab) {
+        tabs.forEach(t => {
+          const active = t === tab;
+          t.setAttribute("aria-selected", String(active));
+          t.tabIndex = active ? 0 : -1;
+        });
+        grid.setAttribute("aria-labelledby", tab.id);
+        tab.scrollIntoView({ block: "nearest", inline: "nearest" });
+        renderMenu(tab.dataset.cat);
+      }
+
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener("click", () => selectTab(tab));
+        tab.addEventListener("keydown", e => {
+          let next = null;
+          if (e.key === "ArrowRight") next = tabs[(idx + 1) % tabs.length];
+          else if (e.key === "ArrowLeft") next = tabs[(idx - 1 + tabs.length) % tabs.length];
+          else if (e.key === "Home") next = tabs[0];
+          else if (e.key === "End") next = tabs[tabs.length - 1];
+          if (next) {
+            e.preventDefault();
+            next.focus();
+            selectTab(next);
+          }
+        });
+      });
+
+      renderMenu("all");
+
+      // 4. Gentle fade-and-rise on scroll (once per element; safe if JS fails)
+      const revealEls = document.querySelectorAll("[data-reveal]");
+      if ("IntersectionObserver" in window && revealEls.length) {
+        document.documentElement.classList.add("reveal-ready");
+        const revealObserver = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealEls.forEach(el => revealObserver.observe(el));
+      }
+
+      // 5. Lazy-load official Instagram embed script only when #instagram nears viewport
+      const igSection = document.getElementById("instagram");
+      let igLoaded = false;
+      function loadIgEmbeds() {
+        if (igLoaded) return;
+        igLoaded = true;
+        const s = document.createElement("script");
+        s.async = true;
+        s.src = "https://www.instagram.com/embed.js";
+        document.body.appendChild(s);
+      }
+      if ("IntersectionObserver" in window && igSection) {
+        const igObserver = new IntersectionObserver((entries, obs) => {
+          if (entries.some(e => e.isIntersecting)) {
+            loadIgEmbeds();
+            obs.disconnect();
+          }
+        }, { rootMargin: "250px" });
+        igObserver.observe(igSection);
+      } else {
+        loadIgEmbeds();
+      }
+    })();
+  </script>
+</body>
+</html>
+```
