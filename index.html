@@ -9,6 +9,8 @@
     :root {
       --rust: #C33E15;
       --rust-aa: #E05A2B;
+      --teal: #2EA6AC;
+      --teal-deep: #268D92;
       --cream: #F9F8E3;
       --cream-muted: #D9D7BE;
       --bg: #16191E;
@@ -386,38 +388,122 @@
       background: var(--surface-alt);
     }
 
+    /* Diner Checkered & Blue-White Tile Table Motifs */
+    .tile-band {
+      block-size: 20px;
+      inline-size: 100%;
+      background-color: var(--cream);
+      background-image:
+        linear-gradient(45deg, var(--teal-deep) 25%, transparent 25%),
+        linear-gradient(-45deg, var(--teal-deep) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, var(--teal-deep) 75%),
+        linear-gradient(-45deg, transparent 75%, var(--teal-deep) 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+    }
+
+    .checker-band {
+      block-size: 16px;
+      inline-size: 100%;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(45deg, var(--cream) 25%, transparent 25%),
+        linear-gradient(-45deg, var(--cream) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, var(--cream) 75%),
+        linear-gradient(-45deg, transparent 75%, var(--cream) 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+      opacity: 0.9;
+    }
+
+    .tile-frame {
+      padding: 10px;
+      border-radius: calc(var(--radius-lg) + 6px);
+      background-color: var(--cream);
+      background-image:
+        linear-gradient(45deg, var(--teal-deep) 25%, transparent 25%),
+        linear-gradient(-45deg, var(--teal-deep) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, var(--teal-deep) 75%),
+        linear-gradient(-45deg, transparent 75%, var(--teal-deep) 75%);
+      background-size: 22px 22px;
+      background-position: 0 0, 0 11px, 11px -11px, -11px 0;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Diner Roundel Stickers (inspired by Smokesmash wall art & coasters) */
+    .sticker-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-block: 0.85rem 0;
+    }
+
+    .sticker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 2px solid var(--cream);
+    }
+
+    .sticker--rust {
+      background: var(--rust);
+      color: var(--cream);
+      transform: rotate(-1.5deg);
+    }
+
+    .sticker--teal {
+      background: var(--teal);
+      color: var(--bg);
+      border-color: var(--bg);
+      transform: rotate(1.5deg);
+    }
+
+    .sticker--cream {
+      background: var(--cream);
+      color: var(--bg);
+      border-color: var(--rust);
+      transform: rotate(-1deg);
+    }
+
     /* Hero */
     .hero {
       position: relative;
-      padding-block: 2.5rem 3.25rem;
+      padding-block: 2rem 2.25rem;
       background:
-        radial-gradient(circle at 82% 22%, rgba(195, 62, 21, 0.2), transparent 50%),
+        radial-gradient(circle at 80% 24%, rgba(46, 166, 172, 0.2), transparent 44%),
+        radial-gradient(circle at 15% 82%, rgba(195, 62, 21, 0.22), transparent 46%),
         var(--bg);
     }
 
     .hero-grid {
       display: grid;
-      gap: 2rem;
+      gap: 1.75rem;
       align-items: center;
     }
 
     @media (min-width: 900px) {
       .hero {
-        padding-block: 3.75rem 4.25rem;
+        padding-block: 2.5rem 2.75rem;
       }
       .hero-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 3rem;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 2.5rem;
       }
     }
 
     .hero-kicker {
-      margin: 0 0 0.75rem;
+      margin: 0 0 0.6rem;
       font-size: 0.85rem;
       font-weight: 800;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--rust-aa);
+      color: var(--teal);
     }
 
     .hero-title {
@@ -435,26 +521,52 @@
     }
 
     .hero-copy {
-      margin: 1rem 0 1.6rem;
+      margin: 0.85rem 0 1.35rem;
       max-inline-size: 48ch;
       color: var(--cream-muted);
-      font-size: 1.05rem;
+      font-size: 1.02rem;
+    }
+
+    .hero-visual {
+      position: relative;
     }
 
     .hero-figure {
       margin: 0;
       border-radius: var(--radius-lg);
       overflow: hidden;
-      border: 2px solid var(--border-strong);
+      border: 2px solid var(--bg);
       background: var(--surface);
       aspect-ratio: 4 / 3;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     }
 
     .hero-figure img {
       inline-size: 100%;
       block-size: 100%;
       object-fit: cover;
+    }
+
+    .hero-roundel {
+      position: absolute;
+      inset-block-end: -0.65rem;
+      inset-inline-start: -0.5rem;
+      inline-size: 92px;
+      block-size: 92px;
+      border-radius: 50%;
+      background: var(--rust);
+      color: var(--cream);
+      border: 3px solid var(--cream);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      font-weight: 900;
+      font-size: 0.72rem;
+      line-height: 1.1;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transform: rotate(-10deg);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      z-index: 2;
     }
 
     /* Ticker Band */
@@ -503,7 +615,7 @@
 
     /* Sections */
     .section {
-      padding-block: 3.5rem;
+      padding-block: clamp(2rem, 3.8vw, 2.75rem);
     }
 
     .section--alt {
@@ -516,23 +628,23 @@
       flex-wrap: wrap;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 1rem;
-      margin-block-end: 2rem;
+      gap: 0.85rem;
+      margin-block-end: 1.35rem;
     }
 
     .eyebrow {
-      margin: 0 0 0.3rem;
+      margin: 0 0 0.25rem;
       font-size: 0.78rem;
       font-weight: 800;
       letter-spacing: 0.11em;
       text-transform: uppercase;
-      color: var(--rust-aa);
+      color: var(--teal);
     }
 
     .section-title {
       margin: 0;
       font-weight: 900;
-      font-size: clamp(1.9rem, 1.2rem + 2.5vw, 3rem);
+      font-size: clamp(1.85rem, 1.2rem + 2.4vw, 2.85rem);
       line-height: 1;
       letter-spacing: -0.025em;
       text-transform: uppercase;
@@ -542,14 +654,14 @@
       margin: 0;
       max-inline-size: 48ch;
       color: var(--cream-muted);
-      font-size: 0.96rem;
+      font-size: 0.94rem;
     }
 
     /* Cards & Grids */
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.25rem;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
     }
 
     .card {
@@ -578,10 +690,10 @@
     }
 
     .card-body {
-      padding: 1.15rem;
+      padding: 1rem;
       display: flex;
       flex-direction: column;
-      gap: 0.5rem;
+      gap: 0.45rem;
       flex: 1;
     }
 
@@ -595,6 +707,11 @@
       font-weight: 800;
       letter-spacing: 0.07em;
       text-transform: uppercase;
+    }
+
+    .card-cat--teal {
+      background: var(--teal);
+      color: var(--bg);
     }
 
     .card-title {
@@ -666,60 +783,122 @@
       border-block-end: 3px solid var(--rust-aa);
     }
 
-    /* 3 Numbered Highlights */
+    /* 3 Numbered Highlights with Ambience Framing */
     .highlight-card {
-      padding: 1.65rem;
       background: var(--bg);
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-lg);
-      display: grid;
-      gap: 0.7rem;
-      align-content: start;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .highlight-media {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: var(--surface-alt);
+    }
+
+    .highlight-media img {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
     }
 
     .highlight-num {
-      font-size: 2.35rem;
+      position: absolute;
+      inset-block-start: 0.65rem;
+      inset-inline-start: 0.65rem;
+      display: grid;
+      place-items: center;
+      inline-size: 44px;
+      block-size: 44px;
+      border-radius: 50%;
+      background: var(--rust);
+      color: var(--cream);
+      border: 2px solid var(--cream);
+      font-size: 1.05rem;
       font-weight: 900;
       line-height: 1;
-      color: var(--rust-aa);
+    }
+
+    .highlight-card--teal .highlight-num {
+      background: var(--teal);
+      color: var(--bg);
+      border-color: var(--bg);
+    }
+
+    .highlight-body {
+      padding: 1.15rem;
+      display: grid;
+      gap: 0.55rem;
     }
 
     .highlight-title {
       margin: 0;
-      font-size: 1.25rem;
+      font-size: 1.18rem;
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: 0.02em;
     }
 
-    /* Our Story */
+    /* Our Story + Ambience Mosaic */
     .story-grid {
       display: grid;
-      gap: 2rem;
+      gap: 1.75rem;
       align-items: center;
     }
 
-    @media (min-width: 820px) {
+    @media (min-width: 860px) {
       .story-grid {
-        grid-template-columns: 0.45fr 1fr;
-        gap: 3rem;
+        grid-template-columns: 0.92fr 1.08fr;
+        gap: 2.25rem;
       }
     }
 
-    .story-emblem {
-      position: relative;
-      inline-size: min(240px, 62vw);
-      aspect-ratio: 1;
-      margin-inline: auto;
+    .story-panel {
       display: grid;
-      place-items: center;
+      gap: 0.9rem;
     }
 
-    .story-emblem img {
-      position: relative;
-      z-index: 1;
+    .story-emblem-inline {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .story-emblem-inline img {
+      inline-size: 76px;
+      block-size: 76px;
+      flex-shrink: 0;
+    }
+
+    .ambience-mosaic {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .mosaic-card {
+      margin: 0;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 2px solid var(--border-strong);
+      background: var(--surface);
+      aspect-ratio: 4 / 3;
+    }
+
+    .mosaic-card--tall {
+      grid-row: span 2;
+      aspect-ratio: auto;
+      border-color: var(--teal);
+    }
+
+    .mosaic-card img {
       inline-size: 100%;
       block-size: 100%;
+      object-fit: cover;
     }
 
     /* Custom 9:16 Reel Video Cards */
@@ -1066,6 +1245,51 @@
       color: var(--cream-muted);
     }
 
+    .coffee-tile-head {
+      padding: 1.35rem 1rem;
+      background-color: var(--teal-deep);
+      color: var(--cream);
+      text-align: center;
+      border-block-end: 8px solid transparent;
+      border-image: repeating-linear-gradient(90deg, var(--cream) 0 12px, var(--teal-deep) 12px 24px) 8;
+    }
+
+    .coffee-tile-head strong {
+      display: block;
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .coffee-tile-head span {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.92;
+    }
+
+    .visit-media {
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .storefront-card {
+      margin: 0;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 2px solid var(--teal);
+      aspect-ratio: 16 / 9;
+      background: var(--bg);
+    }
+
+    .storefront-card img {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+    }
+
     /* Location & Hours */
     .two-col {
       display: grid;
@@ -1213,27 +1437,38 @@
             <span>Coimbatore</span>
           </h1>
           <p class="hero-copy">
-            Smash burgers, smokehouse plates, and specialty coffee on Nava India Road, Avarampalayam. Open daily 12:00 PM – 10:30 PM. Typical spend ₹400–₹1,200.
+            Smash burgers, 14-hour smoked brisket, house-made brioche, and specialty coffee on Nava India Road, Avarampalayam. Daily 12:00 PM – 10:30 PM · ₹400–₹1,200.
           </p>
           <div class="btn-row">
             <a href="#menu" class="btn btn--rust">See menu</a>
             <a href="#location" class="btn btn--outline">Find us</a>
           </div>
+          <div class="sticker-row" aria-label="Diner highlights">
+            <span class="sticker sticker--rust">Smash That Craving</span>
+            <span class="sticker sticker--teal">14-Hr Smoked Brisket</span>
+            <span class="sticker sticker--cream">Stay Caffeinated</span>
+          </div>
         </div>
 
-        <figure class="hero-figure zoom-frame" data-reveal>
-          <img
-            src="images/smashed-cheeseburger.webp"
-            alt="Smashed Cheeseburger cross-section from Smokesmash"
-            width="800"
-            height="600"
-            fetchpriority="high"
-          >
-        </figure>
+        <div class="hero-visual" data-reveal>
+          <div class="tile-frame">
+            <figure class="hero-figure zoom-frame">
+              <img
+                src="images/smashed-cheeseburger.webp"
+                alt="Smashed Cheeseburger cross-section from Smokesmash"
+                width="800"
+                height="600"
+                fetchpriority="high"
+              >
+            </figure>
+          </div>
+          <div class="hero-roundel" aria-hidden="true">Fire Up<br>CBE</div>
+        </div>
       </div>
     </section>
 
-    <!-- 3. TICKER -->
+    <!-- 3. TICKER + BLUE/WHITE TILE BAND -->
+    <div class="tile-band" aria-hidden="true"></div>
     <div class="ticker-band" aria-label="Brand ticker">
       <div class="ticker-viewport">
         <div class="ticker-track" id="ticker-track">
@@ -1245,6 +1480,7 @@
       </div>
       <button type="button" class="ticker-pause" id="ticker-toggle">Pause</button>
     </div>
+    <div class="checker-band" aria-hidden="true"></div>
 
     <!-- 4A. SIX SIGNATURE ITEMS -->
     <section id="signatures" class="section section--alt">
@@ -1276,7 +1512,7 @@
               <img src="images/brisket-and-mac-cheese.webp" alt="Brisket and Mac Cheese" loading="lazy">
             </div>
             <div class="card-body">
-              <span class="card-cat">Smokehouse</span>
+              <span class="card-cat card-cat--teal">Smokehouse</span>
               <h3 class="card-title">Brisket and Mac Cheese</h3>
               <span class="price-badge">Brisket Plate ₹940 · Mac &amp; Cheese ₹365</span>
               <p class="menu-desc">200gm brisket with smoked honey mustard dip, BBQ sauce, house pickles &amp; 1 brioche slice; baked Mac &amp; Cheese (+₹230 brisket add-on).</p>
@@ -1312,7 +1548,7 @@
               <img src="images/loaded-brisket-fries-and-drink.webp" alt="Loaded Brisket Fries and Drink" loading="lazy">
             </div>
             <div class="card-body">
-              <span class="card-cat">Smokehouse</span>
+              <span class="card-cat card-cat--teal">Smokehouse</span>
               <h3 class="card-title">Loaded Brisket Fries and Drink</h3>
               <span class="price-badge">Pulled Brisket Animal Fries ₹495</span>
               <p class="menu-desc">Crispy fries, peri peri mayo, onions &amp; jalapenos topped with pulled brisket. [Drink pairing price placeholder]</p>
@@ -1370,49 +1606,88 @@
 
         <div class="grid-3">
           <article class="highlight-card" data-reveal>
-            <span class="highlight-num">01</span>
-            <h3 class="highlight-title">Double Smash Patties</h3>
-            <p class="menu-desc">Double smash patties seared crisp with American cheese, pickles &amp; SS Special Sauce (OG Smash ₹485, Brisket Smash ₹795).</p>
-            <p class="placeholder-note">[Patty weight &amp; beef/lamb grind blend placeholder]</p>
+            <div class="highlight-media zoom-frame">
+              <img src="images/ambience-wall.webp" alt="Smokesmash interior SMOKE wall and FIRE UP signage" width="960" height="437" loading="lazy">
+              <span class="highlight-num">01</span>
+            </div>
+            <div class="highlight-body">
+              <h3 class="highlight-title">Double Smash Patties</h3>
+              <p class="menu-desc">Double smash patties seared crisp with American cheese, pickles &amp; SS Special Sauce (OG Smash ₹485, Brisket Smash ₹795).</p>
+              <p class="placeholder-note">[Patty weight &amp; beef/lamb grind blend placeholder]</p>
+            </div>
+          </article>
+
+          <article class="highlight-card highlight-card--teal" data-reveal>
+            <div class="highlight-media zoom-frame">
+              <img src="images/ambience-kitchen.webp" alt="Smokesmash open kitchen pass with 14-Hour Smoked Brisket Tray and House-Made Brioche Buns signage" width="900" height="675" loading="lazy">
+              <span class="highlight-num">02</span>
+            </div>
+            <div class="highlight-body">
+              <h3 class="highlight-title">14-Hour Smoked Brisket &amp; Brioche</h3>
+              <p class="menu-desc">14-hour smoked brisket trays (₹940 serves 1 up to ₹4,995 serves 3–4) paired with house-made brioche buns.</p>
+              <p class="placeholder-note">[Smoker wood &amp; daily bake schedule placeholder]</p>
+            </div>
           </article>
 
           <article class="highlight-card" data-reveal>
-            <span class="highlight-num">02</span>
-            <h3 class="highlight-title">14-Hour Smoked Brisket &amp; Brioche</h3>
-            <p class="menu-desc">14-hour smoked brisket trays (₹940 serves 1 up to ₹4,995 serves 3–4) paired with house-made brioche buns.</p>
-            <p class="placeholder-note">[Smoker wood &amp; daily bake schedule placeholder]</p>
-          </article>
-
-          <article class="highlight-card" data-reveal>
-            <span class="highlight-num">03</span>
-            <h3 class="highlight-title">Specialty Coffee &amp; Shakes</h3>
-            <p class="menu-desc">Espresso bar (₹140–₹295), cold coffees (₹295–₹325), and thick shakes including Tiramisu &amp; Lotus Biscoff (₹375–₹395).</p>
-            <p class="placeholder-note">[Coffee bean origin &amp; roast profile placeholder]</p>
+            <div class="highlight-media zoom-frame">
+              <img src="images/cold-coffee.webp" alt="Iced cold coffee on Smoke Smash coaster over teal-and-white checkered tile table" width="800" height="1067" loading="lazy">
+              <span class="highlight-num">03</span>
+            </div>
+            <div class="highlight-body">
+              <h3 class="highlight-title">Specialty Coffee &amp; Shakes</h3>
+              <p class="menu-desc">Espresso bar (₹140–₹295), cold coffees (₹295–₹325), and thick shakes including Tiramisu &amp; Lotus Biscoff (₹375–₹395).</p>
+              <p class="placeholder-note">[Coffee bean origin &amp; roast profile placeholder]</p>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 6. OUR STORY -->
+    <div class="tile-band" aria-hidden="true"></div>
+
+    <!-- 6. OUR STORY & AMBIENCE -->
     <section id="story" class="section">
       <div class="container story-grid">
-        <div class="story-emblem" data-reveal>
-          <div class="flame-aura" aria-hidden="true"></div>
-          <img src="images/logo.png" alt="Smokesmash emblem — Smash Burgers, Smokehouse, Specialty Coffee" width="240" height="240" loading="lazy">
-        </div>
+        <div class="story-panel" data-reveal>
+          <div class="story-emblem-inline">
+            <img src="images/logo.png" alt="Smokesmash emblem — Smash Burgers, Smokehouse, Specialty Coffee" width="76" height="76" loading="lazy">
+            <div>
+              <p class="eyebrow">Our Story &amp; Ambience</p>
+              <h2 class="section-title">Inside the Diner</h2>
+            </div>
+          </div>
 
-        <div data-reveal>
-          <p class="eyebrow">Our Story</p>
-          <h2 class="section-title">Coimbatore’s Burger, Smoke &amp; Coffee Counter</h2>
-          <p style="color:var(--cream-muted);margin-block:1rem;">
-            Located at 49, Nava India Rd in Avarampalayam, Smokesmash pairs double smash burgers, 14-hour smoked brisket, and house-made brioche buns with specialty coffee every day from 12:00 PM to 10:30 PM — recognised at the Times Hospitality Icons Coimbatore 2026 awards.
+          <p style="color:var(--cream-muted);margin:0;">
+            Teal tufted booths, blue-and-white checkered tile tables, concentric neon coils, and convex wall mirrors frame Coimbatore’s burger, brisket, and specialty coffee counter on Nava India Road (12:00 PM – 10:30 PM daily) — awarded at Times Hospitality Icons 2026.
           </p>
+
+          <div class="sticker-row" aria-label="Wall art slogans">
+            <span class="sticker sticker--teal">Smash. Serve.</span>
+            <span class="sticker sticker--rust">Bun Appétit</span>
+            <span class="sticker sticker--cream">Hot Off Smoker</span>
+          </div>
+
           <p class="placeholder-note">
             [Founder story, kitchen origin &amp; sourcing details placeholder — confirm directly with the Smokesmash team.]
           </p>
         </div>
+
+        <div class="ambience-mosaic" data-reveal>
+          <figure class="mosaic-card mosaic-card--tall zoom-frame">
+            <img src="images/ambience-interior.webp" alt="Smokesmash dining room with concentric ceiling lights, teal booths, checkered tile tables, and burger mural" width="900" height="1200" loading="lazy">
+          </figure>
+          <figure class="mosaic-card zoom-frame">
+            <img src="images/ambience-wall.webp" alt="Interior wall with glowing SMOKE sign, round convex mirrors, and diner decals" width="960" height="437" loading="lazy">
+          </figure>
+          <figure class="mosaic-card zoom-frame">
+            <img src="images/ambience-kitchen.webp" alt="Open kitchen pass with wavy black-and-white tile band and backlit menu boards" width="900" height="675" loading="lazy">
+          </figure>
+        </div>
       </div>
     </section>
+
+    <div class="checker-band" aria-hidden="true"></div>
 
     <!-- 7. INSTAGRAM -->
     <section id="instagram" class="section section--alt">
@@ -1566,13 +1841,18 @@
             </div>
           </div>
 
-          <div class="map-frame" data-reveal>
-            <iframe
-              title="Smokesmash Coimbatore on Google Maps"
-              src="https://maps.google.com/maps?q=49,+Nava+India+Rd,+Avarampalayam,+Coimbatore,+Tamil+Nadu+641037&t=&z=16&ie=UTF8&iwloc=&output=embed"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-            ></iframe>
+          <div class="visit-media" data-reveal>
+            <div class="map-frame">
+              <iframe
+                title="Smokesmash Coimbatore on Google Maps"
+                src="https://maps.google.com/maps?q=49,+Nava+India+Rd,+Avarampalayam,+Coimbatore,+Tamil+Nadu+641037&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+            <figure class="storefront-card zoom-frame">
+              <img src="images/ambience-storefront.webp" alt="Smokesmash Coimbatore exterior night storefront with English and Tamil illuminated signage" width="900" height="675" loading="lazy">
+            </figure>
           </div>
         </div>
       </div>
@@ -1676,9 +1956,14 @@
               <div class="card-media zoom-frame">
                 <img src="${esc(i.img)}" alt="${esc(i.name)}" loading="lazy">
               </div>
-            ` : ""}
+            ` : `
+              <div class="coffee-tile-head">
+                <strong>Coffee Club</strong>
+                <span>Stay Caffeinated</span>
+              </div>
+            `}
             <div class="card-body">
-              <span class="card-cat">${esc(i.cat)}</span>
+              <span class="card-cat ${(i.cat === "smokehouse" || i.cat === "coffee") ? "card-cat--teal" : ""}">${esc(i.cat)}</span>
               <h3 class="card-title">${esc(i.name)}</h3>
               ${i.price ? `<span class="price-badge">${esc(i.price)}</span>` : ""}
               ${i.desc ? `<p class="menu-desc">${esc(i.desc)}</p>` : `<p class="placeholder-note">[Price &amp; ingredient description placeholder · ₹400–₹1,200 range]</p>`}
