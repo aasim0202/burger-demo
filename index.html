@@ -722,42 +722,158 @@
       block-size: 100%;
     }
 
-    /* Instagram Embeds */
-    .ig-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.25rem;
-      align-items: start;
+    /* Custom 9:16 Reel Video Cards */
+    .reel-track {
+      display: flex;
+      gap: 0.9rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 0.25rem;
+      padding-block: 0.35rem 0.75rem;
+      scrollbar-width: thin;
     }
 
-    .ig-slot {
+    .reel-card {
+      position: relative;
+      flex: 0 0 74%;
+      max-inline-size: 290px;
+      scroll-snap-align: start;
+      aspect-ratio: 9 / 16;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 0;
       background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1rem;
-      min-block-size: 220px;
-      display: grid;
-      place-items: center;
     }
 
-    .ig-slot blockquote.instagram-media {
-      margin: 0 auto !important;
-      inline-size: 100% !important;
-      max-inline-size: 540px !important;
-      background: var(--surface) !important;
-      border: 1px solid var(--border-strong) !important;
-      border-radius: 12px !important;
-      padding: 1.25rem !important;
-      color: var(--cream) !important;
+    @media (min-width: 768px) {
+      .reel-track {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1.25rem;
+        overflow-x: visible;
+        padding-block: 0.5rem;
+      }
+
+      .reel-card {
+        flex: 0 1 255px;
+        max-inline-size: 265px;
+      }
     }
 
-    .ig-fallback-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-weight: 800;
+    @media (prefers-reduced-motion: no-preference) {
+      .reel-card {
+        transition: transform 320ms ease;
+      }
+      .reel-card:hover {
+        transform: translateY(-6px);
+      }
+    }
+
+    .reel-poster,
+    .reel-video {
+      position: absolute;
+      inset: 0;
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .reel-poster {
+      z-index: 0;
+    }
+
+    .reel-video {
+      z-index: 1;
+    }
+
+    .reel-card.is-missing .reel-video,
+    .reel-card.is-missing .reel-sound,
+    .reel-card.is-missing .reel-state {
+      display: none;
+    }
+
+    .reel-toggle {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      inline-size: 100%;
+      block-size: 100%;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .reel-state {
+      position: absolute;
+      inset-block-start: 0.85rem;
+      inset-inline-start: 0.85rem;
+      z-index: 3;
+      pointer-events: none;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(22, 25, 30, 0.78);
       color: var(--cream);
-      text-underline-offset: 4px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .reel-sound {
+      position: absolute;
+      inset-block-start: 0.75rem;
+      inset-inline-end: 0.75rem;
+      z-index: 3;
+      min-inline-size: 40px;
+      min-block-size: 40px;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(22, 25, 30, 0.82);
+      color: var(--cream);
+      border: 1px solid rgba(249, 248, 227, 0.24);
+      font: inherit;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .reel-overlay {
+      position: absolute;
+      inset-inline: 0;
+      inset-block-end: 0;
+      z-index: 3;
+      padding: 2.5rem 1rem 1rem;
+      background: linear-gradient(transparent, rgba(22, 25, 30, 0.94) 55%);
+      display: grid;
+      gap: 0.35rem;
+      pointer-events: none;
+    }
+
+    .reel-handle {
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--cream);
+    }
+
+    .reel-caption {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--cream-muted);
+      line-height: 1.35;
+    }
+
+    .reel-watch {
+      pointer-events: auto;
+      justify-self: start;
+      margin-block-start: 0.2rem;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--rust-aa);
+      text-underline-offset: 3px;
     }
 
     /* Location & Hours */
@@ -1112,30 +1228,48 @@
           </a>
         </div>
 
-        <div class="ig-grid">
-          <div class="ig-slot" data-reveal>
-            <blockquote
-              class="instagram-media"
-              data-instgrm-permalink="https://www.instagram.com/reel/DcoJy7IBT_E/?utm_source=ig_embed"
-              data-instgrm-version="14"
-            >
-              <a class="ig-fallback-link" href="https://www.instagram.com/reel/DcoJy7IBT_E/" target="_blank" rel="noopener noreferrer">
-                View Reel 1 on Instagram (@smokesmash.in) ↗
-              </a>
-            </blockquote>
-          </div>
+        <div class="reel-track" id="reel-track">
+          <article class="reel-card" data-reveal>
+            <img class="reel-poster" src="images/reel-1.webp" alt="Smokesmash reel 1 poster" width="540" height="960" loading="lazy">
+            <video
+              class="reel-video"
+              src="videos/reel-1.mp4"
+              poster="images/reel-1.webp"
+              muted
+              loop
+              playsinline
+              preload="none"
+            ></video>
+            <button type="button" class="reel-toggle" aria-label="Play or pause reel 1"></button>
+            <span class="reel-state" aria-hidden="true">Paused</span>
+            <button type="button" class="reel-sound" aria-label="Unmute reel 1">Unmute</button>
+            <div class="reel-overlay">
+              <span class="reel-handle">@smokesmash.in</span>
+              <p class="reel-caption">[Short caption placeholder]</p>
+              <a class="reel-watch" href="https://www.instagram.com/reel/DcoJy7IBT_E/" target="_blank" rel="noopener noreferrer">Watch on Instagram ↗</a>
+            </div>
+          </article>
 
-          <div class="ig-slot" data-reveal>
-            <blockquote
-              class="instagram-media"
-              data-instgrm-permalink="https://www.instagram.com/reel/Dd3tzHMTHIt/?utm_source=ig_embed"
-              data-instgrm-version="14"
-            >
-              <a class="ig-fallback-link" href="https://www.instagram.com/reel/Dd3tzHMTHIt/" target="_blank" rel="noopener noreferrer">
-                View Reel 2 on Instagram (@smokesmash.in) ↗
-              </a>
-            </blockquote>
-          </div>
+          <article class="reel-card" data-reveal>
+            <img class="reel-poster" src="images/reel-2.webp" alt="Smokesmash reel 2 poster" width="540" height="960" loading="lazy">
+            <video
+              class="reel-video"
+              src="videos/reel-2.mp4"
+              poster="images/reel-2.webp"
+              muted
+              loop
+              playsinline
+              preload="none"
+            ></video>
+            <button type="button" class="reel-toggle" aria-label="Play or pause reel 2"></button>
+            <span class="reel-state" aria-hidden="true">Paused</span>
+            <button type="button" class="reel-sound" aria-label="Unmute reel 2">Unmute</button>
+            <div class="reel-overlay">
+              <span class="reel-handle">@smokesmash.in</span>
+              <p class="reel-caption">[Short caption placeholder]</p>
+              <a class="reel-watch" href="https://www.instagram.com/reel/Dd3tzHMTHIt/" target="_blank" rel="noopener noreferrer">Watch on Instagram ↗</a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -1353,27 +1487,114 @@
         revealEls.forEach(el => revealObserver.observe(el));
       }
 
-      // 5. Lazy-load official Instagram embed script only when #instagram nears viewport
-      const igSection = document.getElementById("instagram");
-      let igLoaded = false;
-      function loadIgEmbeds() {
-        if (igLoaded) return;
-        igLoaded = true;
-        const s = document.createElement("script");
-        s.async = true;
-        s.src = "https://www.instagram.com/embed.js";
-        document.body.appendChild(s);
+      // 5. Custom 9:16 reel cards playback (desktop hover/focus, touch IntersectionObserver, single active video)
+      const reelCards = Array.from(document.querySelectorAll(".reel-card"));
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+      const reelRatios = new Map();
+
+      function updateReelUI(card, playing) {
+        const stateEl = card.querySelector(".reel-state");
+        if (stateEl) stateEl.textContent = playing ? "Playing" : "Paused";
       }
-      if ("IntersectionObserver" in window && igSection) {
-        const igObserver = new IntersectionObserver((entries, obs) => {
-          if (entries.some(e => e.isIntersecting)) {
-            loadIgEmbeds();
-            obs.disconnect();
+
+      function pauseVideo(card, reset) {
+        const video = card.querySelector(".reel-video");
+        if (!video) return;
+        video.pause();
+        if (reset) {
+          try { video.currentTime = 0; } catch (_) {}
+        }
+        updateReelUI(card, false);
+      }
+
+      function playOnly(targetCard) {
+        if (!targetCard || targetCard.classList.contains("is-missing")) return;
+        const video = targetCard.querySelector(".reel-video");
+        if (!video) return;
+
+        reelCards.forEach(c => {
+          if (c !== targetCard) pauseVideo(c, finePointer.matches);
+        });
+
+        const p = video.play();
+        if (p && typeof p.then === "function") {
+          p.then(() => updateReelUI(targetCard, true)).catch(() => {
+            if (video.error || video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
+              targetCard.classList.add("is-missing");
+            }
+            updateReelUI(targetCard, false);
+          });
+        } else {
+          updateReelUI(targetCard, !video.paused);
+        }
+      }
+
+      reelCards.forEach(card => {
+        const video = card.querySelector(".reel-video");
+        const toggleBtn = card.querySelector(".reel-toggle");
+        const soundBtn = card.querySelector(".reel-sound");
+
+        video.addEventListener("error", () => {
+          card.classList.add("is-missing");
+          updateReelUI(card, false);
+        });
+
+        // Desktop: play on hover or keyboard focus, pause & reset on leave
+        card.addEventListener("mouseenter", () => {
+          if (finePointer.matches && !reducedMotion.matches) playOnly(card);
+        });
+        card.addEventListener("mouseleave", () => {
+          if (finePointer.matches) pauseVideo(card, true);
+        });
+        card.addEventListener("focusin", () => {
+          if (finePointer.matches && !reducedMotion.matches) playOnly(card);
+        });
+        card.addEventListener("focusout", e => {
+          if (finePointer.matches && !card.contains(e.relatedTarget)) pauseVideo(card, true);
+        });
+
+        // Tap / click toggles play & pause
+        toggleBtn.addEventListener("click", () => {
+          if (card.classList.contains("is-missing")) return;
+          if (video.paused) playOnly(card);
+          else pauseVideo(card, false);
+        });
+
+        // Separate sound button
+        soundBtn.addEventListener("click", e => {
+          e.stopPropagation();
+          video.muted = !video.muted;
+          soundBtn.textContent = video.muted ? "Unmute" : "Mute";
+          soundBtn.setAttribute("aria-label", video.muted ? "Unmute reel" : "Mute reel");
+        });
+      });
+
+      // Touch screens: play only the most visible card via IntersectionObserver
+      if ("IntersectionObserver" in window && reelCards.length) {
+        const reelObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => reelRatios.set(entry.target, entry.intersectionRatio));
+          if (finePointer.matches || reducedMotion.matches) return;
+
+          let bestCard = null;
+          let bestRatio = 0.49;
+          reelCards.forEach(card => {
+            if (card.classList.contains("is-missing")) return;
+            const r = reelRatios.get(card) || 0;
+            if (r > bestRatio) {
+              bestRatio = r;
+              bestCard = card;
+            }
+          });
+
+          if (bestCard) {
+            playOnly(bestCard);
+          } else {
+            reelCards.forEach(c => pauseVideo(c, false));
           }
-        }, { rootMargin: "250px" });
-        igObserver.observe(igSection);
-      } else {
-        loadIgEmbeds();
+        }, { threshold: [0, 0.25, 0.5, 0.75, 1] });
+
+        reelCards.forEach(card => reelObserver.observe(card));
       }
     })();
   </script>
