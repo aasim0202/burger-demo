@@ -4,9 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
-  <title>Smokesmash Coimbatore | Smash Burgers, Smokehouse &amp; Specialty Coffee</title>
+  <title>Smokesmash Coimbatore Demo | Smash Burgers, Smokehouse &amp; Specialty Coffee</title>
   <style>
+    @font-face {
+      font-family: "Titan One";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("fonts/titan-one.woff2") format("woff2");
+    }
+
     :root {
+      --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-display: "Titan One", "Trebuchet MS", var(--font-sans);
       --rust: #C33E15;
       --rust-aa: #E05A2B;
       --teal: #2EA6AC;
@@ -35,7 +45,7 @@
 
     body {
       margin: 0;
-      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: var(--font-sans);
       font-size: 1rem;
       line-height: 1.55;
       background-color: var(--bg);
@@ -60,19 +70,35 @@
 
     .skip-link {
       position: fixed;
-      inset-block-start: -100px;
+      inset-block-start: 1rem;
       inset-inline-start: 1rem;
       z-index: 200;
       background: var(--rust);
       color: var(--cream);
       font-weight: 800;
-      padding: 0.7rem 1.2rem;
+      padding: 0;
       border-radius: 8px;
       text-decoration: none;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      opacity: 0;
+      pointer-events: none;
     }
 
     .skip-link:focus {
-      inset-block-start: 1rem;
+      inline-size: auto;
+      block-size: auto;
+      overflow: visible;
+      clip-path: none;
+      padding: 0.7rem 1.2rem;
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    section[id] {
+      scroll-margin-top: 84px;
     }
 
     .container {
@@ -177,7 +203,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
+      gap: 0.5rem;
       padding-block: 0.7rem;
     }
 
@@ -229,6 +255,66 @@
       cursor: pointer;
     }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .header-reserve {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-block-size: 44px;
+      padding: 0.45rem 0.72rem;
+      border-radius: 999px;
+      background: var(--rust);
+      color: var(--cream);
+      border: 2px solid transparent;
+      font-weight: 800;
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .header-reserve:hover {
+      background: #A9330F;
+    }
+
+    @media (max-width: 420px) {
+      .brand-link {
+        gap: 0.38rem;
+        min-inline-size: 0;
+      }
+      .brand-link img {
+        inline-size: 32px;
+        block-size: 32px;
+      }
+      .brand-wordmark {
+        font-size: 0.84rem;
+      }
+      .brand-sub {
+        font-size: 0.58rem;
+        letter-spacing: 0.04em;
+      }
+      .header-actions {
+        gap: 0.35rem;
+      }
+      .header-reserve {
+        padding: 0.35rem 0.58rem;
+        font-size: 0.65rem;
+        letter-spacing: 0.02em;
+      }
+      .nav-toggle {
+        padding: 0.35rem 0.58rem;
+        font-size: 0.65rem;
+        letter-spacing: 0.02em;
+      }
+    }
+
     .desktop-nav {
       display: none;
     }
@@ -239,18 +325,19 @@
       padding: 0;
       display: flex;
       align-items: center;
-      gap: 0.35rem;
+      gap: 0.25rem;
     }
 
     .nav-list a {
       display: inline-flex;
       align-items: center;
       min-block-size: 40px;
-      padding: 0.4rem 0.75rem;
+      padding: 0.35rem 0.6rem;
       border-radius: 8px;
       text-decoration: none;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
+      white-space: nowrap;
     }
 
     .nav-list a:hover {
@@ -258,12 +345,16 @@
       color: var(--rust-aa);
     }
 
-    @media (min-width: 900px) {
+    @media (min-width: 1024px) {
       .nav-toggle {
         display: none;
       }
       .desktop-nav {
         display: block;
+      }
+      .header-reserve {
+        padding: 0.5rem 1.05rem;
+        font-size: 0.8rem;
       }
     }
 
@@ -358,11 +449,13 @@
       justify-content: center;
       gap: 0.45rem;
       min-block-size: 48px;
-      padding: 0.75rem 1.45rem;
+      padding: 0.72rem 1.35rem;
       border-radius: 999px;
-      font-weight: 800;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-synthesis: none;
       font-size: 0.92rem;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.03em;
       text-transform: uppercase;
       text-decoration: none;
       border: 2px solid transparent;
@@ -439,6 +532,7 @@
     }
 
     .sticker {
+      --tilt: -1.5deg;
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
@@ -448,27 +542,70 @@
       font-weight: 900;
       letter-spacing: 0.08em;
       text-transform: uppercase;
+      text-decoration: none;
       border: 2px solid var(--cream);
+      rotate: var(--tilt);
+      cursor: pointer;
+    }
+
+    @keyframes sticker-float {
+      0%, 100% {
+        translate: 0 0;
+        rotate: var(--tilt);
+      }
+      50% {
+        translate: 0 -4px;
+        rotate: calc(var(--tilt) * -0.5);
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .sticker {
+        animation: sticker-float 3.8s ease-in-out infinite;
+        transition: scale 180ms cubic-bezier(0.22, 1, 0.36, 1), translate 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+      }
+
+      .sticker:nth-child(2) {
+        animation-delay: -1.2s;
+      }
+
+      .sticker:nth-child(3) {
+        animation-delay: -2.4s;
+      }
+
+      .sticker:hover,
+      .sticker:focus-visible {
+        position: relative;
+        z-index: 2;
+        animation-play-state: paused;
+        scale: 1.08;
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+        filter: brightness(1.08);
+      }
+
+      .sticker:active {
+        scale: 0.98;
+      }
     }
 
     .sticker--rust {
+      --tilt: -1.5deg;
       background: var(--rust);
       color: var(--cream);
-      transform: rotate(-1.5deg);
     }
 
     .sticker--teal {
+      --tilt: 1.5deg;
       background: var(--teal);
       color: var(--bg);
       border-color: var(--bg);
-      transform: rotate(1.5deg);
     }
 
     .sticker--cream {
+      --tilt: -1deg;
       background: var(--cream);
       color: var(--bg);
       border-color: var(--rust);
-      transform: rotate(-1deg);
     }
 
     /* Hero */
@@ -508,10 +645,12 @@
 
     .hero-title {
       margin: 0;
-      font-weight: 900;
-      font-size: clamp(2.65rem, 1.35rem + 5.2vw, 4.9rem);
-      line-height: 0.95;
-      letter-spacing: -0.03em;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-synthesis: none;
+      font-size: clamp(2.15rem, 1.05rem + 4.6vw, 4.6rem);
+      line-height: 0.98;
+      letter-spacing: 0.01em;
       text-transform: uppercase;
     }
 
@@ -680,10 +819,12 @@
 
     .section-title {
       margin: 0;
-      font-weight: 900;
-      font-size: clamp(1.85rem, 1.2rem + 2.4vw, 2.85rem);
-      line-height: 1;
-      letter-spacing: -0.025em;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-synthesis: none;
+      font-size: clamp(1.65rem, 1.05rem + 2.2vw, 2.75rem);
+      line-height: 1.04;
+      letter-spacing: 0.01em;
       text-transform: uppercase;
     }
 
@@ -758,14 +899,12 @@
       line-height: 1.25;
     }
 
-    .placeholder-note {
-      margin: 0;
-      font-size: 0.86rem;
-      color: var(--cream-muted);
-      padding: 0.45rem 0.6rem;
-      border-radius: 8px;
-      background: rgba(249, 248, 227, 0.04);
-      border: 1px dashed var(--border-strong);
+    #signatures .card-title,
+    .award-box .card-title {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-synthesis: none;
+      letter-spacing: 0.01em;
     }
 
     .flag-note {
@@ -837,13 +976,34 @@
       background: var(--surface-alt);
     }
 
-    .highlight-media img {
+    .highlight-media img,
+    .highlight-media video,
+    .storefront-card img,
+    .storefront-card video {
+      position: absolute;
+      inset: 0;
       inline-size: 100%;
       block-size: 100%;
       object-fit: cover;
+      display: block;
+    }
+
+    .loop-poster {
+      z-index: 0;
+    }
+
+    .loop-video {
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 200ms ease;
+    }
+
+    .loop-video.is-playing {
+      opacity: 1;
     }
 
     .highlight-num {
+      z-index: 2;
       position: absolute;
       inset-block-start: 0.65rem;
       inset-inline-start: 0.65rem;
@@ -874,8 +1034,10 @@
 
     .highlight-title {
       margin: 0;
-      font-size: 1.18rem;
-      font-weight: 900;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-synthesis: none;
+      font-size: 1.14rem;
       text-transform: uppercase;
       letter-spacing: 0.02em;
     }
@@ -887,10 +1049,10 @@
       align-items: center;
     }
 
-    @media (min-width: 860px) {
+    @media (min-width: 960px) {
       .story-grid {
-        grid-template-columns: 0.92fr 1.08fr;
-        gap: 2.25rem;
+        grid-template-columns: 0.82fr 1.18fr;
+        gap: 2rem;
       }
     }
 
@@ -909,6 +1071,37 @@
       inline-size: 76px;
       block-size: 76px;
       flex-shrink: 0;
+    }
+
+    .story-showcase {
+      display: grid;
+      gap: 0.9rem;
+      align-items: stretch;
+    }
+
+    @media (min-width: 640px) {
+      .story-showcase {
+        grid-template-columns: minmax(190px, 240px) minmax(0, 1fr);
+      }
+    }
+
+    .story-player {
+      margin: 0 auto;
+      inline-size: min(100%, 280px);
+      aspect-ratio: 9 / 16;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 2px solid var(--rust);
+      background: var(--bg);
+      align-self: center;
+    }
+
+    .story-video {
+      display: block;
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+      background: var(--bg);
     }
 
     .ambience-mosaic {
@@ -1001,6 +1194,12 @@
 
     .reel-video {
       z-index: 1;
+      opacity: 0;
+      transition: opacity 200ms ease;
+    }
+
+    .reel-video.is-playing {
+      opacity: 1;
     }
 
     .reel-card.is-missing .reel-video,
@@ -1392,6 +1591,7 @@
     }
 
     .storefront-card {
+      position: relative;
       margin: 0;
       border-radius: var(--radius-lg);
       overflow: hidden;
@@ -1400,10 +1600,434 @@
       background: var(--bg);
     }
 
-    .storefront-card img {
+    .storefront-card--rust {
+      border-color: var(--rust);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-block-start: 0.45rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      color: var(--cream);
+    }
+
+    .status-pill::before {
+      content: "";
+      inline-size: 8px;
+      block-size: 8px;
+      border-radius: 50%;
+      background: var(--cream-muted);
+    }
+
+    .status-pill--open {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+
+    .status-pill--open::before {
+      background: var(--teal);
+    }
+
+    .status-pill--closed {
+      border-color: var(--rust-aa);
+      color: var(--rust-aa);
+    }
+
+    .status-pill--closed::before {
+      background: var(--rust-aa);
+    }
+
+    .pin-card {
+      margin-block-start: 1.5rem;
+      background: var(--bg);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 1.4rem 1.5rem;
+      display: grid;
+      gap: 1.1rem;
+    }
+
+    @media (min-width: 768px) {
+      .pin-card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+      }
+    }
+
+    .pin-brand {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .pin-svg {
+      flex-shrink: 0;
+      inline-size: 48px;
+      block-size: 48px;
+    }
+
+    .pin-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-block-start: 0.9rem;
+    }
+
+    @media (min-width: 960px) {
+      .pin-actions {
+        margin-block-start: 0;
+        flex-wrap: nowrap;
+        flex-shrink: 0;
+      }
+    }
+
+    /* Menu Bottom CTA & Demo Reservation Card */
+    .menu-cta {
+      margin-block-start: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.2rem 1.4rem;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+    }
+
+    .menu-cta .btn {
       inline-size: 100%;
-      block-size: 100%;
-      object-fit: cover;
+    }
+
+    @media (min-width: 640px) {
+      .menu-cta .btn {
+        inline-size: auto;
+      }
+    }
+
+    .reserve-card {
+      max-inline-size: 700px;
+      margin-inline: auto;
+      background: var(--surface);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 640px) {
+      .reserve-card {
+        padding: 1.85rem;
+      }
+    }
+
+    .reserve-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-block-end: 1rem;
+      border-block-end: 1px dashed var(--border-strong);
+    }
+
+    .reserve-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .reserve-demo-label {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(195, 62, 21, 0.18);
+      border: 1px solid var(--rust-aa);
+      color: var(--cream);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .reserve-progress {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--cream-muted);
+    }
+
+    .progress-dots {
+      display: inline-flex;
+      gap: 0.3rem;
+      align-items: center;
+    }
+
+    .progress-dot {
+      inline-size: 18px;
+      block-size: 6px;
+      border-radius: 999px;
+      background: rgba(249, 248, 227, 0.2);
+      transition: background-color 240ms ease, inline-size 240ms ease;
+    }
+
+    .progress-dot.is-active {
+      inline-size: 28px;
+      background: var(--rust);
+    }
+
+    .progress-dot.is-done {
+      background: var(--cream);
+    }
+
+    .reserve-back {
+      min-inline-size: 84px;
+      min-block-size: 44px;
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--cream);
+      border: 1px solid var(--border-strong);
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .reserve-back:hover:not(:disabled) {
+      background: var(--surface-alt);
+      border-color: var(--cream);
+    }
+
+    .reserve-back:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .reserve-step {
+      display: grid;
+      gap: 1.15rem;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes step-enter {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .reserve-step.is-entering {
+        animation: step-enter 250ms ease both;
+      }
+    }
+
+    .reserve-step-title {
+      margin: 0;
+      font-size: clamp(1.3rem, 2.8vw, 1.65rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1.15;
+    }
+
+    .reserve-step-sub {
+      margin: 0.25rem 0 0;
+      color: var(--cream-muted);
+      font-size: 0.92rem;
+    }
+
+    .chip-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+
+    @media (min-width: 560px) {
+      .chip-grid--party {
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+      }
+    }
+
+    .chip-grid--dates {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .chip-grid--dates .reserve-chip {
+      padding-inline: 0.35rem;
+      font-size: 0.82rem;
+    }
+
+    @media (min-width: 600px) {
+      .chip-grid--dates {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
+
+    .chip-grid--times {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    @media (min-width: 600px) {
+      .chip-grid--times {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .reserve-chip {
+      min-block-size: 46px;
+      padding: 0.55rem 0.65rem;
+      border-radius: 12px;
+      background: var(--bg);
+      color: var(--cream);
+      border: 1.5px solid var(--border-strong);
+      font: inherit;
+      font-weight: 800;
+      font-size: 0.88rem;
+      line-height: 1.2;
+      text-align: center;
+      cursor: pointer;
+      transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease, transform 200ms ease;
+    }
+
+    .reserve-chip:hover {
+      border-color: var(--rust-aa);
+      background: var(--surface-alt);
+    }
+
+    .reserve-chip[aria-pressed="true"] {
+      background: var(--rust);
+      color: var(--cream);
+      border-color: var(--cream);
+      box-shadow: 0 0 0 2px rgba(195, 62, 21, 0.35);
+    }
+
+    .reserve-chip small {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      opacity: 0.86;
+    }
+
+    .reserve-callout {
+      padding: 1.05rem 1.15rem;
+      border-radius: var(--radius);
+      background: var(--bg);
+      border: 1.5px solid var(--rust);
+      display: grid;
+      gap: 0.8rem;
+    }
+
+    .reserve-callout p {
+      margin: 0;
+      color: var(--cream);
+      font-weight: 600;
+    }
+
+    .reserve-summary {
+      margin: 0;
+      padding: 1rem 1.15rem;
+      border-radius: var(--radius);
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding-block-end: 0.65rem;
+      border-block-end: 1px solid var(--border);
+    }
+
+    .summary-row:last-child {
+      padding-block-end: 0;
+      border-block-end: 0;
+    }
+
+    .summary-k {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--rust-aa);
+    }
+
+    .summary-v {
+      font-weight: 800;
+      text-align: end;
+      color: var(--cream);
+    }
+
+    .reserve-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .reserve-actions .btn {
+      inline-size: 100%;
+    }
+
+    @media (min-width: 560px) {
+      .reserve-actions {
+        flex-direction: row;
+        justify-content: flex-end;
+      }
+      .reserve-actions .btn {
+        inline-size: auto;
+      }
+    }
+
+    .reserve-field-group {
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .reserve-final-banner {
+      padding: 1.1rem 1.2rem;
+      border-radius: var(--radius);
+      background: var(--bg);
+      border: 2px solid var(--rust);
+      display: grid;
+      gap: 0.4rem;
+    }
+
+    .reserve-final-banner strong {
+      font-size: 1.1rem;
+      color: var(--cream);
+    }
+
+    .reserve-final-banner p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--cream-muted);
     }
 
     /* Location & Hours */
@@ -1501,10 +2125,6 @@
         </span>
       </a>
 
-      <button type="button" class="nav-toggle" id="open-menu-btn" aria-haspopup="dialog" aria-controls="mobile-menu">
-        Menu
-      </button>
-
       <nav class="desktop-nav" aria-label="Primary">
         <ul class="nav-list">
           <li><a href="#signatures">Signatures</a></li>
@@ -1516,6 +2136,13 @@
           <li><a href="#location">Location &amp; Hours</a></li>
         </ul>
       </nav>
+
+      <div class="header-actions">
+        <a href="#reserve" class="header-reserve">Reserve a table</a>
+        <button type="button" class="nav-toggle" id="open-menu-btn" aria-haspopup="dialog" aria-controls="mobile-menu">
+          Menu
+        </button>
+      </div>
     </div>
   </header>
 
@@ -1533,6 +2160,7 @@
           <li><a href="#story">Our Story <span aria-hidden="true">→</span></a></li>
           <li><a href="#instagram">Instagram <span aria-hidden="true">→</span></a></li>
           <li><a href="#reviews">Awards &amp; Reviews <span aria-hidden="true">→</span></a></li>
+          <li><a href="#reserve">Reserve a Table <span aria-hidden="true">→</span></a></li>
           <li><a href="#location">Location &amp; Hours <span aria-hidden="true">→</span></a></li>
         </ul>
       </nav>
@@ -1557,12 +2185,13 @@
           </p>
           <div class="btn-row">
             <a href="#menu" class="btn btn--rust">See menu</a>
+            <a href="#reserve" class="btn btn--outline">Reserve a table</a>
             <a href="#location" class="btn btn--outline">Find us</a>
           </div>
           <div class="sticker-row" aria-label="Diner highlights">
-            <span class="sticker sticker--rust">Smash That Craving</span>
-            <span class="sticker sticker--teal">14-Hr Smoked Brisket</span>
-            <span class="sticker sticker--cream">Stay Caffeinated</span>
+            <a href="#signatures" class="sticker sticker--rust">Smash That Craving</a>
+            <a href="#highlights" class="sticker sticker--teal">14-Hr Smoked Brisket</a>
+            <a href="#menu" class="sticker sticker--cream">Stay Caffeinated</a>
           </div>
           <a href="#reviews" class="hero-award-chip">
             <img src="images/award-plaque.webp" alt="Times Hospitality Icons Coimbatore 2026 Award Plaque" width="44" height="56">
@@ -1719,6 +2348,14 @@
           <div id="menu-grid" class="grid-3"></div>
           <div id="menu-boards" class="menu-boards"></div>
         </div>
+
+        <div class="menu-cta" data-reveal>
+          <div>
+            <span class="fact-label">Coimbatore Diner · 12:00 PM – 10:30 PM</span>
+            <strong style="font-size:1.05rem;">Planning a table with friends?</strong>
+          </div>
+          <a href="#reserve" class="btn btn--rust">Reserve a table</a>
+        </div>
       </div>
     </section>
 
@@ -1735,37 +2372,37 @@
         <div class="grid-3">
           <article class="highlight-card" data-reveal>
             <div class="highlight-media zoom-frame">
-              <img src="images/ambience-wall.webp" alt="Smokesmash interior SMOKE wall and FIRE UP signage" width="960" height="437" loading="lazy">
+              <img class="loop-poster" src="images/highlight-smash.webp" alt="Beef patty smashed onto the hot flat-top grill at Smokesmash" width="720" height="406" loading="lazy">
+              <video class="loop-video" data-role="ambient" data-src="videos/highlight-smash.mp4" poster="images/highlight-smash.webp" muted loop playsinline preload="none" aria-label="Beef patty smash on the flat-top grill"></video>
               <span class="highlight-num">01</span>
             </div>
             <div class="highlight-body">
               <h3 class="highlight-title">Double Smash Patties</h3>
               <p class="menu-desc">Double smash patties seared crisp with American cheese, pickles &amp; SS Special Sauce (OG Smash ₹485, Brisket Smash ₹795).</p>
-              <p class="placeholder-note">[Patty weight &amp; beef/lamb grind blend placeholder]</p>
             </div>
           </article>
 
           <article class="highlight-card highlight-card--teal" data-reveal>
             <div class="highlight-media zoom-frame">
-              <img src="images/ambience-kitchen.webp" alt="Smokesmash open kitchen pass with 14-Hour Smoked Brisket Tray and House-Made Brioche Buns signage" width="900" height="675" loading="lazy">
+              <img class="loop-poster" src="images/highlight-brioche.webp" alt="Freshly baked house-made brioche buns on a sheet tray by the oven at Smokesmash" width="720" height="406" loading="lazy">
+              <video class="loop-video" data-role="ambient" data-src="videos/highlight-brioche.mp4" poster="images/highlight-brioche.webp" muted loop playsinline preload="none" aria-label="House-made brioche buns lifted on a baking tray"></video>
               <span class="highlight-num">02</span>
             </div>
             <div class="highlight-body">
               <h3 class="highlight-title">14-Hour Smoked Brisket &amp; Brioche</h3>
               <p class="menu-desc">14-hour smoked brisket trays (₹940 serves 1 up to ₹4,995 serves 3–4) paired with house-made brioche buns.</p>
-              <p class="placeholder-note">[Smoker wood &amp; daily bake schedule placeholder]</p>
             </div>
           </article>
 
           <article class="highlight-card" data-reveal>
             <div class="highlight-media zoom-frame">
-              <img src="images/cold-coffee.webp" alt="Iced cold coffee on Smoke Smash coaster over teal-and-white checkered tile table" width="800" height="1067" loading="lazy">
+              <img class="loop-poster" src="images/highlight-coffee.webp" alt="Barista tamping fresh espresso behind the Smokesmash coffee counter" width="720" height="406" loading="lazy">
+              <video class="loop-video" data-role="ambient" data-src="videos/highlight-coffee.mp4" poster="images/highlight-coffee.webp" muted loop playsinline preload="none" aria-label="Barista preparing espresso at Smokesmash"></video>
               <span class="highlight-num">03</span>
             </div>
             <div class="highlight-body">
               <h3 class="highlight-title">Specialty Coffee &amp; Shakes</h3>
               <p class="menu-desc">Espresso bar (₹140–₹295), cold coffees (₹295–₹325), and thick shakes including Tiramisu &amp; Lotus Biscoff (₹375–₹395).</p>
-              <p class="placeholder-note">[Coffee bean origin &amp; roast profile placeholder]</p>
             </div>
           </article>
         </div>
@@ -1791,26 +2428,37 @@
           </p>
 
           <div class="sticker-row" aria-label="Wall art slogans">
-            <span class="sticker sticker--teal">Smash. Serve.</span>
-            <span class="sticker sticker--rust">Bun Appétit</span>
-            <span class="sticker sticker--cream">Hot Off Smoker</span>
+            <a href="#signatures" class="sticker sticker--teal">Smash. Serve.</a>
+            <a href="#menu" class="sticker sticker--rust">Bun Appétit</a>
+            <a href="#highlights" class="sticker sticker--cream">Hot Off Smoker</a>
           </div>
-
-          <p class="placeholder-note">
-            [Founder story, kitchen origin &amp; sourcing details placeholder — confirm directly with the Smokesmash team.]
-          </p>
         </div>
 
-        <div class="ambience-mosaic" data-reveal>
-          <figure class="mosaic-card mosaic-card--tall zoom-frame">
-            <img src="images/ambience-interior.webp" alt="Smokesmash dining room with concentric ceiling lights, teal booths, checkered tile tables, and burger mural" width="900" height="1200" loading="lazy">
+        <div class="story-showcase" data-reveal>
+          <figure class="story-player">
+            <video
+              class="story-video"
+              data-role="story"
+              data-src="videos/story-origin.mp4"
+              poster="images/story-origin.webp"
+              controls
+              playsinline
+              preload="none"
+              aria-label="Smokesmash origin story video with founder Jeyanth"
+            ></video>
           </figure>
-          <figure class="mosaic-card zoom-frame">
-            <img src="images/ambience-wall.webp" alt="Interior wall with glowing SMOKE sign, round convex mirrors, and diner decals" width="960" height="437" loading="lazy">
-          </figure>
-          <figure class="mosaic-card zoom-frame">
-            <img src="images/ambience-kitchen.webp" alt="Open kitchen pass with wavy black-and-white tile band and backlit menu boards" width="900" height="675" loading="lazy">
-          </figure>
+
+          <div class="ambience-mosaic">
+            <figure class="mosaic-card mosaic-card--tall zoom-frame">
+              <img src="images/ambience-interior.webp" alt="Smokesmash dining room with concentric ceiling lights, teal booths, checkered tile tables, and burger mural" width="900" height="1200" loading="lazy">
+            </figure>
+            <figure class="mosaic-card zoom-frame">
+              <img src="images/ambience-wall.webp" alt="Interior wall with glowing SMOKE sign, round convex mirrors, and diner decals" width="960" height="437" loading="lazy">
+            </figure>
+            <figure class="mosaic-card zoom-frame">
+              <img src="images/ambience-kitchen.webp" alt="Open kitchen pass with wavy black-and-white tile band and backlit menu boards" width="900" height="675" loading="lazy">
+            </figure>
+          </div>
         </div>
       </div>
     </section>
@@ -1823,20 +2471,21 @@
         <div class="section-head" data-reveal>
           <div>
             <p class="eyebrow">@smokesmash.in</p>
-            <h2 class="section-title">From our Instagram</h2>
+            <h2 class="section-title">From their Instagram</h2>
           </div>
-          <a href="http://instagram.com/smokesmash.in" target="_blank" rel="noopener noreferrer" class="btn btn--rust">
+          <a href="https://www.instagram.com/smokesmash.in/" target="_blank" rel="noopener noreferrer" class="btn btn--rust">
             Follow us ↗
           </a>
         </div>
 
         <div class="reel-track" id="reel-track">
           <article class="reel-card" data-reveal>
-            <img class="reel-poster" src="images/reel-1.webp" alt="Smokesmash reel 1 poster" width="720" height="1280" loading="lazy">
+            <img class="reel-poster" src="images/reel-s02.webp" alt="Smokesmash close-up smash burger and brisket kitchen reel" width="720" height="1280" loading="lazy">
             <video
               class="reel-video"
-              src="videos/reel-1.mp4"
-              poster="images/reel-1.webp"
+              data-role="reel"
+              data-src="videos/reel-s02.mp4"
+              poster="images/reel-s02.webp"
               muted
               loop
               playsinline
@@ -1847,17 +2496,17 @@
             <button type="button" class="reel-sound" aria-label="Unmute reel 1">Unmute</button>
             <div class="reel-overlay">
               <span class="reel-handle">@smokesmash.in</span>
-              <p class="reel-caption">[Short caption placeholder]</p>
-              <a class="reel-watch" href="#instagram" aria-label="Watch reel 1 on Instagram (URL placeholder)">Watch on Instagram [URL placeholder]</a>
+              <a class="reel-watch" href="https://www.instagram.com/smokesmash.in/" target="_blank" rel="noopener noreferrer">Watch on Instagram ↗</a>
             </div>
           </article>
 
           <article class="reel-card" data-reveal>
-            <img class="reel-poster" src="images/reel-2.webp" alt="Smokesmash reel 2 poster" width="720" height="1280" loading="lazy">
+            <img class="reel-poster" src="images/reel-s04.webp" alt="Smokesmash Coimbatore soft launch day reel" width="720" height="1280" loading="lazy">
             <video
               class="reel-video"
-              src="videos/reel-2.mp4"
-              poster="images/reel-2.webp"
+              data-role="reel"
+              data-src="videos/reel-s04.mp4"
+              poster="images/reel-s04.webp"
               muted
               loop
               playsinline
@@ -1868,8 +2517,28 @@
             <button type="button" class="reel-sound" aria-label="Unmute reel 2">Unmute</button>
             <div class="reel-overlay">
               <span class="reel-handle">@smokesmash.in</span>
-              <p class="reel-caption">[Short caption placeholder]</p>
-              <a class="reel-watch" href="#instagram" aria-label="Watch reel 2 on Instagram (URL placeholder)">Watch on Instagram [URL placeholder]</a>
+              <a class="reel-watch" href="https://www.instagram.com/smokesmash.in/" target="_blank" rel="noopener noreferrer">Watch on Instagram ↗</a>
+            </div>
+          </article>
+
+          <article class="reel-card" data-reveal>
+            <img class="reel-poster" src="images/reel-s01.webp" alt="Smokesmash diner hosting day reel" width="720" height="1280" loading="lazy">
+            <video
+              class="reel-video"
+              data-role="reel"
+              data-src="videos/reel-s01.mp4"
+              poster="images/reel-s01.webp"
+              muted
+              loop
+              playsinline
+              preload="none"
+            ></video>
+            <button type="button" class="reel-toggle" aria-label="Play or pause reel 3"></button>
+            <span class="reel-state" aria-hidden="true">Paused</span>
+            <button type="button" class="reel-sound" aria-label="Unmute reel 3">Unmute</button>
+            <div class="reel-overlay">
+              <span class="reel-handle">@smokesmash.in</span>
+              <a class="reel-watch" href="https://www.instagram.com/smokesmash.in/" target="_blank" rel="noopener noreferrer">Watch on Instagram ↗</a>
             </div>
           </article>
         </div>
@@ -1932,6 +2601,42 @@
       </div>
     </section>
 
+    <div class="tile-band" aria-hidden="true"></div>
+
+    <!-- 7C. TABLE RESERVATION DEMO -->
+    <section id="reserve" class="section">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="eyebrow">Concept Mockup</p>
+            <h2 class="section-title">Reserve a Table</h2>
+          </div>
+          <p class="section-sub">
+            Interactive booking flow preview using opening hours (12:00 PM – 10:30 PM IST). Concept only — nothing is sent or booked.
+          </p>
+        </div>
+
+        <div class="reserve-card" id="reserve-card" data-reveal>
+          <div class="reserve-topbar">
+            <div class="reserve-meta">
+              <span class="reserve-demo-label">Demo booking</span>
+              <div class="reserve-progress" id="reserve-progress" aria-live="polite">
+                <span id="reserve-progress-text">Step 1 of 3</span>
+                <span class="progress-dots" aria-hidden="true">
+                  <span class="progress-dot is-active" data-dot="1"></span>
+                  <span class="progress-dot" data-dot="2"></span>
+                  <span class="progress-dot" data-dot="3"></span>
+                </span>
+              </div>
+            </div>
+            <button type="button" id="reserve-back-btn" class="reserve-back" disabled>← Back</button>
+          </div>
+
+          <div id="reserve-body" class="reserve-step" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- 8. LOCATION, HOURS & FOOTER -->
     <section id="location" class="section section--alt">
       <div class="container">
@@ -1951,6 +2656,7 @@
             <div class="info-item">
               <span class="fact-label">Hours</span>
               <div class="fact-val">12:00 PM – 10:30 PM</div>
+              <span id="ist-status" class="status-pill" aria-live="polite">Asia/Kolkata · 12:00 PM – 10:30 PM</span>
             </div>
             <div class="info-item">
               <span class="fact-label">Phone</span>
@@ -1961,27 +2667,44 @@
               <div class="fact-val">₹400 – ₹1,200</div>
             </div>
             <div class="info-item">
-              <span class="fact-label">Links</span>
+              <span class="fact-label">Instagram</span>
               <div class="btn-row" style="margin-block-start:0.5rem;">
-                <a href="https://share.google/ChCHTxM7MtKofoNg2" target="_blank" rel="noopener noreferrer" class="btn btn--rust">Google Maps ↗</a>
-                <a href="http://instagram.com/smokesmash.in" target="_blank" rel="noopener noreferrer" class="btn btn--outline">Follow us</a>
+                <a href="https://www.instagram.com/smokesmash.in/" target="_blank" rel="noopener noreferrer" class="btn btn--outline">Follow @smokesmash.in ↗</a>
               </div>
             </div>
           </div>
 
           <div class="visit-media" data-reveal>
-            <div class="map-frame">
-              <iframe
-                title="Smokesmash Coimbatore on Google Maps"
-                src="https://maps.google.com/maps?q=49,+Nava+India+Rd,+Avarampalayam,+Coimbatore,+Tamil+Nadu+641037&t=&z=16&ie=UTF8&iwloc=&output=embed"
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-              ></iframe>
-            </div>
             <figure class="storefront-card zoom-frame">
               <img src="images/ambience-storefront.webp" alt="Smokesmash Coimbatore exterior night storefront with English and Tamil illuminated signage" width="900" height="675" loading="lazy">
             </figure>
+            <figure class="storefront-card storefront-card--rust zoom-frame">
+              <img class="loop-poster" src="images/location-arrival.webp" alt="Guests arriving inside the Smokesmash Coimbatore dining room" width="720" height="406" loading="lazy">
+              <video class="loop-video" data-role="ambient" data-src="videos/location-arrival.mp4" poster="images/location-arrival.webp" muted loop playsinline preload="none" aria-label="Guests walking into Smokesmash and being seated"></video>
+            </figure>
           </div>
+        </div>
+
+        <div class="pin-card" data-reveal>
+          <div class="pin-card-head">
+            <div class="pin-brand">
+              <svg class="pin-svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="Smokesmash location pin">
+                <rect x="2" y="2" width="44" height="44" rx="12" fill="#1E2229" stroke="#F9F8E3" stroke-opacity="0.28" stroke-width="1.5"/>
+                <path d="M24 9C17.9 9 13 13.9 13 20c0 8.1 11 19 11 19s11-10.9 11-19c0-6.1-4.9-11-11-11z" fill="#C33E15" stroke="#F9F8E3" stroke-width="2"/>
+                <circle cx="24" cy="20" r="4.2" fill="#F9F8E3"/>
+              </svg>
+              <div>
+                <span class="fact-label">Directions &amp; Map</span>
+                <div class="fact-val">49, Nava India Rd, Avarampalayam, Coimbatore, Tamil Nadu 641037</div>
+              </div>
+            </div>
+            <div class="pin-actions">
+              <a href="https://share.google/ChCHTxM7MtKofoNg2" target="_blank" rel="noopener noreferrer" class="btn btn--rust">Open in Google Maps ↗</a>
+              <a href="https://maps.apple.com/?q=49,+Nava+India+Rd,+Avarampalayam,+Coimbatore,+Tamil+Nadu+641037" target="_blank" rel="noopener noreferrer" class="btn btn--outline">Open in Apple Maps ↗</a>
+              <button type="button" id="load-map-btn" class="btn btn--outline" aria-expanded="false" aria-controls="map-slot">Load map</button>
+            </div>
+          </div>
+          <div id="map-slot" hidden></div>
         </div>
       </div>
     </section>
@@ -2334,61 +3057,205 @@
       renderReviews();
 
       // 4. Gentle fade-and-rise on scroll (once per element; safe if JS fails)
-      const revealEls = document.querySelectorAll("[data-reveal]");
+      const revealEls = Array.from(document.querySelectorAll("[data-reveal]"));
       if ("IntersectionObserver" in window && revealEls.length) {
         document.documentElement.classList.add("reveal-ready");
+        const revealVisible = () => {
+          const cutoff = window.innerHeight * 0.98;
+          revealEls.forEach(el => {
+            if (!el.classList.contains("is-visible") && el.getBoundingClientRect().top <= cutoff) {
+              el.classList.add("is-visible");
+            }
+          });
+        };
         const revealObserver = new IntersectionObserver((entries, obs) => {
           entries.forEach(entry => {
-            if (entry.isIntersecting) {
+            if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight) {
               entry.target.classList.add("is-visible");
               obs.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.12 });
+        }, { threshold: 0.01 });
         revealEls.forEach(el => revealObserver.observe(el));
+        window.addEventListener("scroll", revealVisible, { passive: true });
+        window.addEventListener("resize", revealVisible, { passive: true });
+        revealVisible();
       }
 
-      // 5. Custom 9:16 reel cards playback (desktop hover/focus, touch IntersectionObserver, single active video)
+      // 5. Location IST live status (12:00 PM - 10:30 PM Asia/Kolkata) & click-to-load map
+      const statusEl = document.getElementById("ist-status");
+      function updateIstStatus() {
+        if (!statusEl) return;
+        try {
+          const parts = new Intl.DateTimeFormat("en-US", {
+            timeZone: "Asia/Kolkata",
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: false
+          }).formatToParts(new Date());
+          const hRaw = Number(parts.find(p => p.type === "hour").value);
+          const m = Number(parts.find(p => p.type === "minute").value);
+          const h = hRaw % 24;
+          const mins = h * 60 + m;
+          const isOpen = mins >= 12 * 60 && mins < 22 * 60 + 30;
+          statusEl.textContent = isOpen
+            ? "Open now · Closes 10:30 PM IST"
+            : "Closed · Opens 12:00 PM IST";
+          statusEl.classList.toggle("status-pill--open", isOpen);
+          statusEl.classList.toggle("status-pill--closed", !isOpen);
+        } catch (_) {}
+      }
+      updateIstStatus();
+      setInterval(updateIstStatus, 60000);
+
+      const loadMapBtn = document.getElementById("load-map-btn");
+      const mapSlot = document.getElementById("map-slot");
+      if (loadMapBtn && mapSlot) {
+        loadMapBtn.addEventListener("click", () => {
+          if (mapSlot.childElementCount) return;
+          const frameWrap = document.createElement("div");
+          frameWrap.className = "map-frame";
+          const iframe = document.createElement("iframe");
+          iframe.title = "Smokesmash Coimbatore on Google Maps";
+          iframe.src = "https://maps.google.com/maps?q=49,+Nava+India+Rd,+Avarampalayam,+Coimbatore,+Tamil+Nadu+641037&t=&z=16&ie=UTF8&iwloc=&output=embed";
+          iframe.loading = "lazy";
+          iframe.referrerPolicy = "no-referrer-when-downgrade";
+          frameWrap.appendChild(iframe);
+          mapSlot.hidden = false;
+          mapSlot.appendChild(frameWrap);
+          loadMapBtn.setAttribute("aria-expanded", "true");
+          loadMapBtn.textContent = "Map loaded";
+          loadMapBtn.disabled = true;
+        });
+      }
+
+      // 6. Unified video coordinator:
+      //    - lazy loads src when near viewport
+      //    - strictly ONE video in motion at a time across highlights, story, reels, location
+      //    - pauses off-screen videos & respects prefers-reduced-motion
+      const allVideos = Array.from(document.querySelectorAll("video[data-src]"));
+      const ambientVideos = allVideos.filter(v => v.dataset.role === "ambient");
       const reelCards = Array.from(document.querySelectorAll(".reel-card"));
+      const storyVideo = document.querySelector('video[data-role="story"]');
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
       const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
-      const reelRatios = new Map();
+      const visibleRatios = new Map();
+      let activeVideo = null;
+      let ambientIndex = 0;
 
-      function updateReelUI(card, playing) {
+      function ensureSrc(video) {
+        if (video && !video.getAttribute("src") && video.dataset.src) {
+          video.setAttribute("src", video.dataset.src);
+          video.load();
+        }
+      }
+
+      function updateReelUI(video, playing) {
+        const card = video.closest(".reel-card");
+        if (!card) return;
         const stateEl = card.querySelector(".reel-state");
         if (stateEl) stateEl.textContent = playing ? "Playing" : "Paused";
       }
 
-      function pauseVideo(card, reset) {
-        const video = card.querySelector(".reel-video");
+      function pauseSingleVideo(video, resetTime) {
         if (!video) return;
         video.pause();
-        if (reset) {
+        video.classList.remove("is-playing");
+        if (resetTime) {
           try { video.currentTime = 0; } catch (_) {}
         }
-        updateReelUI(card, false);
+        updateReelUI(video, false);
+        if (activeVideo === video) activeVideo = null;
       }
 
-      function playOnly(targetCard) {
-        if (!targetCard || targetCard.classList.contains("is-missing")) return;
-        const video = targetCard.querySelector(".reel-video");
-        if (!video) return;
-
-        reelCards.forEach(c => {
-          if (c !== targetCard) pauseVideo(c, finePointer.matches);
+      function playExclusive(video) {
+        if (!video) return false;
+        const card = video.closest(".reel-card");
+        if (card && card.classList.contains("is-missing")) return false;
+        ensureSrc(video);
+        allVideos.forEach(other => {
+          if (other !== video) {
+            const isDesktopReel = finePointer.matches && other.dataset.role === "reel";
+            pauseSingleVideo(other, isDesktopReel);
+          }
         });
-
+        activeVideo = video;
         const p = video.play();
         if (p && typeof p.then === "function") {
-          p.then(() => updateReelUI(targetCard, true)).catch(() => {
-            if (video.error || video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
-              targetCard.classList.add("is-missing");
+          p.then(() => {
+            if (activeVideo !== video) {
+              video.pause();
+              return;
             }
-            updateReelUI(targetCard, false);
+            video.classList.add("is-playing");
+            updateReelUI(video, true);
+          }).catch(() => {
+            if (card && (video.error || video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE)) {
+              card.classList.add("is-missing");
+            }
+            pauseSingleVideo(video, false);
           });
         } else {
-          updateReelUI(targetCard, !video.paused);
+          video.classList.add("is-playing");
+          updateReelUI(video, true);
         }
+        return true;
+      }
+
+      function isUserVideoActive() {
+        return activeVideo && !activeVideo.paused && (activeVideo === storyVideo || activeVideo.dataset.role === "reel");
+      }
+
+      function syncAmbientPlayback() {
+        if (reducedMotion.matches || isUserVideoActive()) return;
+        const visibleAmbient = ambientVideos.filter(v => (visibleRatios.get(v) || 0) >= 0.35);
+        if (!visibleAmbient.length) {
+          ambientVideos.forEach(v => pauseSingleVideo(v, false));
+          return;
+        }
+        const hovered = visibleAmbient.find(v => {
+          const holder = v.closest(".highlight-card, .storefront-card");
+          return holder && holder.matches(":hover");
+        });
+        const chosen = hovered || visibleAmbient[ambientIndex % visibleAmbient.length];
+        if (chosen && activeVideo !== chosen) {
+          playExclusive(chosen);
+        }
+      }
+
+      setInterval(() => {
+        if (reducedMotion.matches || isUserVideoActive()) return;
+        const visibleAmbient = ambientVideos.filter(v => (visibleRatios.get(v) || 0) >= 0.35);
+        if (visibleAmbient.length > 1) {
+          ambientIndex = (ambientIndex + 1) % visibleAmbient.length;
+          syncAmbientPlayback();
+        }
+      }, 3600);
+
+      ambientVideos.forEach(video => {
+        const holder = video.closest(".highlight-card, .storefront-card");
+        if (!holder) return;
+        holder.addEventListener("mouseenter", () => {
+          if (!reducedMotion.matches && !isUserVideoActive()) playExclusive(video);
+        });
+      });
+
+      if (storyVideo) {
+        storyVideo.addEventListener("play", () => {
+          ensureSrc(storyVideo);
+          allVideos.forEach(other => {
+            if (other !== storyVideo) pauseSingleVideo(other, false);
+          });
+          activeVideo = storyVideo;
+        });
+        storyVideo.addEventListener("pause", () => {
+          if (activeVideo === storyVideo) activeVideo = null;
+          syncAmbientPlayback();
+        });
+        storyVideo.addEventListener("ended", () => {
+          if (activeVideo === storyVideo) activeVideo = null;
+          syncAmbientPlayback();
+        });
       }
 
       reelCards.forEach(card => {
@@ -2398,31 +3265,37 @@
 
         video.addEventListener("error", () => {
           card.classList.add("is-missing");
-          updateReelUI(card, false);
+          pauseSingleVideo(video, false);
         });
 
-        // Desktop: play on hover or keyboard focus, pause & reset on leave
         card.addEventListener("mouseenter", () => {
-          if (finePointer.matches && !reducedMotion.matches) playOnly(card);
+          if (finePointer.matches && !reducedMotion.matches) playExclusive(video);
         });
         card.addEventListener("mouseleave", () => {
-          if (finePointer.matches) pauseVideo(card, true);
+          if (finePointer.matches) {
+            pauseSingleVideo(video, true);
+            syncAmbientPlayback();
+          }
         });
         card.addEventListener("focusin", () => {
-          if (finePointer.matches && !reducedMotion.matches) playOnly(card);
+          if (finePointer.matches && !reducedMotion.matches) playExclusive(video);
         });
         card.addEventListener("focusout", e => {
-          if (finePointer.matches && !card.contains(e.relatedTarget)) pauseVideo(card, true);
+          if (finePointer.matches && !card.contains(e.relatedTarget)) {
+            pauseSingleVideo(video, true);
+            syncAmbientPlayback();
+          }
         });
 
-        // Tap / click toggles play & pause
         toggleBtn.addEventListener("click", () => {
           if (card.classList.contains("is-missing")) return;
-          if (video.paused) playOnly(card);
-          else pauseVideo(card, false);
+          if (video.paused) playExclusive(video);
+          else {
+            pauseSingleVideo(video, false);
+            syncAmbientPlayback();
+          }
         });
 
-        // Separate sound button
         soundBtn.addEventListener("click", e => {
           e.stopPropagation();
           video.muted = !video.muted;
@@ -2431,31 +3304,343 @@
         });
       });
 
-      // Touch screens: play only the most visible card via IntersectionObserver
-      if ("IntersectionObserver" in window && reelCards.length) {
-        const reelObserver = new IntersectionObserver(entries => {
-          entries.forEach(entry => reelRatios.set(entry.target, entry.intersectionRatio));
-          if (finePointer.matches || reducedMotion.matches) return;
+      if ("IntersectionObserver" in window && allVideos.length) {
+        const loadObserver = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              ensureSrc(entry.target);
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { rootMargin: "320px 0px" });
+        allVideos.forEach(v => loadObserver.observe(v));
 
-          let bestCard = null;
-          let bestRatio = 0.49;
-          reelCards.forEach(card => {
-            if (card.classList.contains("is-missing")) return;
-            const r = reelRatios.get(card) || 0;
-            if (r > bestRatio) {
-              bestRatio = r;
-              bestCard = card;
+        const playObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            const v = entry.target;
+            visibleRatios.set(v, entry.intersectionRatio);
+            if (!entry.isIntersecting || entry.intersectionRatio < 0.15) {
+              if (!v.paused) pauseSingleVideo(v, false);
             }
           });
 
-          if (bestCard) {
-            playOnly(bestCard);
-          } else {
-            reelCards.forEach(c => pauseVideo(c, false));
+          if (!finePointer.matches && !reducedMotion.matches) {
+            let bestReel = null;
+            let bestRatio = 0.5;
+            reelCards.forEach(card => {
+              if (card.classList.contains("is-missing")) return;
+              const v = card.querySelector(".reel-video");
+              const r = visibleRatios.get(v) || 0;
+              if (r > bestRatio) {
+                bestRatio = r;
+                bestReel = v;
+              }
+            });
+            if (bestReel && activeVideo !== storyVideo) {
+              playExclusive(bestReel);
+              return;
+            }
           }
-        }, { threshold: [0, 0.25, 0.5, 0.75, 1] });
+          syncAmbientPlayback();
+        }, { threshold: [0, 0.15, 0.35, 0.5, 0.75, 1] });
 
-        reelCards.forEach(card => reelObserver.observe(card));
+        allVideos.forEach(v => playObserver.observe(v));
+      }
+
+      if (typeof reducedMotion.addEventListener === "function") {
+        reducedMotion.addEventListener("change", () => {
+          if (reducedMotion.matches) {
+            allVideos.forEach(v => {
+              if (v !== storyVideo) pauseSingleVideo(v, false);
+            });
+          } else {
+            syncAmbientPlayback();
+          }
+        });
+      }
+
+      // 7. Concept table reservation mockup (no network, no storage, Asia/Kolkata hours 12:00 PM - 10:30 PM)
+      const reserveBody = document.getElementById("reserve-body");
+      const reserveBackBtn = document.getElementById("reserve-back-btn");
+      const reserveProgressText = document.getElementById("reserve-progress-text");
+      const reserveDots = Array.from(document.querySelectorAll("[data-dot]"));
+
+      if (reserveBody && reserveBackBtn && reserveProgressText) {
+        const PARTY_CHOICES = ["1", "2", "3", "4", "5", "6", "7+"];
+        const OPEN_MINS = 12 * 60;
+        const LAST_SLOT_MINS = 22 * 60; // 10:00 PM (inside 12:00 PM - 10:30 PM hours)
+        const state = {
+          step: 1,
+          party: "2",
+          dateIndex: 0,
+          timeMins: null
+        };
+
+        function getIstNow() {
+          const parts = new Intl.DateTimeFormat("en-US", {
+            timeZone: "Asia/Kolkata",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit",
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: false
+          }).formatToParts(new Date());
+          const get = t => Number(parts.find(p => p.type === t).value);
+          const hour = get("hour") % 24;
+          return {
+            year: get("year"),
+            month: get("month"),
+            day: get("day"),
+            mins: hour * 60 + get("minute")
+          };
+        }
+
+        function getDateOptions() {
+          const now = getIstNow();
+          const baseUtcNoon = Date.UTC(now.year, now.month - 1, now.day, 12, 0, 0);
+          const wkFmt = new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", weekday: "short" });
+          const mdFmt = new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short" });
+          const fullFmt = new Intl.DateTimeFormat("en-IN", {
+            timeZone: "Asia/Kolkata",
+            weekday: "short",
+            day: "numeric",
+            month: "short",
+            year: "numeric"
+          });
+          const list = [];
+          for (let i = 0; i <= 14; i++) {
+            const d = new Date(baseUtcNoon + i * 86400000);
+            list.push({
+              index: i,
+              topLabel: i === 0 ? "Today" : (i === 1 ? "Tomorrow" : wkFmt.format(d)),
+              subLabel: mdFmt.format(d),
+              fullLabel: (i === 0 ? "Today, " : (i === 1 ? "Tomorrow, " : "")) + fullFmt.format(d)
+            });
+          }
+          return list;
+        }
+
+        function formatSlot(mins) {
+          const h24 = Math.floor(mins / 60);
+          const m = mins % 60;
+          const period = h24 >= 12 ? "PM" : "AM";
+          const h12 = h24 % 12 || 12;
+          return `${h12}:${String(m).padStart(2, "0")} ${period}`;
+        }
+
+        function getTimeSlotsForDate(dateIndex) {
+          const nowIst = getIstNow();
+          const slots = [];
+          for (let mins = OPEN_MINS; mins <= LAST_SLOT_MINS; mins += 30) {
+            if (dateIndex === 0 && mins <= nowIst.mins) continue;
+            slots.push({ mins, label: formatSlot(mins) });
+          }
+          return slots;
+        }
+
+        function updateTopBar() {
+          reserveBackBtn.disabled = state.step === 1;
+          reserveProgressText.textContent = state.step <= 3 ? `Step ${state.step} of 3` : "Demo complete";
+          reserveDots.forEach(dot => {
+            const n = Number(dot.dataset.dot);
+            dot.classList.toggle("is-active", state.step === n);
+            dot.classList.toggle("is-done", state.step > n);
+          });
+        }
+
+        function renderReserveStep(focusTargetSelector) {
+          updateTopBar();
+          const dates = getDateOptions();
+          const activeDate = dates[state.dateIndex] || dates[0];
+          const timeSlots = getTimeSlotsForDate(activeDate.index);
+
+          if (state.timeMins !== null && !timeSlots.some(s => s.mins === state.timeMins)) {
+            state.timeMins = null;
+          }
+
+          reserveBody.classList.remove("is-entering");
+          void reserveBody.offsetWidth;
+          reserveBody.classList.add("is-entering");
+
+          if (state.step === 1) {
+            const isLarge = state.party === "7+";
+            reserveBody.innerHTML = `
+              <div>
+                <h3 class="reserve-step-title" tabindex="-1">How many guests?</h3>
+                <p class="reserve-step-sub">Choose your party size for dining at 49, Nava India Rd.</p>
+              </div>
+              <div class="chip-grid chip-grid--party" role="group" aria-label="Party size">
+                ${PARTY_CHOICES.map(val => `
+                  <button type="button" class="reserve-chip" data-party="${val}" aria-pressed="${String(state.party === val)}">
+                    ${val}
+                    <small>${val === "1" ? "Guest" : (val === "7+" ? "Group" : "Guests")}</small>
+                  </button>
+                `).join("")}
+              </div>
+              ${isLarge ? `
+                <div class="reserve-callout" role="status">
+                  <p>For groups of 7 or more guests, please call the restaurant directly.</p>
+                  <div class="btn-row">
+                    <a href="tel:+916385294466" class="btn btn--rust" style="inline-size:100%;">Call +91 6385294466</a>
+                  </div>
+                </div>
+              ` : `
+                <div class="reserve-actions">
+                  <button type="button" id="reserve-next-1" class="btn btn--rust">Continue →</button>
+                </div>
+              `}
+            `;
+
+            reserveBody.querySelectorAll("[data-party]").forEach(btn => {
+              btn.addEventListener("click", () => {
+                state.party = btn.dataset.party;
+                renderReserveStep(`[data-party="${state.party}"]`);
+              });
+            });
+            const next1 = reserveBody.querySelector("#reserve-next-1");
+            if (next1) {
+              next1.addEventListener("click", () => {
+                state.step = 2;
+                renderReserveStep(".reserve-step-title");
+              });
+            }
+          } else if (state.step === 2) {
+            if (state.timeMins === null && timeSlots.length) {
+              state.timeMins = timeSlots[0].mins;
+            }
+            reserveBody.innerHTML = `
+              <div>
+                <h3 class="reserve-step-title" tabindex="-1">Pick a date &amp; time</h3>
+                <p class="reserve-step-sub">30-minute seating times within 12:00 PM – 10:30 PM IST (Coimbatore).</p>
+              </div>
+              <div class="reserve-field-group">
+                <span class="fact-label">Date (today to 14 days ahead)</span>
+                <div class="chip-grid chip-grid--dates" role="group" aria-label="Reservation date">
+                  ${dates.map(d => `
+                    <button type="button" class="reserve-chip" data-date-idx="${d.index}" aria-pressed="${String(state.dateIndex === d.index)}">
+                      ${esc(d.topLabel)}
+                      <small>${esc(d.subLabel)}</small>
+                    </button>
+                  `).join("")}
+                </div>
+              </div>
+              <div class="reserve-field-group">
+                <span class="fact-label">Time (Asia/Kolkata)</span>
+                ${timeSlots.length ? `
+                  <div class="chip-grid chip-grid--times" role="group" aria-label="Reservation time">
+                    ${timeSlots.map(s => `
+                      <button type="button" class="reserve-chip" data-time-mins="${s.mins}" aria-pressed="${String(state.timeMins === s.mins)}">
+                        ${esc(s.label)}
+                      </button>
+                    `).join("")}
+                  </div>
+                ` : `
+                  <div class="reserve-callout" role="status">
+                    <p>No remaining 30-minute slots today (hours: 12:00 PM – 10:30 PM IST). Please choose another date.</p>
+                  </div>
+                `}
+              </div>
+              <div class="reserve-actions">
+                <button type="button" id="reserve-next-2" class="btn btn--rust" ${state.timeMins === null ? "disabled" : ""}>Review selection →</button>
+              </div>
+            `;
+
+            reserveBody.querySelectorAll("[data-date-idx]").forEach(btn => {
+              btn.addEventListener("click", () => {
+                state.dateIndex = Number(btn.dataset.dateIdx);
+                state.timeMins = null;
+                renderReserveStep(`[data-date-idx="${state.dateIndex}"]`);
+              });
+            });
+            reserveBody.querySelectorAll("[data-time-mins]").forEach(btn => {
+              btn.addEventListener("click", () => {
+                state.timeMins = Number(btn.dataset.timeMins);
+                renderReserveStep(`[data-time-mins="${state.timeMins}"]`);
+              });
+            });
+            const next2 = reserveBody.querySelector("#reserve-next-2");
+            if (next2) {
+              next2.addEventListener("click", () => {
+                if (state.timeMins === null) return;
+                state.step = 3;
+                renderReserveStep(".reserve-step-title");
+              });
+            }
+          } else if (state.step === 3) {
+            const chosenTime = state.timeMins !== null ? formatSlot(state.timeMins) : "";
+            reserveBody.innerHTML = `
+              <div>
+                <h3 class="reserve-step-title" tabindex="-1">Review your choices</h3>
+                <p class="reserve-step-sub">Concept preview only — no personal contact info needed.</p>
+              </div>
+              <div class="reserve-summary">
+                <div class="summary-row">
+                  <span class="summary-k">Party Size</span>
+                  <span class="summary-v">${esc(state.party)} ${state.party === "1" ? "guest" : "guests"}</span>
+                </div>
+                <div class="summary-row">
+                  <span class="summary-k">Date</span>
+                  <span class="summary-v">${esc(activeDate.fullLabel)}</span>
+                </div>
+                <div class="summary-row">
+                  <span class="summary-k">Time</span>
+                  <span class="summary-v">${esc(chosenTime)} IST</span>
+                </div>
+                <div class="summary-row">
+                  <span class="summary-k">Restaurant</span>
+                  <span class="summary-v">Smokesmash · 49, Nava India Rd, Coimbatore</span>
+                </div>
+              </div>
+              <div class="reserve-actions">
+                <button type="button" id="reserve-confirm" class="btn btn--rust">Complete demo</button>
+              </div>
+            `;
+
+            reserveBody.querySelector("#reserve-confirm").addEventListener("click", () => {
+              state.step = 4;
+              renderReserveStep(".reserve-step-title");
+            });
+          } else {
+            const chosenTime = state.timeMins !== null ? formatSlot(state.timeMins) : "";
+            reserveBody.innerHTML = `
+              <div>
+                <h3 class="reserve-step-title" tabindex="-1">Demo only. No table has been booked.</h3>
+                <p class="reserve-step-sub">This mockup does not transmit or save any booking details.</p>
+              </div>
+              <div class="reserve-final-banner" role="status">
+                <strong>Requested mockup: ${esc(state.party)} ${state.party === "1" ? "guest" : "guests"} · ${esc(activeDate.fullLabel)} · ${esc(chosenTime)} IST</strong>
+                <p>To actually reserve a table at Smokesmash Coimbatore, call +91 6385294466 during 12:00 PM – 10:30 PM IST.</p>
+              </div>
+              <div class="reserve-actions">
+                <button type="button" id="reserve-reset" class="btn btn--outline">Start over</button>
+                <a href="tel:+916385294466" class="btn btn--rust">Call to reserve</a>
+              </div>
+            `;
+
+            reserveBody.querySelector("#reserve-reset").addEventListener("click", () => {
+              state.step = 1;
+              state.party = "2";
+              state.dateIndex = 0;
+              state.timeMins = null;
+              renderReserveStep(".reserve-step-title");
+            });
+          }
+
+          if (focusTargetSelector) {
+            const focusEl = reserveBody.querySelector(focusTargetSelector);
+            if (focusEl) focusEl.focus({ preventScroll: true });
+          }
+        }
+
+        reserveBackBtn.addEventListener("click", () => {
+          if (state.step > 1) {
+            state.step -= 1;
+            renderReserveStep(".reserve-step-title");
+          }
+        });
+
+        renderReserveStep(null);
       }
     })();
   </script>
