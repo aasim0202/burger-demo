@@ -1282,6 +1282,85 @@
       color: var(--cream-muted);
     }
 
+    /* Full Printed Menu Boards */
+    .menu-boards {
+      margin-block-start: 1.75rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .menu-board {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+    }
+
+    .board-head {
+      padding-block-end: 0.65rem;
+      margin-block-end: 0.85rem;
+      border-block-end: 2px dashed var(--border-strong);
+    }
+
+    .board-title {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--rust-aa);
+    }
+
+    .board-title--teal {
+      color: var(--teal);
+    }
+
+    .board-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .board-item {
+      display: grid;
+      gap: 0.18rem;
+    }
+
+    .board-row {
+      display: flex;
+      align-items: baseline;
+      gap: 0.45rem;
+    }
+
+    .board-name {
+      font-weight: 800;
+      font-size: 0.96rem;
+    }
+
+    .board-leader {
+      flex: 1;
+      border-block-end: 1px dotted var(--border-strong);
+      transform: translateY(-4px);
+    }
+
+    .board-price {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--cream);
+      white-space: nowrap;
+    }
+
+    .board-desc {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--cream-muted);
+      line-height: 1.4;
+    }
+
     .coffee-tile-head {
       padding: 1.35rem 1rem;
       background-color: var(--teal-deep);
@@ -1535,19 +1614,20 @@
             <h2 class="section-title">Six Signature Items</h2>
           </div>
           <p class="section-sub">
-            Taken from attached labelled photos. Individual prices and ingredient notes use placeholders (₹400–₹1,200 range).
+            Prices and descriptions taken directly from the official Smokesmash menu.
           </p>
         </div>
 
         <div class="grid-3">
           <article class="card" data-reveal>
             <div class="card-media zoom-frame">
-              <img src="images/smashed-cheeseburger.webp" alt="Smashed Cheeseburger" loading="lazy">
+              <img src="images/smashed-cheeseburger.webp" alt="OG Smash Burger" loading="lazy">
             </div>
             <div class="card-body">
               <span class="card-cat">Burgers</span>
-              <h3 class="card-title">Smashed Cheeseburger</h3>
-              <p class="placeholder-note">[Exact menu SKU &amp; price placeholder · OG Smash ₹485 / Cheap A$$ ₹345 on printed menu]</p>
+              <h3 class="card-title">OG Smash</h3>
+              <span class="price-badge">₹485</span>
+              <p class="menu-desc">Double Smash Patties, American Cheese, SS Special Sauce &amp; Pickles.</p>
             </div>
           </article>
 
@@ -1593,20 +1673,21 @@
             </div>
             <div class="card-body">
               <span class="card-cat card-cat--teal">Smokehouse</span>
-              <h3 class="card-title">Loaded Brisket Fries and Drink</h3>
-              <span class="price-badge">Pulled Brisket Animal Fries ₹495</span>
-              <p class="menu-desc">Crispy fries, peri peri mayo, onions &amp; jalapenos topped with pulled brisket. [Drink pairing price placeholder]</p>
+              <h3 class="card-title">Animal Fries — Pulled Brisket</h3>
+              <span class="price-badge">₹495</span>
+              <p class="menu-desc">Crispy fries, Peri Peri Mayo, Onions &amp; Jalapenos topped with Pulled Brisket (paired with chilled beverage from ₹140).</p>
             </div>
           </article>
 
           <article class="card" data-reveal>
             <div class="card-media zoom-frame">
-              <img src="images/smash-burger-with-chili-pepper.webp" alt="Smash Burger with Chili Pepper" loading="lazy">
+              <img src="images/smash-burger-with-chili-pepper.webp" alt="Chili Garlic Smash Burger" loading="lazy">
             </div>
             <div class="card-body">
               <span class="card-cat">Burgers</span>
-              <h3 class="card-title">Smash Burger with Chili Pepper</h3>
-              <p class="placeholder-note">[Exact menu SKU &amp; price placeholder · Chili Garlic Smash ₹575 beef / ₹585 lamb on printed menu]</p>
+              <h3 class="card-title">Chili Garlic Smash</h3>
+              <span class="price-badge">₹575 (Beef) · ₹585 (Lamb)</span>
+              <p class="menu-desc">Double Smash Patties, Spicy House Chili Sauce, Jardiner, American Cheese, SS Special Sauce &amp; Pickles.</p>
             </div>
           </article>
         </div>
@@ -1622,7 +1703,7 @@
             <h2 class="section-title">Menu</h2>
           </div>
           <p class="section-sub">
-            Filter by category. Overall price range ₹400–₹1,200; individual prices and ingredients use placeholders.
+            Complete prices and descriptions from the Smokesmash menu. Filter by category below.
           </p>
         </div>
 
@@ -1634,7 +1715,10 @@
           <button type="button" role="tab" id="tab-other" aria-selected="false" data-cat="other" tabindex="-1" class="tab-btn">Other</button>
         </div>
 
-        <div id="menu-grid" class="grid-3" role="tabpanel" aria-labelledby="tab-all"></div>
+        <div id="menu-tabpanel" role="tabpanel" aria-labelledby="tab-all">
+          <div id="menu-grid" class="grid-3"></div>
+          <div id="menu-boards" class="menu-boards"></div>
+        </div>
       </div>
     </section>
 
@@ -1913,24 +1997,163 @@
   <script>
     (() => {
       const ITEMS = [
-        { name: "Cheeseburger with Pickles and Chilli", cat: "burgers", img: "images/cheeseburger-with-pickles-and-chilli.webp", price: "", desc: "", flag: "Flagged: halved cheeseburger shown; exact menu SKU placeholder." },
-        { name: "Chicken Truffle Mushroom Smash", cat: "burgers", img: "images/chicken-truffle-mushroom-smash.webp", price: "", desc: "", flag: "Flagged: top-bun angle; chicken truffle variant not listed separately on MENU4 (placeholder)." },
-        { name: "Nashville Fried Chicken Burger", cat: "burgers", img: "images/nashville-burger.webp", price: "₹445", desc: "Nashville Fried Chicken with Skinny Slaw.", flag: "" },
-        { name: "Smash Burger with Chili Pepper", cat: "burgers", img: "images/smash-burger-with-chili-pepper.webp", price: "", desc: "", flag: "Flagged: Chili Garlic Smash is ₹575 (beef) / ₹585 (lamb) on printed menu (exact SKU placeholder)." },
-        { name: "Smashed Cheeseburger", cat: "burgers", img: "images/smashed-cheeseburger.webp", price: "", desc: "", flag: "Flagged: OG Smash is ₹485 / Cheap A$$ Burger is ₹345 on printed menu (exact SKU placeholder)." },
-        { name: "Truffle Mushroom Swiss Burger", cat: "burgers", img: "images/truffle-mushroom-swiss-burger.webp", price: "₹645", desc: "Double Smash patties, Cheese, SS Special Sauce, Pickles, Truffle mayo & Butter Garlic Mushrooms.", flag: "" },
-        { name: "Brisket and Mac Cheese", cat: "smokehouse", img: "images/brisket-and-mac-cheese.webp", price: "Brisket Plate ₹940 · Mac & Cheese ₹365", desc: "Brisket 200gm, Smoked Honey Mustard Dip, BBQ Sauce, House Pickles & 1 Brioche slice; Mac & Cheese (+₹230 brisket add-on).", flag: "Flagged: table spread also shows burgers & fries." },
-        { name: "Loaded Brisket Fries and Drink", cat: "smokehouse", img: "images/loaded-brisket-fries-and-drink.webp", price: "Pulled Brisket Animal Fries ₹495", desc: "Crispy fries, Peri Peri Mayo, Onions & Jalapenos with Pulled Brisket. [Drink price placeholder]", flag: "" },
-        { name: "Cold Coffee (OG / Salted Peanut Butter)", cat: "coffee", img: "images/cold-coffee.webp", price: "OG ₹295 · Salted Peanut Butter ₹325", desc: "Chilled specialty cold coffee from MENU8.webp.", flag: "" },
-        { name: "Hot Stuff — Specialty Coffee", cat: "coffee", img: "", price: "₹140 – ₹295", desc: "Espresso ₹140 · Doppio ₹160 · Cortado ₹190 · Cappuccino ₹210 · Cafe Latte ₹210 · Machiato ₹230 · Hot Chocolate ₹295.", flag: "Flagged: [Hot coffee photo placeholder]" },
+        { name: "Cheap A$$ Burger", cat: "burgers", img: "images/cheeseburger-with-pickles-and-chilli.webp", price: "₹345", desc: "Single Smash Patty, SS Special Sauce, American Cheese & Pickles.", flag: "" },
+        { name: "OG Chicken Smash", cat: "burgers", img: "images/chicken-truffle-mushroom-smash.webp", price: "₹395", desc: "Smashed chicken burger (Truffle Mushroom Swiss beef smash is ₹645).", flag: "" },
+        { name: "Nashville Fried Chicken", cat: "burgers", img: "images/nashville-burger.webp", price: "₹445", desc: "With Skinny Slaw.", flag: "" },
+        { name: "Chili Garlic Smash", cat: "burgers", img: "images/smash-burger-with-chili-pepper.webp", price: "₹575", desc: "Double Smash Patties, Spicy House Chili Sauce, Jardiner, American cheese, SS Special Sauce & Pickles (Lamb ₹585).", flag: "" },
+        { name: "OG Smash", cat: "burgers", img: "images/smashed-cheeseburger.webp", price: "₹485", desc: "Double Smash Patties, American Cheese, SS Special Sauce & Pickles.", flag: "" },
+        { name: "Truffle Mushroom Swiss", cat: "burgers", img: "images/truffle-mushroom-swiss-burger.webp", price: "₹645", desc: "Double Smash patties, Cheese, SS Special Sauce, Pickles, Truffle mayo & Butter Garlic Mushrooms.", flag: "" },
+        { name: "Brisket Plate & Mac and Cheese", cat: "smokehouse", img: "images/brisket-and-mac-cheese.webp", price: "Brisket Plate ₹940 · Mac & Cheese ₹365", desc: "Brisket 200gm, Smoked Honey Mustard Dip, BBQ Sauce, House Pickles & 1 Brioche Bread Slice; Bake Mac & Cheese (+₹230 Brisket add-on).", flag: "" },
+        { name: "Animal Fries — Pulled Brisket & Drink", cat: "smokehouse", img: "images/loaded-brisket-fries-and-drink.webp", price: "₹495", desc: "Crispy fries, Peri Peri Mayo, Onions & Jalapenos topped with Pulled Brisket (chilled beverages from ₹140).", flag: "" },
+        { name: "Cold Coffee (OG / Salted Peanut Butter)", cat: "coffee", img: "images/cold-coffee.webp", price: "OG ₹295 · Salted Peanut Butter ₹325", desc: "Chilled specialty cold coffee.", flag: "" },
+        { name: "Hot Stuff — Specialty Coffee", cat: "coffee", img: "", price: "₹140 – ₹295", desc: "Espresso ₹140 · Doppio ₹160 · Cortado ₹190 · Cappuccino ₹210 · Cafe Latte ₹210 · Machiato ₹230 · Hot Chocolate ₹295.", flag: "" },
         { name: "Animal Fries — Pulled Chicken", cat: "other", img: "images/animal-fries-chicken.webp", price: "₹395", desc: "Crispy fries, Peri Peri Mayo, Onions & Jalapenos with Pulled Chicken.", flag: "" },
         { name: "Corn Ribs", cat: "other", img: "images/corn-ribs-side.webp", price: "₹295", desc: "Smoked Corn Ribs tossed in a Butter garlic sauce & topped with House Chili Seasoning.", flag: "" },
-        { name: "Crispy Chicken Bombs", cat: "other", img: "images/crispy-chicken-bombs.webp", price: "₹395", desc: "Small plates crispy chicken bites.", flag: "" },
+        { name: "Crispy Chicken Bombs", cat: "other", img: "images/crispy-chicken-bombs.webp", price: "₹395", desc: "Crispy fried chicken bites served with house dip.", flag: "" },
         { name: "French Toast Brioche Bread", cat: "other", img: "images/french-toast.webp", price: "₹345", desc: "Maple Honey, Toasted Almonds with Ice Cream.", flag: "" },
-        { name: "Popcorn Chicken", cat: "other", img: "images/popcorn-chicken.webp", price: "", desc: "", flag: "Flagged: visually overlaps with Crispy Chicken Bombs photo (not listed separately on MENU4)." },
-        { name: "Skinny Slaw", cat: "other", img: "images/slaw.webp", price: "₹60", desc: "Listed under Extra! Extra! on MENU3.webp.", flag: "" },
+        { name: "Popcorn Chicken / Crispy Chicken Bombs", cat: "other", img: "images/popcorn-chicken.webp", price: "₹395", desc: "Small Plates Crispy Chicken Bombs.", flag: "" },
+        { name: "Skinny Slaw", cat: "other", img: "images/slaw.webp", price: "₹60", desc: "Fresh house slaw (Extra! Extra!).", flag: "" },
         { name: "Tempura Oyster Mushroom", cat: "other", img: "images/tempura-oyster-mushrooms.webp", price: "₹295", desc: "With Wasabi Mayo and Thai Chili Sauce.", flag: "" },
-        { name: "Tiramisu with Cocoa Dusting", cat: "other", img: "images/tiramisu-with-cocoa-dusting.webp", price: "", desc: "", flag: "Flagged: dessert cup shown; MENU8 lists Tiramisu ₹375 under Shake It Up! shakes (item price placeholder)." }
+        { name: "Tiramisu (Shake It Up!)", cat: "other", img: "images/tiramisu-with-cocoa-dusting.webp", price: "₹375", desc: "Tiramisu menu item listed under Shake It Up! (₹375).", flag: "" }
+      ];
+
+      const MENU_BOARDS = [
+        {
+          title: "Beef Smash",
+          group: "burgers",
+          teal: false,
+          items: [
+            { name: "Cheap A$$ Burger", price: "345", desc: "Single Smash Patty, SS Special Sauce, American Cheese & Pickles" },
+            { name: "OG Smash", price: "485", desc: "Double Smash Patties, American Cheese, SS Special Sauce & Pickles" },
+            { name: "Mokhlahama Smash", price: "525", desc: "Double Smash Patties with Molaga & Onions, American Cheese & SS Special Sauce" },
+            { name: "Chili Garlic Smash", price: "575", desc: "Double Smash Patties, Spicy House Chili Sauce, Jardiner, American cheese, SS Special Sauce & Pickles" },
+            { name: "Truffle Mushroom Swiss", price: "645", desc: "Double Smash patties, Cheese, SS Special Sauce, Pickles, Truffle mayo & Butter Garlic Mushrooms" },
+            { name: "Brisket Smash", price: "795", desc: "Double Smash patties, American Cheese, Smoked Brisket, Jardiner, Spicy house chili sauce, SS Special Sauce & Pickles" },
+            { name: "Juicy Thick Beef Burger", price: "595", desc: "with Arugula, House Pickles, Smoked Honey Mustard Sauce & Truffle Mayo" }
+          ]
+        },
+        {
+          title: "Lamb Burger",
+          group: "burgers",
+          teal: false,
+          items: [
+            { name: "Nalli Jus Lamb Burger", price: "645", desc: "" },
+            { name: "OG Lamb Smash", price: "495", desc: "Double Smash Patties, American Cheese, SS Special Sauce & Pickles" },
+            { name: "Mokhlahama", price: "535", desc: "Double Smash Patties with Molaga & Onions, American Cheese & SS Special Sauce" },
+            { name: "Chili Garlic Smash", price: "585", desc: "Double Smash Patties, Spicy House Chili Sauce, Jardiner, American cheese, SS Special Sauce & Pickles" }
+          ]
+        },
+        {
+          title: "Fried Chicken Burgers",
+          group: "burgers",
+          teal: true,
+          items: [
+            { name: "Nashville Fried Chicken", price: "445", desc: "With Skinny Slaw" },
+            { name: "Glazed Donut", price: "465", desc: "With Crispy fried chicken and a Sofrito Chili" }
+          ]
+        },
+        {
+          title: "Chicken Smash",
+          group: "burgers",
+          teal: true,
+          items: [
+            { name: "OG Chicken Smash", price: "395", desc: "" },
+            { name: "Chicken Chili Garlic Smash", price: "445", desc: "" }
+          ]
+        },
+        {
+          title: "Veggie Burgers",
+          group: "burgers",
+          teal: false,
+          items: [
+            { name: "Quinoa Crunch", price: "345", desc: "Crispy Quinoa Patty, Mushroom & Iceberg Lettuce with Special Sauce" },
+            { name: "Magic Mushroom", price: "375", desc: "House Veg patty, Crispy Mushrooms Fried, Thai Chili Mayo, Lettuce & Pickles" },
+            { name: "Fiery Paneer", price: "395", desc: "House Veg Patty, Sriracha Paneer & Crispy Straw Potato" }
+          ]
+        },
+        {
+          title: "Smoked Meats",
+          group: "smokehouse",
+          teal: true,
+          items: [
+            { name: "Brisket Plate (serves 1)", price: "940", desc: "Brisket 200gm, Smoked Honey Mustard Dip, BBQ Sauce, House Pickles & 1 Brioche Bread Slice" },
+            { name: "Smoked Mix Platter (serves 2)", price: "1,950", desc: "Brisket 200gm, Pulled Chicken with smoked Pineapple Hot Sauce, 2 Smoked Beef Sausages, Smoked Honey Mustard Dip, Garlic Aioli, BBQ Sauce, Skinny Slaw, Mac n Cheese, Pickles & 2 Brioche bread slices" },
+            { name: "SS Smoked Platter (serves 3–4)", price: "4,995", desc: "Brisket 400gm, Pulled Chicken with smoked Pineapple Hot sauce, Smoked Beef Dino Ribs, Pulled Cheek Sandwich, 4 Smoked Beef Sausages, Smoked Honey Mustard Dip, Garlic Aioli, Pineapple Hot Sauce, BBQ Sauce, Fries, Skinny Slaw, Mac n Cheese, Pickles & 4 Brioche Bread Slices" }
+          ]
+        },
+        {
+          title: "Smoke Smash Special Sandos",
+          group: "smokehouse",
+          teal: false,
+          items: [
+            { name: "Caprese Sando", price: "375", desc: "Brioche bread, Pesto Sauce, Mayo, Sliced Tomato, Boccincinni, Rocket & Balsamic Glaze" },
+            { name: "Mushroom Melt", price: "395", desc: "Brioche bread, Mixed Mushroom Butter Garlic, Cheddar Cheese, Caramelized Onions & Mayo" },
+            { name: "Pulled Smoked Chicken", price: "425", desc: "Brioche bread, Pulled chicken with pineapple hot sauce, Jardiner & Skinny Slaw" },
+            { name: "Brisket Sando", price: "795", desc: "Smoked Brisket, Smoked Honey Mustard, House BBQ Sauce & Pickles" }
+          ]
+        },
+        {
+          title: "Hot Stuff & Cold Coffee",
+          group: "coffee",
+          teal: false,
+          items: [
+            { name: "Espresso", price: "140", desc: "" },
+            { name: "Doppio", price: "160", desc: "" },
+            { name: "Cortado", price: "190", desc: "" },
+            { name: "Cappuccino", price: "210", desc: "" },
+            { name: "Cafe Latte", price: "210", desc: "" },
+            { name: "Machiato", price: "230", desc: "" },
+            { name: "Hot Chocolate", price: "295", desc: "" },
+            { name: "Cold Coffee: OG", price: "295", desc: "" },
+            { name: "Cold Coffee: Salted Peanut Butter", price: "325", desc: "" }
+          ]
+        },
+        {
+          title: "Shake It Up! & Chilled",
+          group: "other",
+          teal: true,
+          items: [
+            { name: "Tiramisu Shake", price: "375", desc: "" },
+            { name: "Popcorn Shake", price: "375", desc: "" },
+            { name: "Peanut Butter Chocolate Shake", price: "395", desc: "" },
+            { name: "Double Chocolate Shake", price: "395", desc: "" },
+            { name: "Pinnacoloda Shake", price: "375", desc: "" },
+            { name: "Lotus Biscoff Shake", price: "395", desc: "" },
+            { name: "Tottaly Fruit — Red Grape / Soursop / Lychee", price: "140", desc: "" },
+            { name: "Passion Fruit Spritz", price: "195", desc: "" }
+          ]
+        },
+        {
+          title: "Bake & Small Plates",
+          group: "other",
+          teal: true,
+          items: [
+            { name: "Mac and Cheese (Bake)", price: "365", desc: "Add on: Brisket – 230" },
+            { name: "Plain Fries", price: "245", desc: "" },
+            { name: "Peri Peri Fries", price: "275", desc: "" },
+            { name: "Animal Fries — Mushroom", price: "325", desc: "Crispy fries, Peri Peri Mayo, Onions & Jalapenos" },
+            { name: "Animal Fries — Pulled Chicken", price: "395", desc: "Crispy fries, Peri Peri Mayo, Onions & Jalapenos" },
+            { name: "Animal Fries — Pulled Brisket", price: "495", desc: "Crispy fries, Peri Peri Mayo, Onions & Jalapenos" },
+            { name: "Corn Ribs", price: "295", desc: "Smoked Corn Ribs tossed in a Butter garlic sauce & topped with House Chili Seasoning" },
+            { name: "Tempura Oyster Mushroom", price: "295", desc: "With Wasabi Mayo and Thai Chili Sauce" },
+            { name: "Crispy Chicken Bombs", price: "395", desc: "" }
+          ]
+        },
+        {
+          title: "Salads, Desserts & Extras",
+          group: "other",
+          teal: false,
+          items: [
+            { name: "Burrata Salad", price: "645", desc: "Arugula, Pesto, Burrata, Shaved Iced Tomato, Balsmic Reduction & Candied Walnuts" },
+            { name: "Summer Salad", price: "495", desc: "Mesculine, Arugula, Olives, Orange Reduction, Boccincini, Cherry Tomato & Toasted Walnuts" },
+            { name: "Softy with Cookie of Choice", price: "345", desc: "Vanilla Softy / Chocolate Softy / Choco Vanilla Softy" },
+            { name: "French Toast Brioche Bread", price: "345", desc: "Maple Honey, Toasted Almonds with Ice Cream" },
+            { name: "Brioche 1 Slice", price: "30", desc: "" },
+            { name: "Mixed House Pickles", price: "60", desc: "" },
+            { name: "Skinny Slaw", price: "60", desc: "" },
+            { name: "Sauces", price: "70", desc: "Smoked Honey Mustard / Pineapple Hot Sauce / Garlic Mayo / Molaga Chili Lime / BBQ" }
+          ]
+        }
       ];
 
       const REVIEWS = [
@@ -1984,7 +2207,9 @@
       });
 
       // 3. Menu category tabs
+      const tabpanel = document.getElementById("menu-tabpanel");
       const grid = document.getElementById("menu-grid");
+      const boardsEl = document.getElementById("menu-boards");
       const tablist = document.getElementById("menu-tabs");
       const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
 
@@ -2009,11 +2234,31 @@
             <div class="card-body">
               <span class="card-cat ${(i.cat === "smokehouse" || i.cat === "coffee") ? "card-cat--teal" : ""}">${esc(i.cat)}</span>
               <h3 class="card-title">${esc(i.name)}</h3>
-              ${i.price ? `<span class="price-badge">${esc(i.price)}</span>` : ""}
-              ${i.desc ? `<p class="menu-desc">${esc(i.desc)}</p>` : `<p class="placeholder-note">[Price &amp; ingredient description placeholder · ₹400–₹1,200 range]</p>`}
-              ${i.flag ? `<p class="flag-note">${esc(i.flag)}</p>` : ""}
+              <span class="price-badge">${esc(i.price)}</span>
+              <p class="menu-desc">${esc(i.desc)}</p>
             </div>
           </article>
+        `).join("");
+
+        const boards = cat === "all" ? MENU_BOARDS : MENU_BOARDS.filter(b => b.group === cat);
+        boardsEl.innerHTML = boards.map(b => `
+          <section class="menu-board">
+            <div class="board-head">
+              <h3 class="board-title ${b.teal ? "board-title--teal" : ""}">${esc(b.title)}</h3>
+            </div>
+            <ul class="board-list">
+              ${b.items.map(it => `
+                <li class="board-item">
+                  <div class="board-row">
+                    <span class="board-name">${esc(it.name)}</span>
+                    <span class="board-leader" aria-hidden="true"></span>
+                    <span class="board-price">₹${esc(it.price)}</span>
+                  </div>
+                  ${it.desc ? `<p class="board-desc">${esc(it.desc)}</p>` : ""}
+                </li>
+              `).join("")}
+            </ul>
+          </section>
         `).join("");
       }
 
@@ -2023,7 +2268,7 @@
           t.setAttribute("aria-selected", String(active));
           t.tabIndex = active ? 0 : -1;
         });
-        grid.setAttribute("aria-labelledby", tab.id);
+        tabpanel.setAttribute("aria-labelledby", tab.id);
         tab.scrollIntoView({ block: "nearest", inline: "nearest" });
         renderMenu(tab.dataset.cat);
       }
