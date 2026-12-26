@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Smokesmash Coimbatore Demo — Phase 2 | Smash Burgers, Smokehouse &amp; Specialty Coffee</title>
+<meta name="description" content="Unofficial Phase 2 demo concept. Double smash patties, 14-hour smoked brisket, house brioche, and specialty espresso bar on Nava India Road, Coimbatore.">
+<meta name="theme-color" content="#FBFAEE">
+<script>try{var t=localStorage.getItem("ss-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<style>
+@font-face{
+  font-family:"Titan One";
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+  src:url("../fonts/titan-one.woff2") format("woff2");
+}
+
+/* ---------- brand constants ---------- */
+:root{
+  --cream:#F9F8E3; --ink:#16191E;
+  --rust:#C33E15; --rust-aa:#E05A2B; --teal:#2EA6AC; --teal-deep:#268D92; --leaf:#2FA36B;
+  --display:"Titan One","Trebuchet MS",system-ui,sans-serif;
+  --sans:"Archivo",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --max:1200px; --gutter:clamp(18px,4vw,40px);
+  --r:14px; --r-lg:22px; --header-h:68px;
+  --checker:conic-gradient(var(--teal-deep) 90deg,var(--cream) 0 180deg,var(--teal-deep) 0 270deg,var(--cream) 0);
+}
+/* ---------- light theme (default) ---------- */
+:root,html[data-theme="light"]{
+  --bg:#FBFAEE; --surface:#F2F0D8; --surface-alt:#E8E5C8; --paper:#FFFFFF;
+  --fg:#16191E; --fg-muted:#3A3E45; --fg-dim:rgba(22,25,30,.68);
+  --line:rgba(22,25,30,.14); --line-strong:rgba(22,25,30,.32);
+  --accent:#1D7479; --rust-text:#B5380F; --star:#D99100;
+  --header-bg:rgba(251,250,238,.92); --shadow:0 18px 44px rgba(22,25,30,.14);
+  --title-shadow:4px 4px 0 rgba(195,62,21,.9);
+  color-scheme:light;
+}
+/* ---------- dark theme + always-dark bands ---------- */
+html[data-theme="dark"],.band-dark{
+  --bg:#16191E; --surface:#1E2229; --surface-alt:#252A33; --paper:#1E2229;
+  --fg:#F9F8E3; --fg-muted:#D9D7BE; --fg-dim:rgba(249,248,227,.72);
+  --line:rgba(249,248,227,.16); --line-strong:rgba(249,248,227,.34);
+  --accent:#2EA6AC; --rust-text:#E8693C; --star:#FFC54D;
+  --header-bg:rgba(22,25,30,.9); --shadow:0 24px 60px rgba(0,0,0,.45);
+  --title-shadow:4px 4px 0 var(--rust);
+  color-scheme:dark;
+}
+.band-dark{background:var(--bg);color:var(--fg)}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 14px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:6px}
+.wrap{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:var(--gutter)}
+.skip{position:fixed;left:12px;top:12px;z-index:100;background:var(--rust);color:var(--cream);padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none}
+.skip:focus{width:auto;height:auto;overflow:visible;clip-path:none;opacity:1;pointer-events:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+h1,h2,h3{font-family:var(--display);font-weight:400;font-synthesis:none;margin:0;line-height:.98;letter-spacing:.01em}
+h2{font-size:clamp(2rem,4.8vw,3.35rem)}
+h3{font-size:1.32rem;line-height:1.12}
+p{margin:0}
+.lede{color:var(--fg-dim);max-width:58ch;font-size:clamp(1rem,1.3vw,1.12rem)}
+.kicker{font-weight:800;font-size:.92rem;color:var(--accent);margin-bottom:12px;text-transform:uppercase;letter-spacing:.08em;font-variation-settings:"wdth" 112}
+
+/* buttons + chips */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--fg);color:var(--fg);font-weight:800;font-size:.96rem;text-decoration:none;background:transparent;font-variation-settings:"wdth" 110;transition:background .15s,color .15s,transform .15s;white-space:nowrap}
+.btn:hover{background:var(--fg);color:var(--bg)}
+.btn:active{transform:translateY(1px)}
+.btn--rust{background:var(--rust);border-color:var(--rust);color:var(--cream);box-shadow:0 4px 0 #7d2509}
+.btn--rust:hover{background:var(--rust-aa);border-color:var(--rust-aa);color:var(--cream)}
+.btn--teal{background:var(--teal-deep);border-color:var(--teal-deep);color:var(--cream)}
+.btn--teal:hover{background:var(--teal);border-color:var(--teal);color:var(--ink)}
+.btn--sm{min-height:42px;padding:0 16px;font-size:.88rem}
+.btn svg{width:18px;height:18px;flex:none}
+.chip{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line-strong);background:transparent;color:var(--fg);font-weight:700;font-size:.92rem;white-space:nowrap;font-variation-settings:"wdth" 108;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.chip:hover{border-color:var(--fg)}
+.chip[aria-selected="true"],.chip[aria-pressed="true"],input:checked+.chip{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+input:focus-visible+.chip{outline:3px solid var(--teal);outline-offset:2px}
+.chip .ct{opacity:.65;font-weight:600}
+.radio-hide{position:absolute;opacity:0;pointer-events:none}
+.hscroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
+.hscroll::-webkit-scrollbar{display:none}
+.checker{height:24px;background:var(--checker) 0 0/24px 24px}
+.checker--thin{height:12px;background-size:12px 12px}
+
+/* top notice + header */
+.notice{background:var(--ink);color:rgba(249,248,227,.84);font-size:.82rem;text-align:center;padding:8px var(--gutter);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 14px;border-bottom:1px solid rgba(249,248,227,.14)}
+.notice a{color:var(--teal);font-weight:700;text-underline-offset:3px}
+.site-header{position:sticky;top:0;z-index:50;background:var(--header-bg);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.site-header .wrap{display:flex;align-items:center;gap:14px;height:var(--header-h)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none;min-width:0}
+.brand img{width:42px;height:42px;border-radius:50%;flex:none}
+.brand b{font-family:var(--display);font-weight:400;font-synthesis:none;font-size:1.18rem;letter-spacing:.02em;line-height:1;display:block}
+.brand small{display:block;font-size:.72rem;color:var(--fg-dim);font-weight:700;margin-top:3px;letter-spacing:.04em}
+.nav{display:flex;gap:2px;margin-left:auto}
+.nav a{padding:8px 10px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.88rem;color:var(--fg-muted);white-space:nowrap}
+.nav a:hover{color:var(--fg);background:var(--surface)}
+.h-actions{display:flex;align-items:center;gap:8px;flex:none}
+.header-cta{min-height:44px;padding:0 16px;font-size:.88rem}
+.icon-btn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line-strong);background:var(--surface);display:inline-grid;place-items:center;flex:none}
+.icon-btn svg{width:20px;height:20px}
+.theme-btn .sun{display:none}
+html[data-theme="dark"] .theme-btn .sun{display:block}
+html[data-theme="dark"] .theme-btn .moon{display:none}
+.menu-toggle{display:none}
+.menu-toggle span,.menu-toggle span::before,.menu-toggle span::after{display:block;width:20px;height:2px;background:var(--fg);border-radius:2px;position:relative;transition:transform .2s,background .2s}
+.menu-toggle span::before,.menu-toggle span::after{content:"";position:absolute;left:0}
+.menu-toggle span::before{top:-6px}.menu-toggle span::after{top:6px}
+.menu-toggle[aria-expanded="true"] span{background:transparent}
+.menu-toggle[aria-expanded="true"] span::before{transform:translateY(6px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg)}
+.drawer{position:fixed;inset:var(--header-h) 0 0 0;z-index:49;background:var(--bg);padding:16px var(--gutter) 120px;overflow:auto;display:none}
+.drawer.open{display:block}
+.drawer a.big{display:block;font-family:var(--display);font-weight:400;font-synthesis:none;font-size:1.85rem;text-decoration:none;padding:12px 0;border-bottom:1px solid var(--line)}
+.drawer-meta{margin-top:24px;color:var(--fg-dim);font-size:.95rem}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:clamp(34px,6vw,74px) 0 clamp(38px,6vw,72px)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 78% 40%,rgba(46,166,172,.18),transparent 46%),radial-gradient(circle at 10% 90%,rgba(195,62,21,.22),transparent 44%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,5vw,60px);align-items:center}
+.status{display:inline-flex;align-items:center;gap:9px;padding:7px 14px 7px 11px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:.9rem;font-weight:600;margin-bottom:20px}
+.status i{width:9px;height:9px;border-radius:50%;background:var(--fg-muted)}
+.status.is-open i{background:#4CC38A;box-shadow:0 0 0 4px rgba(76,195,138,.2)}
+.status.is-closed i{background:var(--rust-aa)}
+.hero h1{font-size:clamp(2.35rem,6vw,5.15rem);line-height:.88;text-transform:uppercase;text-shadow:5px 5px 0 var(--rust);margin-bottom:10px}
+.hero h1 span{display:block;font-size:.42em;color:var(--teal);text-shadow:3px 3px 0 #0d2e30;letter-spacing:.06em;margin-top:.22em}
+.hero .lede{margin:16px 0 14px;color:var(--fg-muted);font-size:clamp(1.02rem,1.4vw,1.16rem)}
+.pointers{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:640px}
+.pointers a{display:grid;grid-template-columns:44px 1fr 20px;gap:12px;align-items:center;min-height:64px;padding:10px 14px 10px 10px;border-radius:var(--r);background:rgba(249,248,227,.05);border:1px solid var(--line);text-decoration:none;transition:border-color .15s,background .15s}
+.pointers a:hover{border-color:var(--teal);background:rgba(46,166,172,.12)}
+.pointers .pi{width:44px;height:44px;border-radius:12px;background:var(--rust);display:grid;place-items:center}
+.pointers .pi svg{width:24px;height:24px;fill:none;stroke:var(--cream);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pointers b{display:block;font-size:1rem;line-height:1.2}
+.pointers small{display:block;color:var(--fg-dim);font-size:.84rem;line-height:1.3;margin-top:2px}
+.pointers .pa{width:18px;height:18px;color:var(--teal);transition:transform .15s}
+.pointers a:hover .pa{transform:translateX(3px)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:10px}
+
+/* animated floating clickable diner pills */
+.sticker-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:18px}
+.sticker-pill{--tilt:-1.5deg;display:inline-flex;align-items:center;padding:.38rem .85rem;border-radius:999px;font-size:.74rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;text-decoration:none;border:2px solid var(--cream);rotate:var(--tilt);cursor:pointer}
+.sticker-pill--rust{--tilt:-1.5deg;background:var(--rust);color:var(--cream)}
+.sticker-pill--teal{--tilt:1.5deg;background:var(--teal);color:var(--ink);border-color:var(--ink)}
+.sticker-pill--cream{--tilt:-1deg;background:var(--cream);color:var(--ink);border-color:var(--rust)}
+@keyframes sticker-float{
+  0%,100%{translate:0 0;rotate:var(--tilt)}
+  50%{translate:0 -4px;rotate:calc(var(--tilt) * -0.5)}
+}
+@media (prefers-reduced-motion:no-preference){
+  .sticker-pill{animation:sticker-float 3.8s ease-in-out infinite;transition:scale 180ms cubic-bezier(.22,1,.36,1),box-shadow 180ms ease,filter 180ms ease}
+  .sticker-pill:nth-child(2){animation-delay:-1.2s}
+  .sticker-pill:nth-child(3){animation-delay:-2.4s}
+  .sticker-pill:hover,.sticker-pill:focus-visible{position:relative;z-index:2;animation-play-state:paused;scale:1.08;box-shadow:0 8px 18px rgba(0,0,0,.45);filter:brightness(1.06)}
+  .sticker-pill:active{scale:.98}
+}
+
+.proof{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.proof a{display:flex;align-items:center;gap:12px;padding:8px 16px 8px 8px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);text-decoration:none}
+.proof a:hover{border-color:var(--line-strong)}
+.proof img{width:46px;height:46px;object-fit:cover;border-radius:10px;flex:none}
+.proof .big{display:grid;place-items:center;width:46px;height:46px;border-radius:10px;background:var(--cream);color:var(--ink);font-family:var(--display);font-weight:400;font-synthesis:none;font-size:1.2rem;flex:none}
+.proof b{display:block;font-size:.95rem;line-height:1.2}
+.proof small{color:var(--fg-dim);font-size:.82rem}
+.hero-art{position:relative;aspect-ratio:1;max-width:500px;width:100%;justify-self:center}
+.coils{position:absolute;inset:-9%;width:118%;height:118%;overflow:visible}
+.coils circle{fill:none;stroke:var(--teal);stroke-width:1.6;opacity:.85;filter:url(#glow)}
+.plate{position:absolute;inset:13%;border-radius:50%;padding:12px;background:var(--checker) 0 0/22px 22px;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.plate img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:5px solid var(--ink)}
+.sticker{position:absolute;right:2%;bottom:8%;width:clamp(88px,12vw,118px);aspect-ratio:1;border-radius:50%;background:var(--rust);color:var(--cream);display:grid;place-items:center;text-align:center;font-family:var(--display);font-weight:400;font-synthesis:none;font-size:clamp(.9rem,1.4vw,1.1rem);line-height:1;transform:rotate(-12deg);border:4px solid var(--cream);box-shadow:0 10px 24px rgba(0,0,0,.4);transition:transform .3s}
+.hero-art:hover .sticker{transform:rotate(6deg) scale(1.06)}
+@media (prefers-reduced-motion:no-preference){
+  .coils circle{opacity:0;animation:neon 1.1s forwards}
+  .coils circle:nth-child(2){animation-delay:.25s}
+  .coils circle:nth-child(3){animation-delay:.5s}
+  .coils circle:nth-child(4){animation-delay:.75s}
+  @keyframes neon{0%{opacity:0}30%{opacity:.9}38%{opacity:.15}48%{opacity:.85}58%{opacity:.3}100%{opacity:.85}}
+}
+
+/* ticker with pause toggle */
+.ticker{position:relative;background:var(--rust);color:var(--cream);overflow:hidden;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.ticker-track{display:flex;width:max-content;font-family:var(--display);font-weight:400;font-synthesis:none;font-size:clamp(1.02rem,1.9vw,1.34rem);padding:12px 92px 12px 0;white-space:nowrap}
+.ticker-track span{padding-right:2.2em}
+.ticker-track span::after{content:"•";padding-left:2.2em;color:#ffcfba}
+.ticker-track.is-paused{animation-play-state:paused}
+.ticker-btn{position:absolute;right:10px;top:50%;transform:translateY(-50%);z-index:2;min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid var(--cream);background:var(--ink);color:var(--cream);font-size:.76rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+@media (prefers-reduced-motion:no-preference){.ticker-track{animation:tick 38s linear infinite}.ticker:hover .ticker-track{animation-play-state:paused}}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* sections */
+.section{padding:clamp(56px,8vw,96px) 0}
+.section--alt{background:var(--surface)}
+.section-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 40px;margin-bottom:clamp(24px,4vw,40px)}
+.section-head .lede{max-width:46ch}
+
+/* USP panels + muted highlight videos */
+.usps{display:flex;gap:14px;height:520px}
+.usp{position:relative;flex:1 1 0;min-width:0;border-radius:var(--r-lg);overflow:hidden;background:var(--ink);color:var(--cream);isolation:isolate;transition:flex-grow .5s cubic-bezier(.2,.7,.2,1)}
+.usp.on{flex-grow:3.2}
+.usp-media{position:absolute;inset:0;z-index:-2}
+.usp-media img,.usp-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.loop-poster{z-index:0}
+.loop-video{z-index:1;opacity:0;transition:opacity 200ms ease}
+.loop-video.is-playing{opacity:1}
+.usp.on .usp-media img{transform:scale(1.03);transition:transform .8s}
+.usp::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(22,25,30,.14) 0%,rgba(22,25,30,.08) 38%,rgba(22,25,30,.92) 82%)}
+.usp-hit{position:absolute;inset:0;z-index:1;border:0;background:transparent;border-radius:var(--r-lg)}
+.usp-num{position:absolute;top:16px;left:16px;z-index:2;display:inline-flex;align-items:center;justify-content:center;min-width:56px;height:56px;padding:0 12px;border-radius:999px;background:var(--rust);color:var(--cream);font-family:var(--display);font-weight:400;font-synthesis:none;font-size:1.18rem;line-height:1;border:3px solid var(--cream);box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.usp-body{position:absolute;left:0;right:0;bottom:0;padding:22px 22px 24px}
+.usp h3{font-size:clamp(1.05rem,1.45vw,1.85rem);line-height:1.05;text-shadow:0 2px 12px rgba(0,0,0,.45)}
+.usp-more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s;position:relative;z-index:2}
+.usp-more>div{overflow:hidden;min-height:0}
+.usp.on .usp-more>div{overflow:visible}
+.usp.on .usp-more{grid-template-rows:1fr}
+.usp-more p{color:rgba(249,248,227,.88);margin-top:10px;max-width:46ch}
+.usp-more .btn{margin-top:16px;border-color:var(--cream);color:var(--cream)}
+.usp-more .btn:hover{background:var(--cream);color:var(--ink)}
+.usp-hint{margin-top:14px;font-size:.9rem;color:var(--fg-dim)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.6vw,18px);margin-top:clamp(28px,4vw,40px)}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px 22px 18px;position:relative;overflow:hidden}
+.stat::after{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--checker) 0 0/6px 6px}
+.stat .n{font-family:var(--display);font-weight:400;font-synthesis:none;font-size:clamp(2.1rem,4.2vw,3.1rem);line-height:1;text-shadow:var(--title-shadow);margin-top:6px;font-variant-numeric:tabular-nums}
+.stat .n small{font-size:.45em;text-shadow:none;color:var(--fg-muted);margin-left:4px}
+.stat p{color:var(--fg-dim);font-size:.92rem;margin-top:8px;line-height:1.35}
+
+/* finder */
+.finder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.step{margin-bottom:26px}
+.step-label{display:flex;align-items:center;gap:10px;font-weight:800;margin-bottom:12px}
+.step-label i{font-style:normal;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--teal-deep);color:var(--cream);font-size:.85rem}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label.chip{min-height:48px;padding:0 18px;font-size:1rem}
+.surprise{background:none;border:0;color:var(--accent);font-weight:800;text-decoration:underline;text-underline-offset:4px;padding:8px 0;min-height:44px}
+.match{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow)}
+.match-img{aspect-ratio:16/11;background:var(--checker) 0 0/28px 28px;position:relative;overflow:hidden}
+.match-img img{width:100%;height:100%;object-fit:cover}
+.match-img .fallback{position:absolute;inset:12%;border-radius:50%;background:var(--ink);color:var(--cream);display:grid;place-items:center;text-align:center;font-family:var(--display);font-weight:400;font-synthesis:none;font-size:clamp(1.2rem,2.6vw,1.7rem);line-height:1.05;padding:12%}
+.match-tag{position:absolute;left:14px;top:14px;background:var(--rust);color:var(--cream);font-weight:800;font-size:.84rem;padding:6px 12px;border-radius:999px}
+.match-body{padding:22px 24px 24px}
+.match-body h3{font-size:1.75rem;margin-bottom:4px}
+.match-price{font-weight:800;color:var(--rust-text);font-size:1.1rem;margin-bottom:8px}
+.match-body p.d{color:var(--fg-muted);margin-bottom:16px}
+.match-pair{border-top:1px dashed var(--line-strong);padding-top:14px;margin-top:16px;font-size:.92rem;color:var(--fg-muted)}
+.match-pair b{color:var(--fg)}
+.match-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.linkbtn{background:none;border:0;font-weight:800;text-decoration:underline;text-underline-offset:4px;padding:8px 4px;min-height:44px}
+
+/* bestsellers */
+.best-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:24px}
+.arrows{display:flex;gap:8px}
+.arrows button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line-strong);background:transparent;display:grid;place-items:center}
+.arrows button:hover{background:var(--fg);color:var(--bg)}
+.arrows svg{width:18px;height:18px}
+.best{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:8px}
+.best::-webkit-scrollbar{display:none}
+.card{flex:0 0 clamp(250px,26vw,290px);scroll-snap-align:start;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column}
+.card figure{margin:0;aspect-ratio:4/3;overflow:hidden;background:var(--surface-alt)}
+.card figure img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.card:hover figure img{transform:scale(1.04)}
+.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:1.18rem}
+.card .d{color:var(--fg-dim);font-size:.9rem;line-height:1.4;flex:1}
+.card .foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+.price{font-weight:800;color:var(--accent);font-variation-settings:"wdth" 110;white-space:nowrap}
+
+/* add controls */
+.ctl{flex:none}
+.add{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--fg);background:transparent;color:var(--fg);font-weight:800;font-size:.9rem;white-space:nowrap}
+.add:hover{background:var(--fg);color:var(--bg)}
+.stepper{display:inline-flex;align-items:center;border:1.5px solid var(--teal-deep);border-radius:999px;height:44px;overflow:hidden;background:rgba(46,166,172,.1)}
+.stepper button{width:40px;height:100%;border:0;background:transparent;font-weight:800;font-size:1.1rem}
+.stepper button:hover{background:rgba(46,166,172,.25)}
+.stepper span{min-width:24px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
+
+/* menu */
+.menu-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px}
+.search{position:relative;flex:1 1 260px;max-width:420px}
+.search input{width:100%;min-height:48px;border-radius:999px;border:1.5px solid var(--line-strong);background:var(--paper);padding:0 44px 0 46px;font-size:16px}
+.search input::placeholder{color:var(--fg-dim)}
+.search>svg{position:absolute;left:16px;top:50%;width:18px;height:18px;transform:translateY(-50%);opacity:.7}
+.search .clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:0;background:transparent;display:none}
+.search.has .clear{display:grid;place-items:center}
+.switch{display:inline-flex;align-items:center;gap:10px;font-weight:700;cursor:pointer;user-select:none;min-height:48px}
+.switch input{position:absolute;opacity:0}
+.switch .track{width:46px;height:28px;border-radius:999px;background:var(--surface-alt);border:1.5px solid var(--line-strong);position:relative;transition:background .15s}
+.switch .track::after{content:"";position:absolute;top:3px;left:3px;width:19px;height:19px;border-radius:50%;background:var(--fg);transition:transform .15s}
+.switch input:checked+.track{background:var(--leaf);border-color:var(--leaf)}
+.switch input:checked+.track::after{transform:translateX(18px);background:#fff}
+.switch input:focus-visible+.track{outline:3px solid var(--teal);outline-offset:2px}
+.leaf{display:inline-grid;place-items:center;width:16px;height:16px;border:1.5px solid var(--leaf);border-radius:3px;flex:none;background:var(--paper)}
+.leaf::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--leaf)}
+.menu-tabs{position:sticky;top:var(--header-h);z-index:20;background:var(--surface);padding:10px 0;margin-bottom:24px;border-bottom:1px solid var(--line)}
+.board{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(28px,5vw,64px)}
+.board-head{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-bottom:8px}
+.board-head h3{font-size:clamp(1.6rem,3vw,2.2rem)}
+.board-head p{color:var(--fg-dim);font-size:.95rem}
+.row{display:grid;grid-template-columns:72px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px dashed var(--line-strong)}
+.thumb{width:72px;height:72px;border-radius:14px;overflow:hidden;background:var(--surface-alt);position:relative}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.row:hover .thumb img{transform:scale(1.08)}
+.thumb.ph{background:var(--teal-deep);display:grid;place-items:center}
+.thumb.ph::before{content:"";position:absolute;inset:0;background:var(--checker) 0 0/12px 12px;opacity:.18}
+.thumb.ph svg{position:relative;width:34px;height:34px;stroke:var(--cream);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.row-top{display:flex;align-items:baseline;gap:8px}
+.row-name{font-weight:700;font-size:1.04rem;display:inline-flex;align-items:center;gap:8px}
+.row-dots{flex:1;border-bottom:2px dotted var(--line-strong);transform:translateY(-5px);min-width:16px}
+.row-desc{color:var(--fg-dim);font-size:.92rem;margin-top:3px;max-width:52ch}
+.row-cat{font-size:.8rem;color:var(--accent);font-weight:700;display:block;margin-bottom:2px}
+.empty{grid-column:1/-1;padding:40px 0;color:var(--fg-muted)}
+.empty b{display:block;font-family:var(--display);font-weight:400;font-synthesis:none;font-size:1.5rem;color:var(--fg);margin-bottom:6px}
+.menu-note{margin-top:20px;color:var(--fg-dim);font-size:.88rem;max-width:80ch}
+.menu-cta{margin-top:26px;padding:20px 24px;border-radius:var(--r-lg);background:var(--paper);border:1px solid var(--line-strong);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.menu-cta strong{display:block;font-size:1.05rem}
+.menu-cta small{color:var(--fg-dim);font-size:.85rem}
+
+/* our story (9:16 player) + lookbook */
+.story-band{display:grid;grid-template-columns:minmax(220px,280px) minmax(0,1fr);gap:clamp(22px,4vw,48px);align-items:center;margin-bottom:clamp(32px,5vw,48px);padding:clamp(20px,3vw,30px);border-radius:var(--r-lg);background:var(--surface);border:1px solid var(--line)}
+.story-player{margin:0;width:100%;aspect-ratio:9/16;border-radius:var(--r);overflow:hidden;border:2px solid var(--rust);background:var(--ink)}
+.story-video{display:block;width:100%;height:100%;object-fit:cover;background:var(--ink)}
+.story-copy{display:grid;gap:14px}
+.story-emblem{display:flex;align-items:center;gap:14px}
+.story-emblem img{width:64px;height:64px;border-radius:50%;flex:none}
+.lb-filters{margin-bottom:20px}
+.look{columns:4 220px;column-gap:14px}
+.look button{display:block;width:100%;margin:0 0 14px;padding:0;border:0;border-radius:var(--r);overflow:hidden;position:relative;background:var(--surface-alt);break-inside:avoid}
+.look img{width:100%;height:auto;transition:transform .5s}
+.look button:hover img{transform:scale(1.05)}
+.look .cap{position:absolute;left:10px;bottom:10px;background:rgba(22,25,30,.84);color:var(--cream);padding:5px 11px;border-radius:999px;font-size:.82rem;font-weight:700}
+.look .zoom{position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:50%;background:rgba(22,25,30,.75);color:var(--cream);display:grid;place-items:center;opacity:0;transition:opacity .2s}
+.look button:hover .zoom,.look button:focus-visible .zoom{opacity:1}
+.look .zoom svg{width:15px;height:15px}
+.look-more{display:none;width:100%;margin-top:4px}
+
+/* instagram reels section */
+.reel-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 0 12px}
+.reel-track::-webkit-scrollbar{display:none}
+.reel-card{position:relative;flex:0 0 74%;max-width:290px;scroll-snap-align:start;aspect-ratio:9/16;border-radius:var(--r-lg);overflow:hidden;background:var(--ink);color:var(--cream)}
+@media (min-width:768px){
+  .reel-track{flex-wrap:wrap;justify-content:center;gap:22px;overflow-x:visible}
+  .reel-card{flex:0 1 260px;max-width:270px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .reel-card{transition:transform .3s ease}
+  .reel-card:hover{transform:translateY(-6px)}
+}
+.reel-poster,.reel-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.reel-poster{z-index:0}
+.reel-video{z-index:1;opacity:0;transition:opacity 200ms ease}
+.reel-video.is-playing{opacity:1}
+.reel-card.is-missing .reel-video,.reel-card.is-missing .reel-sound,.reel-card.is-missing .reel-state{display:none}
+.reel-toggle{position:absolute;inset:0;z-index:2;width:100%;height:100%;background:transparent;border:0;padding:0;cursor:pointer}
+.reel-state{position:absolute;top:12px;left:12px;z-index:3;pointer-events:none;padding:4px 10px;border-radius:999px;background:rgba(22,25,30,.82);color:var(--cream);font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.reel-sound{position:absolute;top:10px;right:10px;z-index:3;min-width:44px;min-height:40px;padding:6px 12px;border-radius:999px;background:rgba(22,25,30,.84);color:var(--cream);border:1px solid rgba(249,248,227,.28);font-size:.74rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.reel-overlay{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:40px 16px 16px;background:linear-gradient(transparent,rgba(22,25,30,.94) 55%);display:grid;gap:6px;pointer-events:none}
+.reel-handle{font-weight:800;font-size:.92rem;color:var(--cream)}
+.reel-watch{pointer-events:auto;justify-self:start;font-size:.84rem;font-weight:800;color:var(--teal);text-underline-offset:3px}
+
+/* awards + rating */
+.recog{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(14px,2vw,22px);margin-bottom:clamp(34px,5vw,52px)}
+.award-card{border-radius:var(--r-lg);overflow:hidden;display:grid;grid-template-columns:.9fr 1.1fr;min-height:360px}
+.award-card .photos{position:relative;background:#000}
+.award-card .photos img{width:100%;height:100%;object-fit:cover}
+.award-card .photos .plaque{position:absolute;right:-18px;bottom:22px;width:42%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;border:4px solid var(--cream);box-shadow:0 14px 30px rgba(0,0,0,.5);transform:rotate(4deg)}
+.award-card .txt{padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;justify-content:center;gap:12px}
+.laurel{display:inline-flex;align-items:center;gap:8px;color:#FFC54D;font-weight:800;font-size:.92rem}
+.laurel svg{width:22px;height:22px}
+.award-card h3{font-size:clamp(1.65rem,2.6vw,2.2rem)}
+.award-card p{color:var(--fg-muted)}
+.rating-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(22px,3vw,30px)}
+.rating-top{display:flex;align-items:center;gap:18px;margin-bottom:20px}
+.rating-top .num{font-family:var(--display);font-weight:400;font-synthesis:none;font-size:4.4rem;line-height:.85;text-shadow:var(--title-shadow)}
+.stars{color:var(--star);font-size:1.35rem;letter-spacing:2px}
+.stars .off{opacity:.3}
+.rating-top small{display:block;color:var(--fg-dim);font-size:.92rem}
+.mentions h4{margin:0 0 10px;font-size:.92rem;color:var(--fg-muted)}
+.bar{display:grid;grid-template-columns:120px 1fr 28px;gap:10px;align-items:center;margin-bottom:9px;font-size:.92rem;font-weight:600}
+.bar .tr{height:10px;border-radius:999px;background:var(--surface-alt);overflow:hidden}
+.bar .tr i{display:block;height:100%;border-radius:999px;background:var(--teal-deep);width:0;transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.bar span:last-child{text-align:right;color:var(--fg-dim)}
+.rev-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.rev-top h3{font-size:1.55rem}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.quote{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.quote .s{color:var(--star);letter-spacing:1px}
+.quote blockquote{margin:0;font-size:1rem;line-height:1.5}
+.quote .tags{display:flex;flex-wrap:wrap;gap:6px}
+.quote .tags span{font-size:.76rem;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(46,166,172,.14);color:var(--accent)}
+.quote figcaption{margin-top:auto;font-size:.86rem;color:var(--fg-dim);display:flex;align-items:center;gap:10px}
+.quote figcaption .av{width:36px;height:36px;border-radius:50%;background:var(--teal-deep);color:var(--cream);display:grid;place-items:center;font-weight:800;flex:none}
+.quote figcaption b{color:var(--fg);display:block;font-size:.95rem}
+.reply{border-left:3px solid var(--rust);padding-left:12px;font-size:.88rem;color:var(--fg-muted)}
+.reply b{display:block;color:var(--fg);font-size:.84rem}
+
+/* 3-step no-input reservation mockup inside checker ticket */
+.reserve-wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(28px,5vw,64px);align-items:start}
+.reserve-copy p{color:var(--fg-muted);margin-top:14px;max-width:44ch}
+.reserve-copy .btn{margin-top:22px}
+.ticket{background:var(--paper);border:1px solid var(--line-strong);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow)}
+.ticket .checker{height:16px;background-size:16px 16px}
+.ticket-inner{padding:clamp(20px,3vw,30px);display:grid;gap:18px}
+.res-topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-bottom:14px;border-bottom:1px dashed var(--line-strong)}
+.res-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.res-demo-tag{padding:4px 10px;border-radius:999px;background:rgba(195,62,21,.15);border:1px solid var(--rust);color:var(--rust-text);font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.res-prog{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:700;color:var(--fg-dim);text-transform:uppercase;letter-spacing:.04em}
+.res-dots{display:inline-flex;gap:4px}
+.res-dots i{display:block;width:16px;height:6px;border-radius:999px;background:var(--line-strong);transition:width .24s,background-color .24s}
+.res-dots i.on{width:26px;background:var(--rust)}
+.res-dots i.done{background:var(--accent)}
+.res-back{min-width:82px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line-strong);background:transparent;font-weight:800;font-size:.82rem;text-transform:uppercase}
+.res-back:hover:not(:disabled){background:var(--surface);border-color:var(--fg)}
+.res-back:disabled{opacity:.4;cursor:not-allowed}
+.res-body{display:grid;gap:16px}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes res-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .res-body.entering{animation:res-in 240ms ease both}
+}
+.res-step-title{margin:0;font-family:var(--sans);font-weight:800;font-size:1.35rem;line-height:1.2}
+.res-sub{color:var(--fg-dim);font-size:.92rem;margin-top:4px}
+.res-label{display:block;font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--rust-text);margin-bottom:8px}
+.res-grid-party{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (min-width:560px){.res-grid-party{grid-template-columns:repeat(7,minmax(0,1fr))}}
+.res-grid-dates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media (min-width:600px){.res-grid-dates{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.res-grid-times{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media (min-width:600px){.res-grid-times{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.res-chip{min-height:46px;padding:8px 6px;border-radius:12px;border:1.5px solid var(--line-strong);background:var(--bg);font-weight:800;font-size:.86rem;line-height:1.2;text-align:center;transition:background .15s,border-color .15s,color .15s}
+.res-chip:hover{border-color:var(--rust);background:var(--surface)}
+.res-chip[aria-pressed="true"]{background:var(--rust);border-color:var(--rust);color:var(--cream)}
+.res-chip small{display:block;font-size:.7rem;font-weight:700;opacity:.84}
+.res-box{padding:16px;border-radius:var(--r);background:var(--bg);border:1.5px solid var(--rust);display:grid;gap:10px}
+.res-summary{padding:14px 16px;border-radius:var(--r);background:var(--bg);border:1px solid var(--line-strong);display:grid;gap:10px}
+.res-row{display:flex;justify-content:space-between;gap:12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.res-row:last-child{padding-bottom:0;border-bottom:0}
+.res-row span{font-size:.8rem;font-weight:800;text-transform:uppercase;color:var(--rust-text)}
+.res-row b{text-align:right;font-size:.95rem}
+.res-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.res-actions .btn{min-height:46px}
+
+/* visit + arrival loop + SVG pin card */
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,52px);align-items:start}
+.visit-media{display:grid;gap:14px}
+.visit-card{position:relative;margin:0;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:16/9;background:var(--ink);border:2px solid var(--teal)}
+.visit-card--rust{border-color:var(--rust)}
+.visit-card img,.visit-card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.facts{display:grid;margin:22px 0 0;border-top:1px solid var(--line)}
+.facts div{display:grid;grid-template-columns:120px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.facts dt{color:var(--fg-dim);font-size:.92rem;font-weight:600}
+.facts dd{margin:0;font-weight:600}
+.facts a{text-decoration-color:var(--teal);text-underline-offset:3px}
+.pin-card{margin-top:24px;border-radius:var(--r-lg);padding:20px 24px;border:2px solid rgba(249,248,227,.28);display:grid;gap:16px}
+.pin-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.pin-brand{display:flex;align-items:center;gap:14px}
+.pin-brand svg{width:48px;height:48px;flex:none}
+.pin-actions{display:flex;flex-wrap:wrap;gap:10px}
+.pin-actions .btn{border-color:var(--cream);color:var(--cream)}
+.pin-actions .btn:hover{background:var(--cream);color:var(--ink)}
+.pin-actions .btn--rust{border-color:var(--rust);color:var(--cream)}
+.pin-actions .btn--rust:hover{background:var(--rust-aa);border-color:var(--rust-aa);color:var(--cream)}
+.map-frame{border-radius:var(--r);overflow:hidden;border:2px solid rgba(249,248,227,.25);aspect-ratio:16/9;background:#000}
+.map-frame iframe{display:block;width:100%;height:100%;border:0}
+
+footer{padding:44px 0 40px;font-size:.92rem;color:var(--fg-dim)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+footer .brand b{color:var(--fg)}
+
+/* order tray, dialogs, toast */
+.tray-btn{position:fixed;right:24px;bottom:24px;z-index:55;display:none;align-items:center;gap:12px;min-height:56px;padding:0 10px 0 20px;border-radius:999px;border:0;background:var(--ink);color:var(--cream);font-weight:800;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+html[data-theme="dark"] .tray-btn{background:var(--cream);color:var(--ink)}
+.tray-btn.show{display:inline-flex}
+.tray-btn .count{display:grid;place-items:center;min-width:38px;height:38px;padding:0 8px;border-radius:999px;background:var(--rust);color:var(--cream);font-variant-numeric:tabular-nums}
+.tray-btn.bump{animation:bump .35s}
+@keyframes bump{40%{transform:scale(1.08)}}
+dialog{border:0;padding:0;color:var(--fg)}
+dialog::backdrop{background:rgba(10,12,15,.72);backdrop-filter:blur(3px)}
+.sheet{background:var(--bg);border-radius:var(--r-lg);width:min(460px,calc(100vw - 24px));max-height:min(78vh,720px);margin:auto;overflow:hidden}
+.sheet[open]{display:flex;flex-direction:column}
+.sheet header{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}
+.sheet header h3{font-size:1.45rem}
+.x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line-strong);background:transparent;display:grid;place-items:center}
+.x svg{width:18px;height:18px}
+.sheet-list{overflow:auto;padding:4px 20px;flex:1}
+.sheet-row{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:14px 0;border-bottom:1px dashed var(--line-strong)}
+.sheet-row .nm{font-weight:700}
+.sheet-row .sub{font-size:.86rem;color:var(--fg-dim)}
+.sheet-row .ctl{grid-row:1/3;grid-column:2}
+.sheet-foot{padding:16px 20px 20px;border-top:1px solid var(--line);background:var(--surface)}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.total b{font-family:var(--display);font-weight:400;font-synthesis:none;font-size:1.7rem}
+.sheet-foot .fine{text-align:left;margin:0 0 14px;font-size:.84rem;color:var(--fg-dim)}
+.sheet-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sheet-actions .btn{min-height:46px;padding:0 12px}
+.sheet-actions .wide{grid-column:1/-1}
+.lightbox{background:transparent;color:var(--cream);width:min(1100px,calc(100vw - 24px));max-height:94vh;margin:auto;overflow:visible}
+.lightbox figure{margin:0;position:relative}
+.lightbox img{width:100%;max-height:80vh;object-fit:contain;border-radius:var(--r);background:#000}
+.lightbox figcaption{margin-top:12px;text-align:center;color:rgba(249,248,227,.85)}
+.lb-btn{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(22,25,30,.82);color:var(--cream);display:grid;place-items:center}
+.lb-btn svg{width:20px;height:20px}
+.lb-prev{left:10px}.lb-next{right:10px}
+.lightbox .x{position:absolute;right:10px;top:10px;background:rgba(22,25,30,.82);color:var(--cream);border:0}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--cream);font-weight:800;padding:12px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:80;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.actionbar{display:none}
+
+/* carousel controls */
+.car-nav{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px}
+.car-nav[hidden]{display:none}
+.dots{display:flex;flex-wrap:nowrap;justify-content:center;gap:0}
+.dots button{width:20px;height:28px;border:0;background:transparent;padding:0;display:grid;place-items:center}
+.dots button::after{content:"";width:8px;height:8px;border-radius:999px;background:var(--line-strong);transition:width .25s,background .25s}
+.dots button[aria-current="true"]{width:30px}
+.dots button[aria-current="true"]::after{width:20px;background:var(--rust)}
+.car-btn{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line-strong);background:transparent;display:grid;place-items:center;flex:none}
+.car-btn:hover:not(:disabled){background:var(--fg);color:var(--bg)}
+.car-btn:disabled{opacity:.35;cursor:default}
+.car-btn svg{width:16px;height:16px}
+@media (min-width:641px){#best-nav .car-btn{display:none}}
+.hint-touch{display:none}
+
+/* ============ responsive ============ */
+@media (max-width:1120px){
+  .nav{display:none}
+  .h-actions{margin-left:auto}
+  .menu-toggle{display:inline-grid}
+  .header-cta{display:none}
+  .quotes{grid-template-columns:1fr 1fr}
+}
+@media (max-width:900px){
+  .hero-art{max-width:300px}
+  .pointers{grid-template-columns:1fr}
+  .usps{height:auto;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--gutter) * -1);padding:0 var(--gutter) 4px;scroll-padding-inline:var(--gutter);scrollbar-width:none;align-items:stretch}
+  .usps::-webkit-scrollbar{display:none}
+  .usp{flex:0 0 calc(50% - 7px);min-height:0;scroll-snap-align:start;display:flex;flex-direction:column}
+  .usp-body{flex:1;position:relative;background:var(--ink);padding:18px 20px 22px}
+  .hint-touch{display:inline}.hint-hover{display:none}
+  .usp-media{position:relative;inset:auto;aspect-ratio:16/9;z-index:0}
+  .usp::before,.usp-hit{display:none}
+  .usp-more{grid-template-rows:1fr}
+  .usp-hint{text-align:center;margin-top:12px}
+  .board{grid-template-columns:1fr}
+  .story-band{grid-template-columns:1fr}
+  .story-player{max-width:270px;margin-inline:auto}
+  .look{columns:3 160px}
+  .recog{grid-template-columns:1fr}
+  .reserve-wrap{grid-template-columns:1fr}
+  .visit{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .hero .wrap{grid-template-columns:1fr}
+  .hero h1{font-size:clamp(2.3rem,10vw,4.8rem)}
+  .pointers{grid-template-columns:1fr 1fr}
+  .finder{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  body{font-size:16px;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  .brand small{display:none}
+  .hero h1{text-shadow:3px 3px 0 var(--rust)}
+  .hero-ctas .btn{flex:1 1 auto}
+  .pointers{grid-template-columns:1fr}
+  .proof a{flex:1 1 100%}
+  .stat{padding:16px 16px 14px}
+  .stats{grid-template-columns:1fr 1fr}
+  .usp{flex-basis:84%}
+  .look.collapsed button:nth-child(n+7){display:none}
+  .look-more{display:flex}
+  .look-more[hidden]{display:none}
+  .best-head .arrows{display:none}
+  .best{margin-inline:calc(var(--gutter) * -1);padding-inline:var(--gutter);scroll-padding-inline:var(--gutter)}
+  .card{flex-basis:76vw}
+  .menu-tools .search{flex-basis:100%;max-width:none}
+  .row{grid-template-columns:60px 1fr auto;gap:12px}
+  .thumb{width:60px;height:60px;border-radius:12px}
+  .thumb.ph svg{width:28px;height:28px}
+  .row-dots{display:none}
+  .row-top{flex-direction:column;gap:2px}
+  .row-top .price{font-size:.95rem}
+  .row-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .look{columns:2;column-gap:10px}
+  .look button{margin-bottom:10px}
+  .award-card{grid-template-columns:1fr;min-height:0}
+  .award-card .photos{aspect-ratio:16/11}
+  .award-card .photos .plaque{right:14px;bottom:-26px;width:30%}
+  .award-card .txt{padding-top:40px}
+  .bar{grid-template-columns:96px 1fr 24px}
+  .quotes{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--gutter) * -1);padding:0 var(--gutter) 8px;scroll-padding-inline:var(--gutter);scrollbar-width:none}
+  .quotes::-webkit-scrollbar{display:none}
+  .quote{flex:0 0 84vw;scroll-snap-align:start}
+  .res-actions .btn,.pin-actions .btn,.menu-cta .btn{width:100%}
+  .facts div{grid-template-columns:1fr;gap:2px}
+  .actionbar{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--header-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+  .actionbar .btn{min-height:50px;padding:0 10px;font-size:.92rem}
+  .actionbar .btn--rust{box-shadow:none}
+  .tray-btn{right:12px;left:12px;bottom:calc(80px + env(safe-area-inset-bottom));justify-content:space-between}
+  .sheet{width:100vw;max-width:100vw;max-height:86vh;margin:auto 0 0;border-radius:var(--r-lg) var(--r-lg) 0 0}
+  .lb-btn{top:auto;bottom:-60px;transform:none}
+  .lb-prev{left:calc(50% - 58px)}.lb-next{right:calc(50% - 58px)}
+  .lightbox figcaption{margin-top:72px}
+  .toast{bottom:calc(150px + env(safe-area-inset-bottom))}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="notice" role="note">
+  <span>Unofficial demo concept (Phase 2). Not affiliated with Smokesmash.</span>
+  <a href="../">View Phase 1 demo ←</a>
+</div>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Smokesmash Coimbatore, back to top">
+      <img src="../images/logo.png" alt="Smokesmash emblem — Smash Burgers, Smokehouse, Specialty Coffee" width="42" height="42">
+      <span><b>SMOKESMASH</b><small>Coimbatore · Phase 2 Demo</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#usp">Highlights</a>
+      <a href="#finder">Finder</a>
+      <a href="#menu">Menu</a>
+      <a href="#lookbook">Story &amp; Lookbook</a>
+      <a href="#instagram">Instagram</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <div class="h-actions">
+      <button class="icon-btn theme-btn" id="theme-btn" type="button" aria-label="Switch to dark theme">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn--rust header-cta" href="#reserve">Reserve a table</a>
+      <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Open menu"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer">
+  <a class="big" href="#usp">What we do best</a>
+  <a class="big" href="#finder">Find your burger</a>
+  <a class="big" href="#bestsellers">Bestsellers</a>
+  <a class="big" href="#menu">Full menu</a>
+  <a class="big" href="#lookbook">Story &amp; lookbook</a>
+  <a class="big" href="#instagram">From their Instagram</a>
+  <a class="big" href="#reviews">Awards and reviews</a>
+  <a class="big" href="#reserve">Reserve a table</a>
+  <a class="big" href="#visit">Location and hours</a>
+  <p class="drawer-meta">49, Nava India Rd, Avarampalayam, Coimbatore · Open daily 12:00 PM – 10:30 PM · +91 6385294466</p>
+</div>
+
+<main id="main">
+<!-- HERO -->
+<section class="hero band-dark" id="top" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div>
+      <p class="status" id="status" role="status"><i></i><span>Open daily, 12:00 PM to 10:30 PM IST</span></p>
+      <h1 id="hero-title">Smokesmash<span>Coimbatore</span></h1>
+      <p class="lede">Smash burgers, 14-hour smoked brisket, house-made brioche, and specialty coffee on Nava India Road, Avarampalayam · ₹400–₹1,200.</p>
+      <ul class="pointers" aria-label="What we do best">
+        <li><a href="#usp" data-usp="0"><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 15h16M5 11c0-3.9 3.1-6 7-6s7 2.1 7 6z"/><path d="M4 15c0 2.2 1.8 4 4 4h8c2.2 0 4-1.8 4-4"/></svg></span><span class="pt"><b>Double smash patties</b><small>Smashed to order for crisp edges</small></span><svg class="pa" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg></a></li>
+        <li><a href="#usp" data-usp="1"><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 20c-2-2 2-4 0-6s2-4 0-6"/><path d="M13 20c-2-2 2-4 0-6s2-4 0-6"/><path d="M18 20c-2-2 2-4 0-6s2-4 0-6"/></svg></span><span class="pt"><b>14-hour smoked brisket</b><small>Plates, platters and Brisket Smash</small></span><svg class="pa" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg></a></li>
+        <li><a href="#usp" data-usp="2"><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 11a7 5 0 0 1 14 0v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M9 9.5c.5-1 1.5-1.5 3-1.5"/></svg></span><span class="pt"><b>Brioche baked in house</b><small>Fresh from the diner deck oven</small></span><svg class="pa" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg></a></li>
+        <li><a href="#usp" data-usp="3"><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v2M12 3v2"/></svg></span><span class="pt"><b>An espresso bar</b><small>Plus cold coffee and thick shakes</small></span><svg class="pa" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg></a></li>
+      </ul>
+      <div class="hero-ctas">
+        <a class="btn btn--rust" href="#menu">See the menu</a>
+        <a class="btn" href="#finder">Find your burger</a>
+        <a class="btn" href="#reserve">Reserve a table</a>
+      </div>
+      <div class="sticker-row" aria-label="Diner highlights">
+        <a href="#bestsellers" class="sticker-pill sticker-pill--rust">Smash That Craving</a>
+        <a href="#usp" class="sticker-pill sticker-pill--teal">14-Hr Smoked Brisket</a>
+        <a href="#menu" class="sticker-pill sticker-pill--cream">Stay Caffeinated</a>
+      </div>
+      <div class="proof">
+        <a href="#reviews"><span class="big">4.3</span><span><b>★★★★☆ on Google</b><small>158 reviews</small></span></a>
+        <a href="#reviews"><img src="../images/award-plaque.webp" alt="Times Hospitality Icons Coimbatore 2026 Plaque" width="46" height="46"><span><b>Best Burgers &amp; Brisket</b><small>Times Hospitality Icons 2026</small></span></a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <svg class="coils" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="49"/><circle cx="50" cy="50" r="45.5"/><circle cx="50" cy="50" r="42"/><circle cx="50" cy="50" r="38.5"/>
+      </svg>
+      <div class="plate"><img src="../images/smashed-cheeseburger.webp" alt="OG Smash burger cut in half, showing two crisp smashed patties and melted American cheese" width="600" height="600" fetchpriority="high"></div>
+      <div class="sticker" aria-hidden="true">Fire up<br>CBE</div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" role="region" aria-label="House specialties marquee">
+  <div class="ticker-track" id="ticker-track">
+    <span>Smash Burgers</span><span>Smokehouse</span><span>Specialty Coffee</span><span>House-Made Brioche</span>
+    <span>Smash Burgers</span><span>Smokehouse</span><span>Specialty Coffee</span><span>House-Made Brioche</span>
+    <span>Smash Burgers</span><span>Smokehouse</span><span>Specialty Coffee</span><span>House-Made Brioche</span>
+  </div>
+  <button type="button" class="ticker-btn" id="ticker-toggle">Pause</button>
+</div>
+
+<!-- USP + HIGHLIGHTS + VIDEO LOOPS -->
+<section class="section" id="usp" aria-labelledby="usp-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="kicker">Three Pillars &amp; Four Promises</p>
+        <h2 id="usp-title">Four things we don't cut corners on</h2>
+      </div>
+      <p class="lede">A burger joint, a 14-hour smokehouse, house brioche bakery, and espresso bar under one roof.</p>
+    </div>
+    <div class="usps" id="usps"></div>
+    <p class="usp-hint"><span class="hint-hover">Hover or tap any panel to watch it in action.</span><span class="hint-touch">Swipe for all four highlights.</span></p>
+    <div class="car-nav" id="usp-nav" hidden><button type="button" class="car-btn" data-dir="-1" aria-label="Previous highlight"><svg><use href="#i-left"/></svg></button><div class="dots" role="group" aria-label="Choose a highlight"></div><button type="button" class="car-btn" data-dir="1" aria-label="Next highlight"><svg><use href="#i-right"/></svg></button></div>
+
+    <div class="stats" id="stats">
+      <div class="stat"><p class="n"><span data-count="14">14</span><small>hrs</small></p><p>in the smoker for the brisket</p></div>
+      <div class="stat"><p class="n"><span data-count="4.3" data-dec="1">4.3</span><small>★</small></p><p>Google rating from 158 reviews</p></div>
+      <div class="stat"><p class="n"><span data-count="0" id="stat-items">0</span></p><p>dishes and drinks on the menu</p></div>
+      <div class="stat"><p class="n"><span data-count="0" id="stat-veg">0</span></p><p>meat-free options, from paneer burgers to shakes</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINDER -->
+<section class="section section--alt" id="finder" aria-labelledby="finder-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="kicker">Not sure what to order?</p>
+        <h2 id="finder-title">Find your burger</h2>
+      </div>
+      <p class="lede">Pick what you eat and how you like it. We'll match a burger plus a side and shake to pair with it.</p>
+    </div>
+    <div class="finder">
+      <form id="finder-form" onsubmit="return false">
+        <div class="step">
+          <p class="step-label" id="lbl-protein"><i>1</i>What do you eat?</p>
+          <div class="opts" role="radiogroup" aria-labelledby="lbl-protein" id="opt-protein"></div>
+        </div>
+        <div class="step">
+          <p class="step-label" id="lbl-mood"><i>2</i>How do you like it?</p>
+          <div class="opts" role="radiogroup" aria-labelledby="lbl-mood" id="opt-mood"></div>
+        </div>
+        <button type="button" class="surprise" id="surprise">Surprise me</button>
+      </form>
+      <article class="match" id="match" aria-live="polite">
+        <div class="match-img" id="match-img"></div>
+        <div class="match-body">
+          <h3 id="match-name"></h3>
+          <p class="match-price" id="match-price"></p>
+          <p class="d" id="match-desc"></p>
+          <div class="match-actions">
+            <div class="ctl" id="match-ctl"></div>
+            <button type="button" class="linkbtn" id="match-menu">See it on the menu</button>
+          </div>
+          <p class="match-pair" id="match-pair"></p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- BESTSELLERS -->
+<section class="section" id="bestsellers" aria-labelledby="best-title">
+  <div class="wrap">
+    <div class="best-head">
+      <div>
+        <p class="kicker">Signature Lineup</p>
+        <h2 id="best-title">Bestsellers</h2>
+      </div>
+      <div class="arrows">
+        <button type="button" id="best-prev" aria-label="Scroll bestsellers left"><svg><use href="#i-left"/></svg></button>
+        <button type="button" id="best-next" aria-label="Scroll bestsellers right"><svg><use href="#i-right"/></svg></button>
+      </div>
+    </div>
+    <div class="best" id="best" tabindex="0" aria-label="Bestseller dishes, scroll sideways"></div>
+    <div class="car-nav" id="best-nav" hidden><button type="button" class="car-btn" data-dir="-1" aria-label="Previous dish"><svg><use href="#i-left"/></svg></button><div class="dots" role="group" aria-label="Choose a bestseller"></div><button type="button" class="car-btn" data-dir="1" aria-label="Next dish"><svg><use href="#i-right"/></svg></button></div>
+  </div>
+</section>
+
+<div class="checker" aria-hidden="true"></div>
+
+<!-- MENU -->
+<section class="section section--alt" id="menu" aria-labelledby="menu-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="kicker">The full board</p>
+        <h2 id="menu-title">Menu</h2>
+      </div>
+      <p class="lede">Search any item, filter meat-free, or tap Add to test your running order total (planner only).</p>
+    </div>
+    <div class="menu-tools">
+      <div class="search" id="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg>
+        <label class="sr" for="menu-search">Search the menu</label>
+        <input id="menu-search" type="search" placeholder="Search brisket, paneer, shake…" autocomplete="off">
+        <button type="button" class="clear" id="search-clear" aria-label="Clear search"><svg width="16" height="16"><use href="#i-x"/></svg></button>
+      </div>
+      <label class="switch"><input type="checkbox" id="meatfree"><span class="track" aria-hidden="true"></span><span class="leaf" aria-hidden="true"></span>Meat-free only</label>
+    </div>
+  </div>
+  <div class="menu-tabs">
+    <div class="wrap"><div class="hscroll" id="menu-tabs" role="tablist" aria-label="Menu categories"></div></div>
+  </div>
+  <div class="wrap">
+    <div class="board" id="board" role="tabpanel" aria-live="polite"></div>
+    <p class="menu-note">Prices in ₹ directly from the Smokesmash menu. Meat-free means no meat, poultry or seafood; buns, sauces and desserts may contain egg or dairy, so check with the team for allergies. The order planner only adds up your total; nothing is sent.</p>
+    <div class="menu-cta">
+      <div>
+        <strong>Planning a table after browsing the menu?</strong>
+        <small>Coimbatore Diner · Daily 12:00 PM – 10:30 PM IST</small>
+      </div>
+      <a href="#reserve" class="btn btn--rust">Reserve a table</a>
+    </div>
+  </div>
+</section>
+
+<!-- OUR STORY (9:16 PLAYER) + LOOKBOOK -->
+<section class="section" id="lookbook" aria-labelledby="look-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="kicker">Our Story &amp; Lookbook</p>
+        <h2 id="look-title">Inside the diner</h2>
+      </div>
+      <p class="lede">Hear how Smokesmash started, then explore the teal booths, checker tables, neon coils, and dishes.</p>
+    </div>
+
+    <div class="story-band">
+      <figure class="story-player">
+        <video
+          class="story-video"
+          data-role="story"
+          data-src="../videos/story-origin.mp4"
+          poster="../images/story-origin.webp"
+          controls
+          playsinline
+          preload="none"
+          aria-label="Smokesmash origin story video with sound"
+        ></video>
+      </figure>
+      <div class="story-copy">
+        <div class="story-emblem">
+          <img src="../images/logo.png" alt="Smokesmash emblem" width="64" height="64" loading="lazy">
+          <div>
+            <p class="kicker" style="margin-bottom:4px">Origin Series 01</p>
+            <h3>Built around the smash, the smoker &amp; coffee</h3>
+          </div>
+        </div>
+        <p class="lede">Teal tufted booths, blue-and-white checkered tile tables, concentric ceiling coils, and convex wall mirrors frame Coimbatore’s counter on Nava India Road — recognised at Times Hospitality Icons 2026.</p>
+        <div class="sticker-row" aria-label="Wall art slogans">
+          <a href="#bestsellers" class="sticker-pill sticker-pill--teal">Smash. Serve.</a>
+          <a href="#menu" class="sticker-pill sticker-pill--rust">Bun Appétit</a>
+          <a href="#usp" class="sticker-pill sticker-pill--cream">Hot Off Smoker</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hscroll lb-filters" id="look-filters" aria-label="Filter photos"></div>
+    <div class="look collapsed" id="look"></div>
+    <button type="button" class="btn look-more" id="look-more" aria-controls="look">Show all photos</button>
+  </div>
+</section>
+
+<!-- FROM THEIR INSTAGRAM -->
+<section class="section section--alt" id="instagram" aria-labelledby="ig-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="kicker">@smokesmash.in</p>
+        <h2 id="ig-title">From their Instagram</h2>
+      </div>
+      <a class="btn btn--teal" href="https://www.instagram.com/smokesmash.in/" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+        Follow @smokesmash.in
+      </a>
+    </div>
+
+    <div class="reel-track" id="reel-track">
+      <article class="reel-card">
+        <img class="reel-poster" src="../images/reel-s02.webp" alt="Smokesmash close-up smash burger and brisket kitchen reel" width="720" height="1280" loading="lazy">
+        <video class="reel-video" data-role="reel" data-src="../videos/reel-s02.mp4" poster="../images/reel-s02.webp" muted loop playsinline preload="none"></video>
+        <button type="button" class="reel-toggle" aria-label="Play or pause reel 1"></button>
+        <span class="reel-state" aria-hidden="true">Paused</span>
+        <button type="button" class="reel-sound" aria-label="Unmute reel 1">Unmute</button>
+        <div class="reel-overlay">
+          <span class="reel-handle">@smokesmash.in</span>
+          <a class="reel-watch" href="https://www.instagram.com/smokesmash.in/" target="_blank" rel="noopener noreferrer">Watch on Instagram ↗</a>
+        </div>
+      </article>
+
+      <article class="reel-card">
+        <img class="reel-poster" src="../images/reel-s04.webp" alt="Smokesmash Coimbatore soft launch day reel" width="720" height="1280" loading="lazy">
+        <video class="reel-video" data-role="reel" data-src="../videos/reel-s04.mp4" poster="../images/reel-s04.webp" muted loop playsinline preload="none"></video>
+        <button type="button" class="reel-toggle" aria-label="Play or pause reel 2"></button>
+        <span class="reel-state" aria-hidden="true">Paused</span>
+        <button type="button" class="reel-sound" aria-label="Unmute reel 2">Unmute</button>
+        <div class="reel-overlay">
+          <span class="reel-handle">@smokesmash.in</span>
+          <a class="reel-watch" href="https://www.instagram.com/smokesmash.in/" target="_blank" rel="noopener noreferrer">Watch on Instagram ↗</a>
+        </div>
+      </article>
+
+      <article class="reel-card">
+        <img class="reel-poster" src="../images/reel-s01.webp" alt="Smokesmash diner hosting day reel" width="720" height="1280" loading="lazy">
+        <video class="reel-video" data-role="reel" data-src="../videos/reel-s01.mp4" poster="../images/reel-s01.webp" muted loop playsinline preload="none"></video>
+        <button type="button" class="reel-toggle" aria-label="Play or pause reel 3"></button>
+        <span class="reel-state" aria-hidden="true">Paused</span>
+        <button type="button" class="reel-sound" aria-label="Unmute reel 3">Unmute</button>
+        <div class="reel-overlay">
+          <span class="reel-handle">@smokesmash.in</span>
+          <a class="reel-watch" href="https://www.instagram.com/smokesmash.in/" target="_blank" rel="noopener noreferrer">Watch on Instagram ↗</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS + REVIEWS -->
+<section class="section" id="reviews" aria-labelledby="rev-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="kicker">Awards and ratings</p>
+        <h2 id="rev-title">What Coimbatore thinks</h2>
+      </div>
+    </div>
+    <div class="recog">
+      <article class="award-card band-dark">
+        <div class="photos">
+          <img src="../images/award-stage.webp" alt="The Smokesmash team on stage accepting the Times Hospitality Icons Coimbatore 2026 plaque" loading="lazy">
+          <img class="plaque" src="../images/award-plaque.webp" alt="Times Hospitality Icons Coimbatore 2026 award plaque" loading="lazy">
+        </div>
+        <div class="txt">
+          <span class="laurel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg>Times Hospitality Icons, Coimbatore 2026</span>
+          <h3>Iconic Burger &amp; Brisket Joint</h3>
+          <p>Recognised for the best burgers and brisket in Coimbatore at the Times Hospitality Awards 2026.</p>
+        </div>
+      </article>
+      <aside class="rating-card" aria-label="Overall Google rating">
+        <div class="rating-top">
+          <p class="num">4.3</p>
+          <div>
+            <p class="stars" aria-label="4.3 out of 5 stars">★★★★<span class="off">★</span></p>
+            <small>Overall rating on Google, from 158 reviews</small>
+          </div>
+        </div>
+        <div class="mentions" id="mentions">
+          <h4>Most mentioned in reviews</h4>
+        </div>
+      </aside>
+    </div>
+
+    <div class="rev-top">
+      <h3>Customer reviews</h3>
+      <div class="hscroll" id="rev-filters" aria-label="Filter reviews"></div>
+    </div>
+    <div class="quotes" id="quotes"></div>
+    <div class="car-nav" id="rev-nav" hidden><button type="button" class="car-btn" data-dir="-1" aria-label="Previous review"><svg><use href="#i-left"/></svg></button><div class="dots" role="group" aria-label="Choose a review"></div><button type="button" class="car-btn" data-dir="1" aria-label="Next review"><svg><use href="#i-right"/></svg></button></div>
+  </div>
+</section>
+
+<div class="checker" aria-hidden="true"></div>
+
+<!-- 3-STEP DEMO RESERVATION -->
+<section class="section section--alt" id="reserve" aria-labelledby="res-title">
+  <div class="wrap reserve-wrap">
+    <div class="reserve-copy">
+      <p class="kicker">Coming with a group?</p>
+      <h2 id="res-title">Reserve a table</h2>
+      <p>Interactive concept flow calculated from Coimbatore opening hours (12:00 PM – 10:30 PM IST). Nothing is stored, sent or booked.</p>
+      <a class="btn" href="tel:+916385294466">Call +91 63852 94466</a>
+    </div>
+    <div class="ticket" id="ticket">
+      <div class="checker" aria-hidden="true"></div>
+      <div class="ticket-inner">
+        <div class="res-topbar">
+          <div class="res-meta">
+            <span class="res-demo-tag">Demo booking</span>
+            <div class="res-prog" aria-live="polite">
+              <span id="res-prog-text">Step 1 of 3</span>
+              <span class="res-dots" aria-hidden="true">
+                <i class="on" data-dot="1"></i>
+                <i data-dot="2"></i>
+                <i data-dot="3"></i>
+              </span>
+            </div>
+          </div>
+          <button type="button" id="res-back" class="res-back" disabled>← Back</button>
+        </div>
+        <div id="res-body" class="res-body" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT / LOCATION & HOURS -->
+<section class="section" id="visit" aria-labelledby="visit-title">
+  <div class="wrap">
+    <div class="visit">
+      <div>
+        <p class="kicker">Find us</p>
+        <h2 id="visit-title">Location and hours</h2>
+        <dl class="facts">
+          <div><dt>Address</dt><dd>49, Nava India Rd, Avarampalayam, Coimbatore, Tamil Nadu 641037</dd></div>
+          <div><dt>Hours</dt><dd>Every day, 12:00 PM to 10:30 PM <span id="status-inline" style="color:var(--fg-dim);font-weight:600"></span></dd></div>
+          <div><dt>Phone</dt><dd><a href="tel:+916385294466">+91 6385294466</a></dd></div>
+          <div><dt>Price range</dt><dd>₹400 to ₹1,200</dd></div>
+          <div><dt>Parking</dt><dd>Ample parking &amp; valet noted in guest reviews</dd></div>
+        </dl>
+      </div>
+      <div class="visit-media">
+        <figure class="visit-card">
+          <img src="../images/ambience-storefront.webp" alt="Smokesmash storefront at night with English and Tamil illuminated signage" width="900" height="675" loading="lazy">
+        </figure>
+        <figure class="visit-card visit-card--rust">
+          <img class="loop-poster" src="../images/location-arrival.webp" alt="Guests arriving inside the Smokesmash Coimbatore dining room" width="720" height="406" loading="lazy">
+          <video class="loop-video" data-role="ambient" data-src="../videos/location-arrival.mp4" poster="../images/location-arrival.webp" muted loop playsinline preload="none" aria-label="Guests walking into Smokesmash and being greeted"></video>
+        </figure>
+      </div>
+    </div>
+
+    <div class="pin-card band-dark">
+      <div class="pin-head">
+        <div class="pin-brand">
+          <svg viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="Smokesmash location pin">
+            <rect x="2" y="2" width="44" height="44" rx="12" fill="#1E2229" stroke="#F9F8E3" stroke-opacity="0.28" stroke-width="1.5"/>
+            <path d="M24 9C17.9 9 13 13.9 13 20c0 8.1 11 19 11 19s11-10.9 11-19c0-6.1-4.9-11-11-11z" fill="#C33E15" stroke="#F9F8E3" stroke-width="2"/>
+            <circle cx="24" cy="20" r="4.2" fill="#F9F8E3"/>
+          </svg>
+          <div>
+            <p class="kicker" style="margin-bottom:2px">Directions &amp; Map</p>
+            <p style="font-weight:700">49, Nava India Rd, Avarampalayam, Coimbatore, Tamil Nadu 641037</p>
+          </div>
+        </div>
+        <div class="pin-actions">
+          <a class="btn btn--rust" href="https://share.google/ChCHTxM7MtKofoNg2" target="_blank" rel="noopener noreferrer">Open in Google Maps ↗</a>
+          <a class="btn" href="https://maps.apple.com/directions?destination=Smoke%20Smash%2C%2055%2C%20Peelamedu%2C%20Coimbatore%2C%20641004%2C%20Tamil%20Nadu%2C%20India&amp;destination-place-id=IEEF8FA1732DEFAAB&amp;mode=driving" target="_blank" rel="noopener noreferrer">Open in Apple Maps ↗</a>
+          <button type="button" id="load-map-btn" class="btn" aria-expanded="false" aria-controls="map-slot">Load map</button>
+        </div>
+      </div>
+      <div id="map-slot" hidden></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="checker checker--thin" aria-hidden="true"></div>
+<footer class="band-dark">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <img src="../images/logo.png" alt="Smokesmash logo" width="42" height="42">
+      <span><b>SMOKESMASH</b><small>Smash burgers · Smokehouse · Specialty coffee</small></span>
+    </a>
+    <p>Unofficial demo concept (Phase 2). Not affiliated with Smokesmash.<br>49, Nava India Rd, Coimbatore · Daily 12:00 PM – 10:30 PM · <a href="tel:+916385294466">+91 6385294466</a></p>
+  </div>
+</footer>
+
+<button class="tray-btn" id="tray-btn" type="button" aria-haspopup="dialog"><span id="tray-label">Your order</span><span class="count" id="tray-count">0</span></button>
+<dialog class="sheet" id="tray" aria-labelledby="tray-title">
+  <header><h3 id="tray-title">Your order</h3><button class="x" type="button" data-close aria-label="Close"><svg><use href="#i-x"/></svg></button></header>
+  <div class="sheet-list" id="tray-list"></div>
+  <div class="sheet-foot">
+    <div class="total"><span>Total</span><b id="tray-total">₹0</b></div>
+    <p class="fine">Menu prices; taxes and charges may apply. Planner only, nothing is sent.</p>
+    <div class="sheet-actions">
+      <a class="btn btn--rust wide" href="tel:+916385294466">Call to order</a>
+      <button class="btn" type="button" id="tray-share">Share list</button>
+      <button class="btn" type="button" id="tray-clear">Clear</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+  <figure>
+    <img id="lb-img" alt="">
+    <button class="lb-btn lb-prev" type="button" id="lb-prev" aria-label="Previous photo"><svg><use href="#i-left"/></svg></button>
+    <button class="lb-btn lb-next" type="button" id="lb-next" aria-label="Next photo"><svg><use href="#i-right"/></svg></button>
+    <button class="x" type="button" data-close aria-label="Close photo"><svg><use href="#i-x"/></svg></button>
+    <figcaption id="lb-cap"></figcaption>
+  </figure>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn" href="tel:+916385294466">Call</a>
+  <a class="btn" href="https://share.google/ChCHTxM7MtKofoNg2" target="_blank" rel="noopener noreferrer">Directions</a>
+  <a class="btn btn--rust" href="#reserve">Reserve</a>
+</nav>
+
+<script>
+(() => {
+const IMG = "../images/";
+const VID = "../videos/";
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const rupee = n => "₹" + n.toLocaleString("en-IN");
+const reducedMQ = matchMedia("(prefers-reduced-motion:reduce)");
+let reduced = reducedMQ.matches;
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+
+/* ================= THEME ================= */
+const themeBtn = $("#theme-btn");
+function setTheme(t, persist){
+  document.documentElement.dataset.theme = t;
+  themeBtn.setAttribute("aria-label", t==="dark" ? "Switch to light theme" : "Switch to dark theme");
+  document.querySelector('meta[name="theme-color"]').content = t==="dark" ? "#16191E" : "#FBFAEE";
+  if (persist) try { localStorage.setItem("ss-theme", t); } catch(e){}
+}
+setTheme(document.documentElement.dataset.theme || "light");
+themeBtn.addEventListener("click", () => setTheme(document.documentElement.dataset.theme==="dark" ? "light" : "dark", true));
+
+/* ================= TICKER PAUSE ================= */
+const tickerTrack = $("#ticker-track"), tickerToggle = $("#ticker-toggle");
+if (tickerTrack && tickerToggle) {
+  tickerToggle.addEventListener("click", () => {
+    const paused = tickerTrack.classList.toggle("is-paused");
+    tickerToggle.textContent = paused ? "Play" : "Pause";
+  });
+}
+
+/* ================= ICONS ================= */
+const ICON = {
+  burger:'<path d="M4 15h16M5 11c0-3.9 3.1-6 7-6s7 2.1 7 6z"/><path d="M4 15c0 2.2 1.8 4 4 4h8c2.2 0 4-1.8 4-4"/><path d="M9 8h.01M12 7h.01M15 8h.01"/>',
+  smoke:'<path d="M8 20c-2-2 2-4 0-6s2-4 0-6"/><path d="M13 20c-2-2 2-4 0-6s2-4 0-6"/><path d="M18 20c-2-2 2-4 0-6s2-4 0-6"/>',
+  bread:'<path d="M5 11a7 5 0 0 1 14 0v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M9 9.5c.5-1 1.5-1.5 3-1.5"/>',
+  fries:'<path d="M6 10h12l-1.5 10h-9z"/><path d="M8 10V4M11 10V3M14 10V4M16.5 10V5.5"/>',
+  cup:'<path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v2M12 3v2"/>',
+  shake:'<path d="M7 9h10l-1.5 11h-7z"/><path d="M6 9h12M12 9l2-6h3"/><path d="M8 9c0-2 1.8-3 4-3s4 1 4 3"/>',
+  bowl:'<path d="M3 12h18a9 9 0 0 1-18 0z"/><path d="M8 9c0-2 2-3 4-3s4 1 4 3"/>'
+};
+const CAT_ICON = {beef:"burger",lamb:"burger",chicken:"burger",veggie:"burger",smoked:"smoke",sandos:"bread",sides:"fries",coffee:"cup",shakes:"shake",more:"bowl"};
+
+/* ================= MENU DATA ================= */
+const CATS = [
+ {id:"beef", label:"Beef smash", note:"Double patties unless noted", items:[
+  ["Cheap A$$ Burger",345,"Single smash patty, SS Special Sauce, American cheese and pickles",0,"cheeseburger-with-pickles-and-chilli.webp"],
+  ["OG Smash",485,"Double smash patties, American cheese, SS Special Sauce and pickles",0,"smashed-cheeseburger.webp"],
+  ["Mokhlahama Smash",525,"Double smash patties with molaga and onions, American cheese and SS Special Sauce",0],
+  ["Chili Garlic Smash",575,"Spicy house chili sauce, jardiner, American cheese, SS Special Sauce and pickles",0,"smash-burger-with-chili-pepper.webp"],
+  ["Juicy Thick Beef Burger",595,"Arugula, house pickles, smoked honey mustard sauce and truffle mayo",0],
+  ["Truffle Mushroom Swiss",645,"Cheese, SS Special Sauce, pickles, truffle mayo and butter garlic mushrooms",0,"truffle-mushroom-swiss-burger.webp"],
+  ["Brisket Smash",795,"American cheese, smoked brisket, jardiner, spicy house chili sauce, SS Special Sauce and pickles",0]]},
+ {id:"lamb", label:"Lamb", items:[
+  ["OG Lamb Smash",495,"Double smash patties, American cheese, SS Special Sauce and pickles",0],
+  ["Lamb Mokhlahama",535,"Double smash patties with molaga and onions, American cheese and SS Special Sauce",0],
+  ["Lamb Chili Garlic Smash",585,"Spicy house chili sauce, jardiner, American cheese, SS Special Sauce and pickles",0],
+  ["Nalli Jus Lamb Burger",645,"",0]]},
+ {id:"chicken", label:"Chicken", items:[
+  ["OG Chicken Smash",395,"Smashed chicken burger",0,"chicken-truffle-mushroom-smash.webp"],
+  ["Chicken Chili Garlic Smash",445,"",0],
+  ["Nashville Fried Chicken",445,"Crispy Nashville fried chicken, with skinny slaw",0,"nashville-burger.webp"],
+  ["Glazed Donut",465,"Crispy fried chicken and a sofrito chili",0]]},
+ {id:"veggie", label:"Veggie burgers", items:[
+  ["Quinoa Crunch",345,"Crispy quinoa patty, mushroom and iceberg lettuce with special sauce",1],
+  ["Magic Mushroom",375,"House veg patty, crispy fried mushrooms, Thai chili mayo, lettuce and pickles",1],
+  ["Fiery Paneer",395,"House veg patty, sriracha paneer and crispy straw potato",1]]},
+ {id:"smoked", label:"Smoked meats", note:"Brisket smoked for 14 hours", items:[
+  ["Brisket Plate (serves 1)",940,"200g brisket, smoked honey mustard dip, BBQ sauce, house pickles and 1 brioche slice",0,"brisket-and-mac-cheese.webp"],
+  ["Smoked Mix Platter (serves 2)",1950,"200g brisket, pulled chicken with smoked pineapple hot sauce, 2 smoked beef sausages, dips, skinny slaw, mac and cheese, pickles and 2 brioche slices",0],
+  ["SS Smoked Platter (serves 3 to 4)",4995,"400g brisket, pulled chicken, smoked beef dino ribs, pulled cheek sandwich, 4 smoked beef sausages, dips and sauces, fries, skinny slaw, mac and cheese, pickles and 4 brioche slices",0]]},
+ {id:"sandos", label:"Sandos", note:"On house brioche", items:[
+  ["Caprese Sando",375,"Pesto, mayo, sliced tomato, bocconcini, rocket and balsamic glaze",1],
+  ["Mushroom Melt",395,"Butter garlic mixed mushrooms, cheddar, caramelised onions and mayo",1],
+  ["Pulled Smoked Chicken Sando",425,"Pulled chicken with pineapple hot sauce, jardiner and skinny slaw",0],
+  ["Brisket Sando",795,"Smoked brisket, smoked honey mustard, house BBQ sauce and pickles",0]]},
+ {id:"sides", label:"Fries & small plates", items:[
+  ["Plain Fries",245,"",1],
+  ["Peri Peri Fries",275,"",1],
+  ["Animal Fries, Mushroom",325,"Crispy fries, peri peri mayo, onions and jalapeños",1],
+  ["Animal Fries, Pulled Chicken",395,"Crispy fries, peri peri mayo, onions and jalapeños",0,"animal-fries-chicken.webp"],
+  ["Animal Fries, Pulled Brisket",495,"Crispy fries, peri peri mayo, onions and jalapeños, topped with pulled brisket",0,"loaded-brisket-fries-and-drink.webp"],
+  ["Mac and Cheese (bake)",365,"Add brisket for ₹230",1],
+  ["Corn Ribs",295,"Smoked corn ribs in butter garlic sauce with house chili seasoning",1,"corn-ribs-side.webp"],
+  ["Tempura Oyster Mushroom",295,"With wasabi mayo and Thai chili sauce",1,"tempura-oyster-mushrooms.webp"],
+  ["Crispy Chicken Bombs",395,"Crispy fried chicken bites with house dip",0,"crispy-chicken-bombs.webp"]]},
+ {id:"coffee", label:"Coffee", items:[
+  ["Espresso",140,"",1],["Doppio",160,"",1],["Cortado",190,"",1],["Cappuccino",210,"",1],
+  ["Cafe Latte",210,"",1],["Machiato",230,"",1],["Hot Chocolate",295,"",1],
+  ["Cold Coffee, OG",295,"",1,"cold-coffee.webp"],["Cold Coffee, Salted Peanut Butter",325,"",1,"cold-coffee.webp"]]},
+ {id:"shakes", label:"Shakes & chillers", items:[
+  ["Tiramisu Shake",375,"",1,"tiramisu-with-cocoa-dusting.webp"],["Popcorn Shake",375,"",1],["Pinacolada Shake",375,"",1],
+  ["Peanut Butter Chocolate Shake",395,"",1],["Double Chocolate Shake",395,"",1],["Lotus Biscoff Shake",395,"",1],
+  ["Tottaly Fruit",140,"Red grape, soursop or lychee",1],["Passion Fruit Spritz",195,"",1]]},
+ {id:"more", label:"Salads, desserts & extras", items:[
+  ["Burrata Salad",645,"Arugula, pesto, burrata, shaved iced tomato, balsamic reduction and candied walnuts",1],
+  ["Summer Salad",495,"Mesclun, arugula, olives, orange reduction, bocconcini, cherry tomato and toasted walnuts",1],
+  ["Softy with Cookie of Choice",345,"Vanilla, chocolate, or choco vanilla softy",1],
+  ["French Toast Brioche",345,"Maple honey and toasted almonds with ice cream",1,"french-toast.webp"],
+  ["Brioche, 1 slice",30,"",1],["Mixed House Pickles",60,"",1],["Skinny Slaw",60,"",1,"slaw.webp"],
+  ["Sauce",70,"Smoked honey mustard, pineapple hot sauce, garlic mayo, molaga chili lime or BBQ",1]]}
+];
+const ITEMS = {};
+CATS.forEach(c => c.items = c.items.map(([name,price,desc,veg,img]) => {
+  const it = {id:c.id+"-"+slug(name), cat:c.id, catLabel:c.label, name, price, desc, veg:!!veg, img};
+  ITEMS[it.id] = it; return it;
+}));
+const allItems = Object.values(ITEMS);
+const byName = (cat,name) => ITEMS[cat+"-"+slug(name)];
+const thumbHTML = it => it.img
+  ? `<div class="thumb"><img src="${IMG+it.img}" alt="" loading="lazy"></div>`
+  : `<div class="thumb ph" aria-hidden="true"><svg viewBox="0 0 24 24">${ICON[CAT_ICON[it.cat]]}</svg></div>`;
+
+/* ================= ORDER PLANNER ================= */
+let order = {};
+try { order = JSON.parse(localStorage.getItem("ss-order")||"{}") || {}; } catch(e){ order = {}; }
+Object.keys(order).forEach(k => { if (!ITEMS[k] || !(order[k]>0)) delete order[k]; });
+const save = () => { try { localStorage.setItem("ss-order", JSON.stringify(order)); } catch(e){} };
+function ctlHTML(id){
+  const it = ITEMS[id], q = order[id]||0, n = esc(it.name);
+  if (!q) return `<button type="button" class="add" data-act="add" data-id="${id}" aria-label="Add ${n} to order">+ Add</button>`;
+  return `<span class="stepper"><button type="button" data-act="dec" data-id="${id}" aria-label="Remove one ${n}">−</button><span aria-label="${q} in order">${q}</span><button type="button" data-act="inc" data-id="${id}" aria-label="Add one more ${n}">+</button></span>`;
+}
+const ctl = id => `<div class="ctl" data-ctl="${id}">${ctlHTML(id)}</div>`;
+function change(id, act, srcCtl){
+  const q = order[id]||0;
+  if (act==="add"||act==="inc") order[id] = q+1;
+  if (act==="dec") { if (q<=1) delete order[id]; else order[id] = q-1; }
+  save();
+  document.querySelectorAll(`[data-ctl="${id}"]`).forEach(el => el.innerHTML = ctlHTML(id));
+  if (srcCtl && srcCtl.isConnected){
+    const want = order[id] ? (act==="dec" ? "dec" : "inc") : "add";
+    const b = srcCtl.querySelector(`[data-act="${want}"]`); if (b) b.focus();
+  }
+  paintTray(act!=="dec");
+  if (act==="add") toast(`${ITEMS[id].name} added`);
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-act]"); if (b) change(b.dataset.id, b.dataset.act, b.closest(".ctl")); });
+
+const trayBtn = $("#tray-btn"), tray = $("#tray");
+function paintTray(bump){
+  const ids = Object.keys(order), count = ids.reduce((s,k)=>s+order[k],0), total = ids.reduce((s,k)=>s+order[k]*ITEMS[k].price,0);
+  trayBtn.classList.toggle("show", count>0);
+  $("#tray-count").textContent = count;
+  $("#tray-label").textContent = `Your order · ${rupee(total)}`;
+  trayBtn.setAttribute("aria-label", `Open your order: ${count} item${count===1?"":"s"}, ${rupee(total)}`);
+  if (bump && !reduced){ trayBtn.classList.remove("bump"); void trayBtn.offsetWidth; trayBtn.classList.add("bump"); }
+  $("#tray-total").textContent = rupee(total);
+  if (tray.open){
+    if (!count){ tray.close(); return; }
+    const list = $("#tray-list"), existing = new Set([...list.querySelectorAll(".sheet-row")].map(r=>r.dataset.row));
+    if (ids.length !== existing.size || ids.some(k=>!existing.has(k))) renderTrayList();
+    else ids.forEach(k => { const s = list.querySelector(`[data-row="${k}"] .sub`); if (s) s.textContent = `${rupee(ITEMS[k].price)} each, ${rupee(ITEMS[k].price*order[k])}`; });
+  }
+}
+function renderTrayList(){
+  $("#tray-list").innerHTML = Object.keys(order).map(k => { const it = ITEMS[k];
+    return `<div class="sheet-row" data-row="${k}"><span class="nm">${esc(it.name)}</span><span class="sub">${rupee(it.price)} each, ${rupee(it.price*order[k])}</span>${ctl(k)}</div>`; }).join("");
+}
+trayBtn.addEventListener("click", () => { renderTrayList(); tray.showModal(); });
+$("#tray-clear").addEventListener("click", () => { order = {}; save(); document.querySelectorAll("[data-ctl]").forEach(el => el.innerHTML = ctlHTML(el.dataset.ctl)); paintTray(); tray.close(); toast("Order cleared"); });
+$("#tray-share").addEventListener("click", async () => {
+  const lines = Object.keys(order).map(k => `${order[k]} × ${ITEMS[k].name} (${rupee(ITEMS[k].price*order[k])})`);
+  const total = Object.keys(order).reduce((s,k)=>s+order[k]*ITEMS[k].price,0);
+  const text = `My Smokesmash order\n${lines.join("\n")}\nTotal: ${rupee(total)}`;
+  try { if (navigator.share){ await navigator.share({text}); return; } } catch(e){ if (e.name==="AbortError") return; }
+  try { await navigator.clipboard.writeText(text); toast("Order list copied"); } catch(e){ toast("Couldn't copy the list on this browser"); }
+});
+document.querySelectorAll("dialog").forEach(d => d.addEventListener("click", e => { if (e.target === d || e.target.closest("[data-close]")) d.close(); }));
+let toastT;
+function toast(msg){ const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(()=>t.classList.remove("show"), 1800); }
+
+/* ================= STATUS (Asia/Kolkata) ================= */
+function getIstNow(){
+  const p = new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
+  const g = t => +p.find(x=>x.type===t).value;
+  return {year:g("year"), month:g("month"), day:g("day"), mins:(g("hour")%24)*60 + g("minute")};
+}
+function paintStatus(){
+  const t = getIstNow().mins, open = 720, close = 1350, el = $("#status"), txt = el.querySelector("span"), inl = $("#status-inline");
+  el.classList.remove("is-open","is-closed");
+  if (t>=open && t<close){
+    el.classList.add("is-open");
+    txt.textContent = close-t<=60 ? `Open now · Closes in ${close-t} min IST` : "Open now · Closes 10:30 PM IST";
+    if (inl) inl.textContent = "(open now IST)";
+  } else {
+    el.classList.add("is-closed");
+    txt.textContent = t<open ? "Closed · Opens 12:00 PM IST today" : "Closed · Opens 12:00 PM IST tomorrow";
+    if (inl) inl.textContent = "(closed · opens 12:00 PM IST)";
+  }
+}
+paintStatus(); setInterval(paintStatus, 60000);
+
+/* ================= DRAWER ================= */
+const toggle = $(".menu-toggle"), drawer = $("#drawer");
+const setDrawer = open => { toggle.setAttribute("aria-expanded", open); toggle.setAttribute("aria-label", open?"Close menu":"Open menu"); drawer.classList.toggle("open", open); document.body.style.overflow = open ? "hidden" : ""; };
+toggle.addEventListener("click", () => setDrawer(toggle.getAttribute("aria-expanded")!=="true"));
+drawer.addEventListener("click", e => { if (e.target.closest("a")) setDrawer(false); });
+document.addEventListener("keydown", e => { if (e.key==="Escape") setDrawer(false); });
+matchMedia("(min-width:1121px)").addEventListener("change", e => { if (e.matches) setDrawer(false); });
+
+/* ================= CAROUSEL HELPER ================= */
+function carousel(track, nav){
+  const dots = nav.querySelector(".dots"), prev = nav.querySelector('[data-dir="-1"]'), next = nav.querySelector('[data-dir="1"]');
+  const slides = () => [...track.children];
+  let pages = 1;
+  const perView = () => { const s = slides(); if (s.length < 2) return 1;
+    const step = s[1].offsetLeft - s[0].offsetLeft, cs = getComputedStyle(track);
+    const inner = track.clientWidth - (parseFloat(cs.paddingLeft)||0) - (parseFloat(cs.paddingRight)||0);
+    const gap = step - s[0].offsetWidth;
+    return Math.max(1, Math.floor((inner + gap + 2) / step)); };
+  const cur = () => {
+    if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 4) return pages - 1;
+    const s = slides(), x0 = s[0].offsetLeft; let bi = 0, bd = Infinity;
+    s.forEach((el,i) => { const d = Math.abs((el.offsetLeft - x0) - track.scrollLeft); if (d < bd){ bd = d; bi = i; } });
+    return Math.min(bi, pages - 1);
+  };
+  function update(){
+    const i = cur(); [...dots.children].forEach((d,j) => d.setAttribute("aria-current", j===i));
+    prev.disabled = track.scrollLeft <= 2; next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+  }
+  function go(i){ const s = slides(), t = s[Math.max(0,Math.min(pages-1,i))]; if (!t) return;
+    track.scrollTo({left: t.offsetLeft - s[0].offsetLeft, behavior: reduced ? "auto" : "smooth"}); }
+  function build(){
+    const n = slides().length, over = n > 1 && track.scrollWidth > track.clientWidth + 4;
+    nav.hidden = !over;
+    if (!over){ dots.innerHTML = ""; return; }
+    pages = Math.max(2, n - perView() + 1);
+    if (dots.children.length !== pages) dots.innerHTML = Array.from({length:pages}, (_,i) => `<button type="button" aria-label="Go to ${i+1} of ${pages}"></button>`).join("");
+    update();
+  }
+  dots.addEventListener("click", e => { const b = e.target.closest("button"); if (b) go([...dots.children].indexOf(b)); });
+  prev.addEventListener("click", () => go(cur()-1));
+  next.addEventListener("click", () => go(cur()+1));
+  let raf; track.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); }, {passive:true});
+  if ("ResizeObserver" in window) new ResizeObserver(() => build()).observe(track); else addEventListener("resize", build);
+  build();
+  return {build, go};
+}
+
+/* ================= USP PANELS + HIGHLIGHT LOOPS ================= */
+const USPS = [
+  {num:"2×", t:"Double smash patties", img:"highlight-smash.webp", video:"highlight-smash.mp4", alt:"Beef patty smashed onto the hot flat-top grill",
+   p:"Every burger is smashed onto the flat-top when you order, for crisp, caramelised edges. Two patties, American cheese, pickles and SS Special Sauce. OG Smash is ₹485.", cta:"See the burgers", tab:"beef"},
+  {num:"14h", t:"14-hour smoked brisket", img:"brisket-and-mac-cheese.webp", video:null, alt:"Sliced smoked brisket plate with mac and cheese",
+   p:"Brisket spends 14 hours in the smoker before it's sliced onto trays, stacked into the Brisket Smash (₹795) or piled onto Animal Fries. Trays run ₹940 to ₹4,995.", cta:"See smoked meats", tab:"smoked"},
+  {num:"Fresh", t:"Brioche baked in house", img:"highlight-brioche.webp", video:"highlight-brioche.mp4", alt:"Baker lifting a tray of golden house-made brioche buns by the oven",
+   p:"The brioche is baked in the kitchen, not bought in. It frames every burger and sando, pairs with brisket plates, and makes the French toast (₹345).", cta:"See sandos", tab:"sandos"},
+  {num:"₹140+", t:"Specialty coffee & shakes", img:"highlight-coffee.webp", video:"highlight-coffee.mp4", alt:"Barista tamping fresh espresso behind the coffee counter",
+   p:"Espresso bar from ₹140, chilled cold coffee (₹295–₹325), and thick shakes including Tiramisu and Lotus Biscoff (₹375–₹395).", cta:"See coffee", tab:"coffee"}
+];
+const uspWrap = $("#usps");
+uspWrap.innerHTML = USPS.map((u,i) => `<article class="usp${i===0?" on":""}" data-i="${i}">
+  <div class="usp-media">
+    <img class="loop-poster" src="${IMG+u.img}" alt="${esc(u.alt)}" loading="lazy">
+    ${u.video ? `<video class="loop-video" data-role="ambient" data-usp-idx="${i}" data-src="${VID+u.video}" poster="${IMG+u.img}" muted loop playsinline preload="none" aria-label="${esc(u.alt)}"></video>` : ""}
+  </div>
+  <button type="button" class="usp-hit" aria-expanded="${i===0}" aria-controls="usp-more-${i}" aria-label="${esc(u.t)}"></button>
+  <span class="usp-num" aria-hidden="true">${u.num}</span>
+  <div class="usp-body"><h3>${esc(u.t)}</h3>
+    <div class="usp-more" id="usp-more-${i}"><div><p>${esc(u.p)}</p><a class="btn btn--sm" href="#menu" data-tab="${u.tab}" ${i===0?"":'tabindex="-1"'}>${u.cta}</a></div></div>
+  </div></article>`).join("");
+const uspEls = [...uspWrap.children];
+let activeUsp = 0;
+function openUSP(i){
+  activeUsp = i;
+  uspEls.forEach((el,j) => { const on = j===i; el.classList.toggle("on", on);
+    el.querySelector(".usp-hit").setAttribute("aria-expanded", on);
+    el.querySelector(".usp-more a").tabIndex = on ? 0 : -1; });
+  if (typeof syncAmbientPlayback === "function") syncAmbientPlayback();
+}
+const wide = matchMedia("(min-width:901px)");
+uspEls.forEach((el,i) => {
+  el.querySelector(".usp-hit").addEventListener("click", () => openUSP(i));
+  el.addEventListener("mouseenter", () => { if (wide.matches && matchMedia("(hover:hover)").matches) openUSP(i); });
+});
+wide.addEventListener("change", () => { if (!wide.matches) uspEls.forEach(el => el.querySelector(".usp-more a").tabIndex = 0); else openUSP(0); });
+if (!wide.matches) uspEls.forEach(el => el.querySelector(".usp-more a").tabIndex = 0);
+uspWrap.addEventListener("click", e => { const a = e.target.closest("a[data-tab]"); if (a){ e.preventDefault(); openCat(a.dataset.tab); } });
+const uspCar = carousel(uspWrap, $("#usp-nav"));
+document.querySelectorAll("[data-usp]").forEach(a => a.addEventListener("click", e => {
+  e.preventDefault(); const i = +a.dataset.usp; openUSP(i);
+  $("#usp").scrollIntoView({block:"start", behavior: reduced ? "auto" : "smooth"});
+  if (!wide.matches) uspCar.go(i);
+  if (!reduced) uspEls[i].animate([{boxShadow:"0 0 0 4px var(--teal)"},{boxShadow:"0 0 0 0 transparent"}],{duration:1400});
+}));
+
+/* ================= STATS ================= */
+$("#stat-items").dataset.count = allItems.length;
+$("#stat-veg").dataset.count = allItems.filter(i=>i.veg).length;
+function countUp(els, D){
+  if (reduced || !("IntersectionObserver" in window)){ els.forEach(el => el.textContent = (+el.dataset.count).toFixed(+el.dataset.dec||0)); return; }
+  els.forEach(el => el.textContent = (0).toFixed(+el.dataset.dec||0));
+  const t0 = performance.now();
+  const step = now => { const p = Math.min(1,(now-t0)/D), k = 1-Math.pow(1-p,3);
+    els.forEach(el => el.textContent = (+el.dataset.count*k).toFixed(+el.dataset.dec||0)); if (p<1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+const statEls = [...document.querySelectorAll("#stats [data-count]")];
+if (reduced || !("IntersectionObserver" in window)) countUp(statEls);
+else { statEls.forEach(el => el.textContent = "0"); const io = new IntersectionObserver(es => { if (es.some(e=>e.isIntersecting)){ io.disconnect(); countUp(statEls,1200); } }, {threshold:.05}); io.observe($("#stats")); }
+
+/* ================= FINDER ================= */
+const PROTEINS = [["beef","Beef"],["lamb","Lamb"],["chicken","Chicken"],["veg","Meat-free"]];
+const MOODS = [["classic","Classic"],["spicy","Spicy"],["loaded","Loaded"]];
+const PICKS = {
+  beef:{classic:["beef","OG Smash"], spicy:["beef","Chili Garlic Smash"], loaded:["beef","Truffle Mushroom Swiss"]},
+  lamb:{classic:["lamb","OG Lamb Smash"], spicy:["lamb","Lamb Chili Garlic Smash"], loaded:["lamb","Nalli Jus Lamb Burger"]},
+  chicken:{classic:["chicken","OG Chicken Smash"], spicy:["chicken","Nashville Fried Chicken"], loaded:["chicken","Glazed Donut"]},
+  veg:{classic:["veggie","Quinoa Crunch"], spicy:["veggie","Fiery Paneer"], loaded:["veggie","Magic Mushroom"]}
+};
+const PAIR = {beef:["sides","Animal Fries, Pulled Brisket"], lamb:["sides","Peri Peri Fries"], chicken:["sides","Corn Ribs"], veg:["sides","Animal Fries, Mushroom"]};
+const SHAKE = {classic:["shakes","Double Chocolate Shake"], spicy:["shakes","Lotus Biscoff Shake"], loaded:["shakes","Tiramisu Shake"]};
+const radios = (wrap,name,opts,def) => $(wrap).innerHTML = opts.map(([v,l]) =>
+  `<span><input class="radio-hide" type="radio" name="${name}" id="${name}-${v}" value="${v}" ${v===def?"checked":""}><label class="chip" for="${name}-${v}">${l}</label></span>`).join("");
+radios("#opt-protein","protein",PROTEINS,"beef");
+radios("#opt-mood","mood",MOODS,"classic");
+let matchId;
+function paintMatch(){
+  const p = document.querySelector('input[name=protein]:checked').value, m = document.querySelector('input[name=mood]:checked').value;
+  const it = byName(...PICKS[p][m]); matchId = it.id;
+  $("#match-img").innerHTML = (it.img ? `<img src="${IMG+it.img}" alt="${esc(it.name)}">` : `<div class="fallback">${esc(it.name)}</div>`) + `<span class="match-tag">Your pick</span>`;
+  $("#match-name").textContent = it.name;
+  $("#match-price").textContent = rupee(it.price);
+  $("#match-desc").textContent = it.desc || "Fresh off the Smokesmash flat-top.";
+  $("#match-ctl").dataset.ctl = it.id; $("#match-ctl").innerHTML = ctlHTML(it.id);
+  const side = byName(...PAIR[p]), shake = byName(...SHAKE[m]);
+  $("#match-pair").innerHTML = `Make it a meal: <b>${esc(side.name)}</b> (${rupee(side.price)}) and a <b>${esc(shake.name)}</b> (${rupee(shake.price)}) — ${rupee(it.price+side.price+shake.price)} total.`;
+}
+$("#finder-form").addEventListener("change", paintMatch);
+$("#surprise").addEventListener("click", () => {
+  $(`#protein-${PROTEINS[Math.floor(Math.random()*PROTEINS.length)][0]}`).checked = true;
+  $(`#mood-${MOODS[Math.floor(Math.random()*MOODS.length)][0]}`).checked = true; paintMatch();
+});
+$("#match-menu").addEventListener("click", () => { const it = ITEMS[matchId]; openCat(it.cat, it.id); });
+paintMatch();
+
+/* ================= BESTSELLERS ================= */
+const BEST = [["beef","OG Smash"],["sides","Animal Fries, Pulled Brisket"],["beef","Chili Garlic Smash"],["smoked","Brisket Plate (serves 1)"],["chicken","Nashville Fried Chicken"],["beef","Truffle Mushroom Swiss"],["sides","Corn Ribs"],["coffee","Cold Coffee, OG"],["sides","Crispy Chicken Bombs"],["more","French Toast Brioche"]];
+$("#best").innerHTML = BEST.map(b => { const it = byName(...b);
+  return `<article class="card"><figure><img src="${IMG+it.img}" alt="${esc(it.name)}" loading="lazy"></figure>
+    <div class="body"><h3>${esc(it.name)}</h3><p class="d">${esc(it.desc)}</p>
+    <div class="foot"><span class="price">${rupee(it.price)}</span>${ctl(it.id)}</div></div></article>`; }).join("");
+const best = $("#best"), bestStep = () => (best.querySelector(".card")?.offsetWidth || 280) + 16;
+$("#best-prev").addEventListener("click", () => best.scrollBy({left:-bestStep()*2, behavior:reduced?"auto":"smooth"}));
+$("#best-next").addEventListener("click", () => best.scrollBy({left: bestStep()*2, behavior:reduced?"auto":"smooth"}));
+carousel(best, $("#best-nav"));
+
+/* ================= MENU BOARD ================= */
+const tabs = $("#menu-tabs"), board = $("#board"), search = $("#menu-search"), meatfree = $("#meatfree");
+let catIdx = 0;
+CATS.forEach((c,i) => {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "chip"; b.setAttribute("role","tab"); b.id = "tab-"+c.id; b.setAttribute("aria-controls","board"); b.textContent = c.label;
+  b.addEventListener("click", () => { search.value = ""; $("#search-wrap").classList.remove("has"); catIdx = i; renderBoard(); });
+  b.addEventListener("keydown", e => {
+    if (e.key==="ArrowRight"){ e.preventDefault(); catIdx=(i+1)%CATS.length; renderBoard(true); }
+    if (e.key==="ArrowLeft"){ e.preventDefault(); catIdx=(i-1+CATS.length)%CATS.length; renderBoard(true); }
+  });
+  tabs.appendChild(b);
+});
+const rowHTML = (it, showCat) => `<div class="row" id="row-${it.id}">${thumbHTML(it)}
+  <div>${showCat?`<span class="row-cat">${esc(it.catLabel)}</span>`:""}
+    <div class="row-top"><span class="row-name">${it.veg?'<span class="leaf" title="Meat-free" role="img" aria-label="Meat-free"></span>':""}${esc(it.name)}</span><span class="row-dots" aria-hidden="true"></span><span class="price">${rupee(it.price)}</span></div>
+    ${it.desc?`<p class="row-desc">${esc(it.desc)}</p>`:""}</div>
+  ${ctl(it.id)}</div>`;
+function renderBoard(focusTab){
+  const q = search.value.trim().toLowerCase(), mf = meatfree.checked, btns = [...tabs.children];
+  if (q){
+    btns.forEach(b => { b.setAttribute("aria-selected","false"); b.tabIndex = -1; }); btns[catIdx].tabIndex = 0;
+    const items = allItems.filter(i => (i.name+" "+i.desc+" "+i.catLabel).toLowerCase().includes(q) && (!mf || i.veg));
+    board.removeAttribute("aria-labelledby");
+    board.innerHTML = `<div class="board-head"><h3>Results</h3><p>${items.length} match${items.length===1?"":"es"} for “${esc(search.value.trim())}”</p></div>` +
+      (items.length ? items.map(i=>rowHTML(i,true)).join("") : `<p class="empty"><b>Nothing matches “${esc(search.value.trim())}”</b>Try “brisket”, “paneer” or “shake”${mf?", or turn off Meat-free only":""}.</p>`);
+    return;
+  }
+  const c = CATS[catIdx], items = c.items.filter(i => !mf || i.veg);
+  btns.forEach((b,j)=>{ b.setAttribute("aria-selected", j===catIdx); b.tabIndex = j===catIdx?0:-1; });
+  board.setAttribute("aria-labelledby","tab-"+c.id);
+  board.innerHTML = `<div class="board-head"><h3>${esc(c.label)}</h3>${c.note?`<p>${esc(c.note)}</p>`:""}</div>` +
+    (items.length ? items.map(i=>rowHTML(i,false)).join("") : `<p class="empty"><b>No meat-free ${esc(c.label.toLowerCase())}</b>Try Veggie burgers, Sandos or Coffee, or turn off Meat-free only.</p>`);
+  const tb = btns[catIdx]; tabs.scrollTo({left: tb.offsetLeft - 20, behavior: reduced?"auto":"smooth"});
+  if (focusTab) tb.focus({preventScroll:true});
+}
+function openCat(catId, itemId){
+  search.value = ""; $("#search-wrap").classList.remove("has");
+  if (itemId && meatfree.checked && !ITEMS[itemId].veg) meatfree.checked = false;
+  catIdx = CATS.findIndex(c=>c.id===catId); renderBoard();
+  const target = (itemId && document.getElementById("row-"+itemId)) || $("#menu");
+  target.scrollIntoView({block: itemId?"center":"start", behavior:reduced?"auto":"smooth"});
+  if (itemId && !reduced) target.animate([{background:"rgba(46,166,172,.28)"},{background:"transparent"}],{duration:1600});
+}
+let st; search.addEventListener("input", () => { $("#search-wrap").classList.toggle("has", !!search.value); clearTimeout(st); st = setTimeout(()=>renderBoard(),120); });
+$("#search-clear").addEventListener("click", () => { search.value=""; $("#search-wrap").classList.remove("has"); renderBoard(); search.focus(); });
+meatfree.addEventListener("change", () => renderBoard());
+renderBoard();
+
+/* ================= LOOKBOOK + LIGHTBOX ================= */
+const LOOK = [
+  ["ambience-interior.webp","The dining room","space","Dining room with concentric ceiling lights, teal booths, checkered tile tables and a burger mural"],
+  ["highlight-smash.webp","On the flat-top","kitchen","Beef patty being smashed onto the hot flat-top grill"],
+  ["ambience-wall.webp","The mirror wall","space","Wall with a glowing SMOKE sign, round convex mirrors and diner decals"],
+  ["smashed-cheeseburger.webp","OG Smash","food","OG Smash burger cut in half"],
+  ["reel-s04.webp","Soft launch day","moments","Soft launch day at Smokesmash Coimbatore"],
+  ["ambience-kitchen.webp","The open kitchen","kitchen","Open kitchen pass with a wavy black-and-white tile band and backlit menu boards"],
+  ["location-arrival.webp","Walking in","space","Guests arriving inside the dining room"],
+  ["brisket-and-mac-cheese.webp","Brisket plate","food","Smoked brisket plate with mac and cheese"],
+  ["highlight-brioche.webp","Fresh brioche","kitchen","Tray of fresh house-made brioche buns by the oven"],
+  ["award-stage.webp","Award night","moments","The team accepting the Times Hospitality Icons 2026 plaque"],
+  ["truffle-mushroom-swiss-burger.webp","Truffle Mushroom Swiss","food","Truffle Mushroom Swiss burger"],
+  ["highlight-coffee.webp","The espresso bar","kitchen","Barista tamping espresso at the coffee counter"],
+  ["reel-s01.webp","Hosting day","moments","A busy hosting day in the diner"],
+  ["ambience-storefront.webp","Out front at night","space","Storefront at night with English and Tamil illuminated signage"],
+  ["cold-coffee.webp","Cold coffee","food","Cold coffee in a tall glass"],
+  ["reel-s02.webp","Kitchen close-up","moments","Close-up of smash burgers and brisket in the kitchen"]
+];
+const LF = [["all","All"],["space","The space"],["kitchen","Kitchen"],["food","Food"],["moments","Moments"]];
+let lf = "all", lbSet = [], lbIdx = 0;
+$("#look-filters").innerHTML = LF.map(([v,l]) => `<button type="button" class="chip" data-lf="${v}" aria-pressed="${v==="all"}">${l} <span class="ct">${v==="all"?LOOK.length:LOOK.filter(x=>x[2]===v).length}</span></button>`).join("");
+function renderLook(){
+  document.querySelectorAll("[data-lf]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lf===lf));
+  lbSet = LOOK.filter(x => lf==="all" || x[2]===lf);
+  $("#look").innerHTML = lbSet.map(([f,c,,a],i) => `<button type="button" data-lb="${i}" aria-label="View photo: ${esc(c)}"><img src="${IMG+f}" alt="${esc(a)}" loading="lazy"><span class="cap">${esc(c)}</span><span class="zoom" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span></button>`).join("");
+}
+const lookEl = $("#look"), lookMore = $("#look-more");
+function paintMore(){ lookMore.hidden = !lookEl.classList.contains("collapsed") || lbSet.length <= 6;
+  lookMore.textContent = `Show all ${lbSet.length} photos`; lookMore.setAttribute("aria-expanded", !lookEl.classList.contains("collapsed")); }
+lookMore.addEventListener("click", () => { lookEl.classList.remove("collapsed"); paintMore(); const b = lookEl.children[6]; if (b) b.focus(); });
+$("#look-filters").addEventListener("click", e => { const b = e.target.closest("[data-lf]"); if (b){ lf = b.dataset.lf; lookEl.classList.add("collapsed"); renderLook(); paintMore(); } });
+renderLook(); paintMore();
+const lb = $("#lightbox");
+function showLB(i){ lbIdx = (i+lbSet.length)%lbSet.length; const [f,c,,a] = lbSet[lbIdx]; $("#lb-img").src = IMG+f; $("#lb-img").alt = a; $("#lb-cap").textContent = `${c} (${lbIdx+1} of ${lbSet.length})`; }
+$("#look").addEventListener("click", e => { const b = e.target.closest("[data-lb]"); if (!b) return; showLB(+b.dataset.lb); lb.showModal(); });
+$("#lb-prev").addEventListener("click", () => showLB(lbIdx-1));
+$("#lb-next").addEventListener("click", () => showLB(lbIdx+1));
+lb.addEventListener("keydown", e => { if (e.key==="ArrowLeft") showLB(lbIdx-1); if (e.key==="ArrowRight") showLB(lbIdx+1); });
+(() => { let x0=null; lb.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});
+  lb.addEventListener("touchend",e=>{ if(x0===null) return; const dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>50) showLB(lbIdx+(dx<0?1:-1)); x0=null; }); })();
+
+/* ================= RATING MENTIONS & REVIEWS ================= */
+const MENTIONS = [["Brisket",18],["Smash burgers",17],["Shakes",8],["Animal fries",4]];
+const maxM = Math.max(...MENTIONS.map(m=>m[1]));
+$("#mentions").insertAdjacentHTML("beforeend", MENTIONS.map(([l,n]) =>
+  `<div class="bar"><span>${l}</span><span class="tr" role="img" aria-label="${l}: mentioned in ${n} reviews"><i data-w="${Math.round(n/maxM*100)}"></i></span><span>${n}</span></div>`).join(""));
+const bars = [...document.querySelectorAll("#mentions i")];
+const fillBars = () => bars.forEach(b => b.style.width = b.dataset.w + "%");
+if (reduced || !("IntersectionObserver" in window)) fillBars();
+else { const io2 = new IntersectionObserver(es => { if (es.some(e=>e.isIntersecting)){ io2.disconnect(); fillBars(); } }, {threshold:.5}); io2.observe($("#mentions")); }
+
+const REVIEWS = [
+  {q:"Amazing smash burger I've ever had in Coimbatore. Great service too.", n:"Richard Dev", m:"Local Guide · ₹600–800", s:4, t:["burgers","service"]},
+  {q:"Found a new spot for some seriously juicy burgers and delicious beef brisket!", n:"Smita Mohan", m:"Local Guide", s:5, t:["burgers","brisket"],
+   r:"We're glad you enjoyed the burgers, brisket, ambience and the overall experience."},
+  {q:"Tried their Nalli Lamb Burger — this was honestly SO good!", n:"surya pb", m:"Local Guide · ₹800–1,000", s:5, t:["burgers"],
+   r:"We're really glad you loved the Nalli Lamb Burger and enjoyed the ambience."},
+  {q:"Well cooked brisket. Soft and tender meat.", n:"vishnu v nair", m:"Local Guide · Dine in", s:5, t:["brisket"]},
+  {q:"The smash burgers are a must try at this place indeed. The Animal fries were really good too!", n:"Christie Jerin Kumar R", m:"Local Guide · Dine in · ₹800–1,000", s:4, t:["burgers","fries"],
+   r:"Thank you for visiting us again and for the detailed feedback!"},
+  {q:"The burgers were delicious, freshly prepared and absolutely worth trying. Loved the ambience.", n:"Krishna S", m:"Local Guide · ₹1,200–1,400", s:4, t:["burgers","vibe"]},
+  {q:"Slow cooked up to 14 hours and their burgers were made in house.", n:"Madusudhanan Ashokkumar", m:"Local Guide · Dine in · ₹600–800", s:4, t:["brisket","burgers"]},
+  {q:"Neat and clean ambience with ample parking space (valet parking noted).", n:"Santhosh Kumar", m:"Local Guide · ₹1,000–1,200", s:4, t:["vibe","service"]}
+];
+const RF = [["all","All"],["5","5 stars"],["burgers","Burgers"],["brisket","Brisket"],["vibe","Vibe"],["reply","Owner replied"]];
+let rf = "all";
+const rMatch = (r,f) => f==="all" || (f==="5" ? r.s===5 : f==="reply" ? !!r.r : r.t.includes(f));
+$("#rev-filters").innerHTML = RF.map(([v,l]) => `<button type="button" class="chip" data-rf="${v}" aria-pressed="${v==="all"}">${l} <span class="ct">${REVIEWS.filter(r=>rMatch(r,v)).length}</span></button>`).join("");
+function renderReviews(){
+  document.querySelectorAll("[data-rf]").forEach(b => b.setAttribute("aria-pressed", b.dataset.rf===rf));
+  $("#quotes").innerHTML = REVIEWS.filter(r => rMatch(r,rf)).map(r =>
+    `<figure class="quote"><span class="s" aria-label="${r.s} out of 5 stars">${"★".repeat(r.s)}<span style="opacity:.3">${"★".repeat(5-r.s)}</span></span>
+      <blockquote>“${esc(r.q)}”</blockquote>
+      ${r.r?`<p class="reply"><b>Reply from Smokesmash</b>${esc(r.r)}</p>`:""}
+      <div class="tags">${r.t.map(t=>`<span>${t}</span>`).join("")}</div>
+      <figcaption><span class="av" aria-hidden="true">${esc(r.n.trim()[0].toUpperCase())}</span><span><b>${esc(r.n)}</b>${esc(r.m)}, Google review</span></figcaption></figure>`).join("");
+  $("#quotes").scrollLeft = 0;
+  if (revCar) { $("#rev-nav .dots").innerHTML = ""; revCar.build(); }
+}
+let revCar;
+$("#rev-filters").addEventListener("click", e => { const b = e.target.closest("[data-rf]"); if (b){ rf = b.dataset.rf; renderReviews(); } });
+renderReviews();
+revCar = carousel($("#quotes"), $("#rev-nav"));
+
+/* ================= 3-STEP DEMO RESERVATION (NO NAME / PHONE / SEND) ================= */
+const resBody = $("#res-body"), resBack = $("#res-back"), resProgText = $("#res-prog-text");
+const resDots = [...document.querySelectorAll(".res-dots i")];
+if (resBody && resBack && resProgText) {
+  const PARTY = ["1","2","3","4","5","6","7+"];
+  const OPEN_MINS = 12*60, LAST_MINS = 22*60;
+  const rState = {step:1, party:"2", dateIndex:0, timeMins:null};
+
+  function getDateList(){
+    const now = getIstNow();
+    const baseUtcNoon = Date.UTC(now.year, now.month - 1, now.day, 12, 0, 0);
+    const wk = new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",weekday:"short"});
+    const md = new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",day:"numeric",month:"short"});
+    const full = new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",weekday:"short",day:"numeric",month:"short",year:"numeric"});
+    const out = [];
+    for (let i=0; i<=14; i++){
+      const d = new Date(baseUtcNoon + i*86400000);
+      out.push({
+        i,
+        top: i===0 ? "Today" : (i===1 ? "Tomorrow" : wk.format(d)),
+        sub: md.format(d),
+        full: (i===0 ? "Today, " : (i===1 ? "Tomorrow, " : "")) + full.format(d)
+      });
+    }
+    return out;
+  }
+  const fmtTime = mins => {
+    const h24 = Math.floor(mins/60), m = mins%60;
+    return `${h24%12||12}:${String(m).padStart(2,"0")} ${h24>=12?"PM":"AM"}`;
+  };
+  function getSlots(idx){
+    const nowMins = getIstNow().mins, list = [];
+    for (let m = OPEN_MINS; m <= LAST_MINS; m += 30){
+      if (idx === 0 && m <= nowMins) continue;
+      list.push({m, label: fmtTime(m)});
+    }
+    return list;
+  }
+  function paintResChrome(){
+    resBack.disabled = rState.step === 1;
+    resProgText.textContent = rState.step <= 3 ? `Step ${rState.step} of 3` : "Demo complete";
+    resDots.forEach(dot => {
+      const n = +dot.dataset.dot;
+      dot.classList.toggle("on", rState.step === n);
+      dot.classList.toggle("done", rState.step > n);
+    });
+  }
+  function renderRes(focusSel){
+    paintResChrome();
+    const dates = getDateList(), curDate = dates[rState.dateIndex] || dates[0], slots = getSlots(curDate.i);
+    if (rState.timeMins !== null && !slots.some(s => s.m === rState.timeMins)) rState.timeMins = null;
+    resBody.classList.remove("entering"); void resBody.offsetWidth; resBody.classList.add("entering");
+
+    if (rState.step === 1){
+      const isLarge = rState.party === "7+";
+      resBody.innerHTML = `
+        <div><h3 class="res-step-title" tabindex="-1">How many guests?</h3><p class="res-sub">Choose your party size for 49, Nava India Rd.</p></div>
+        <div class="res-grid-party" role="group" aria-label="Party size">
+          ${PARTY.map(v => `<button type="button" class="res-chip" data-party="${v}" aria-pressed="${rState.party===v}">${v}<small>${v==="1"?"Guest":(v==="7+"?"Group":"Guests")}</small></button>`).join("")}
+        </div>
+        ${isLarge ? `<div class="res-box" role="status"><p>For groups of 7 or more, please call the restaurant directly.</p><div class="res-actions" style="justify-content:flex-start"><a class="btn btn--rust" href="tel:+916385294466">Call +91 63852 94466</a></div></div>`
+        : `<div class="res-actions"><button type="button" id="res-next-1" class="btn btn--rust">Continue →</button></div>`}`;
+      resBody.querySelectorAll("[data-party]").forEach(b => b.addEventListener("click", () => { rState.party = b.dataset.party; renderRes(`[data-party="${rState.party}"]`); }));
+      const n1 = resBody.querySelector("#res-next-1");
+      if (n1) n1.addEventListener("click", () => { rState.step = 2; renderRes(".res-step-title"); });
+    } else if (rState.step === 2){
+      if (rState.timeMins === null && slots.length) rState.timeMins = slots[0].m;
+      resBody.innerHTML = `
+        <div><h3 class="res-step-title" tabindex="-1">Pick a date &amp; time</h3><p class="res-sub">30-minute slots within 12:00 PM – 10:30 PM IST.</p></div>
+        <div>
+          <span class="res-label">Date (today to 14 days ahead)</span>
+          <div class="res-grid-dates" role="group" aria-label="Reservation date">
+            ${dates.map(d => `<button type="button" class="res-chip" data-date-idx="${d.i}" aria-pressed="${rState.dateIndex===d.i}">${esc(d.top)}<small>${esc(d.sub)}</small></button>`).join("")}
+          </div>
+        </div>
+        <div>
+          <span class="res-label">Time (Asia/Kolkata)</span>
+          ${slots.length ? `<div class="res-grid-times" role="group" aria-label="Reservation time">${slots.map(s => `<button type="button" class="res-chip" data-time-mins="${s.m}" aria-pressed="${rState.timeMins===s.m}">${esc(s.label)}</button>`).join("")}</div>`
+          : `<div class="res-box" role="status"><p>No remaining 30-minute slots today (hours: 12:00 PM – 10:30 PM IST). Please choose another date.</p></div>`}
+        </div>
+        <div class="res-actions"><button type="button" id="res-next-2" class="btn btn--rust" ${rState.timeMins===null?"disabled":""}>Review selection →</button></div>`;
+      resBody.querySelectorAll("[data-date-idx]").forEach(b => b.addEventListener("click", () => { rState.dateIndex = +b.dataset.dateIdx; rState.timeMins = null; renderRes(`[data-date-idx="${rState.dateIndex}"]`); }));
+      resBody.querySelectorAll("[data-time-mins]").forEach(b => b.addEventListener("click", () => { rState.timeMins = +b.dataset.timeMins; renderRes(`[data-time-mins="${rState.timeMins}"]`); }));
+      resBody.querySelector("#res-next-2").addEventListener("click", () => { if (rState.timeMins!==null){ rState.step=3; renderRes(".res-step-title"); } });
+    } else if (rState.step === 3){
+      const tStr = rState.timeMins !== null ? fmtTime(rState.timeMins) : "";
+      resBody.innerHTML = `
+        <div><h3 class="res-step-title" tabindex="-1">Review your choices</h3><p class="res-sub">Concept preview only — no personal contact info needed.</p></div>
+        <div class="res-summary">
+          <div class="res-row"><span>Party size</span><b>${esc(rState.party)} ${rState.party==="1"?"guest":"guests"}</b></div>
+          <div class="res-row"><span>Date</span><b>${esc(curDate.full)}</b></div>
+          <div class="res-row"><span>Time</span><b>${esc(tStr)} IST</b></div>
+          <div class="res-row"><span>Restaurant</span><b>Smokesmash · 49, Nava India Rd, Coimbatore</b></div>
+        </div>
+        <div class="res-actions"><button type="button" id="res-confirm" class="btn btn--rust">Complete demo</button></div>`;
+      resBody.querySelector("#res-confirm").addEventListener("click", () => { rState.step = 4; renderRes(".res-step-title"); });
+    } else {
+      const tStr = rState.timeMins !== null ? fmtTime(rState.timeMins) : "";
+      resBody.innerHTML = `
+        <div><h3 class="res-step-title" tabindex="-1">Demo only. No table has been booked.</h3><p class="res-sub">Nothing was saved or transmitted from this mockup.</p></div>
+        <div class="res-box" role="status">
+          <strong>Requested mockup: ${esc(rState.party)} ${rState.party==="1"?"guest":"guests"} · ${esc(curDate.full)} · ${esc(tStr)} IST</strong>
+          <p style="color:var(--fg-dim);font-size:.9rem">To actually reserve a table at Smokesmash Coimbatore, call +91 63852 94466 during 12:00 PM – 10:30 PM IST.</p>
+        </div>
+        <div class="res-actions">
+          <button type="button" id="res-reset" class="btn">Start over</button>
+          <a href="tel:+916385294466" class="btn btn--rust">Call to reserve</a>
+        </div>`;
+      resBody.querySelector("#res-reset").addEventListener("click", () => { rState.step=1; rState.party="2"; rState.dateIndex=0; rState.timeMins=null; renderRes(".res-step-title"); });
+    }
+    if (focusSel){ const el = resBody.querySelector(focusSel); if (el) el.focus({preventScroll:true}); }
+  }
+  resBack.addEventListener("click", () => { if (rState.step > 1){ rState.step -= 1; renderRes(".res-step-title"); } });
+  renderRes(null);
+}
+
+/* ================= CLICK-TO-LOAD GOOGLE MAP ================= */
+const loadMapBtn = $("#load-map-btn"), mapSlot = $("#map-slot");
+if (loadMapBtn && mapSlot) {
+  loadMapBtn.addEventListener("click", () => {
+    if (mapSlot.childElementCount) return;
+    const wrap = document.createElement("div"); wrap.className = "map-frame";
+    const iframe = document.createElement("iframe");
+    iframe.title = "Smokesmash Coimbatore on Google Maps";
+    iframe.src = "https://maps.google.com/maps?q=49,+Nava+India+Rd,+Avarampalayam,+Coimbatore,+Tamil+Nadu+641037&t=&z=16&ie=UTF8&iwloc=&output=embed";
+    iframe.loading = "lazy"; iframe.referrerPolicy = "no-referrer-when-downgrade";
+    wrap.appendChild(iframe); mapSlot.hidden = false; mapSlot.appendChild(wrap);
+    loadMapBtn.setAttribute("aria-expanded","true"); loadMapBtn.textContent = "Map loaded"; loadMapBtn.disabled = true;
+  });
+}
+
+/* ================= UNIFIED VIDEO COORDINATOR (ONE VIDEO IN MOTION AT A TIME) ================= */
+const allVideos = [...document.querySelectorAll("video[data-src]")];
+const ambientVideos = allVideos.filter(v => v.dataset.role === "ambient");
+const reelCards = [...document.querySelectorAll(".reel-card")];
+const storyVideo = document.querySelector('video[data-role="story"]');
+const finePointer = matchMedia("(hover:hover) and (pointer:fine)");
+const visibleRatios = new Map();
+let activeVideo = null;
+let ambientCycle = 0;
+
+function ensureSrc(v){
+  if (v && !v.getAttribute("src") && v.dataset.src){
+    v.setAttribute("src", v.dataset.src);
+    v.load();
+  }
+}
+function updateReelUI(v, playing){
+  const card = v.closest(".reel-card"); if (!card) return;
+  const st = card.querySelector(".reel-state"); if (st) st.textContent = playing ? "Playing" : "Paused";
+}
+function pauseSingleVideo(v, resetTime){
+  if (!v) return;
+  v.pause(); v.classList.remove("is-playing");
+  if (resetTime) try { v.currentTime = 0; } catch(e){}
+  updateReelUI(v, false);
+  if (activeVideo === v) activeVideo = null;
+}
+function playExclusive(v){
+  if (!v) return;
+  const card = v.closest(".reel-card");
+  if (card && card.classList.contains("is-missing")) return;
+  ensureSrc(v);
+  allVideos.forEach(o => {
+    if (o !== v) pauseSingleVideo(o, finePointer.matches && o.dataset.role === "reel");
+  });
+  activeVideo = v;
+  const p = v.play();
+  if (p && p.then){
+    p.then(() => {
+      if (activeVideo !== v){ v.pause(); return; }
+      v.classList.add("is-playing"); updateReelUI(v, true);
+    }).catch(() => {
+      if (card && (v.error || v.networkState === HTMLMediaElement.NETWORK_NO_SOURCE)) card.classList.add("is-missing");
+      pauseSingleVideo(v, false);
+    });
+  } else {
+    v.classList.add("is-playing"); updateReelUI(v, true);
+  }
+}
+const isUserVideoActive = () => activeVideo && !activeVideo.paused && (activeVideo === storyVideo || activeVideo.dataset.role === "reel");
+
+function syncAmbientPlayback(){
+  if (reduced || isUserVideoActive()) return;
+  const vis = ambientVideos.filter(v => (visibleRatios.get(v) || 0) >= 0.35);
+  if (!vis.length){ ambientVideos.forEach(v => pauseSingleVideo(v, false)); return; }
+  // Prefer the currently open desktop USP panel video if visible, or location-arrival if visible
+  const activeUspVideo = wide.matches ? vis.find(v => v.dataset.uspIdx !== undefined && +v.dataset.uspIdx === activeUsp) : null;
+  const chosen = activeUspVideo || vis[ambientCycle % vis.length];
+  if (chosen && activeVideo !== chosen) playExclusive(chosen);
+}
+setInterval(() => {
+  if (reduced || isUserVideoActive()) return;
+  const vis = ambientVideos.filter(v => (visibleRatios.get(v) || 0) >= 0.35);
+  if (vis.length > 1 && !(wide.matches && vis.some(v => v.dataset.uspIdx !== undefined && +v.dataset.uspIdx === activeUsp))){
+    ambientCycle = (ambientCycle + 1) % vis.length; syncAmbientPlayback();
+  }
+}, 3600);
+
+if (storyVideo){
+  storyVideo.addEventListener("play", () => { ensureSrc(storyVideo); allVideos.forEach(o => { if (o !== storyVideo) pauseSingleVideo(o, false); }); activeVideo = storyVideo; });
+  storyVideo.addEventListener("pause", () => { if (activeVideo === storyVideo) activeVideo = null; syncAmbientPlayback(); });
+  storyVideo.addEventListener("ended", () => { if (activeVideo === storyVideo) activeVideo = null; syncAmbientPlayback(); });
+}
+
+reelCards.forEach(card => {
+  const v = card.querySelector(".reel-video"), tog = card.querySelector(".reel-toggle"), snd = card.querySelector(".reel-sound");
+  v.addEventListener("error", () => { card.classList.add("is-missing"); pauseSingleVideo(v, false); });
+  card.addEventListener("mouseenter", () => { if (finePointer.matches && !reduced) playExclusive(v); });
+  card.addEventListener("mouseleave", () => { if (finePointer.matches){ pauseSingleVideo(v, true); syncAmbientPlayback(); } });
+  card.addEventListener("focusin", () => { if (finePointer.matches && !reduced) playExclusive(v); });
+  card.addEventListener("focusout", e => { if (finePointer.matches && !card.contains(e.relatedTarget)){ pauseSingleVideo(v, true); syncAmbientPlayback(); } });
+  tog.addEventListener("click", () => { if (card.classList.contains("is-missing")) return; if (v.paused) playExclusive(v); else { pauseSingleVideo(v, false); syncAmbientPlayback(); } });
+  snd.addEventListener("click", e => { e.stopPropagation(); v.muted = !v.muted; snd.textContent = v.muted ? "Unmute" : "Mute"; snd.setAttribute("aria-label", v.muted ? "Unmute reel" : "Mute reel"); });
+});
+
+if ("IntersectionObserver" in window && allVideos.length){
+  const loadObs = new IntersectionObserver((es, obs) => {
+    es.forEach(e => { if (e.isIntersecting){ ensureSrc(e.target); obs.unobserve(e.target); } });
+  }, {rootMargin:"320px 0px"});
+  allVideos.forEach(v => loadObs.observe(v));
+
+  const playObs = new IntersectionObserver(es => {
+    es.forEach(e => {
+      visibleRatios.set(e.target, e.intersectionRatio);
+      if (!e.isIntersecting || e.intersectionRatio < 0.15){ if (!e.target.paused) pauseSingleVideo(e.target, false); }
+    });
+    if (!finePointer.matches && !reduced){
+      let bestReel = null, bestRatio = 0.5;
+      reelCards.forEach(card => {
+        if (card.classList.contains("is-missing")) return;
+        const v = card.querySelector(".reel-video"), r = visibleRatios.get(v) || 0;
+        if (r > bestRatio){ bestRatio = r; bestReel = v; }
+      });
+      if (bestReel && activeVideo !== storyVideo){ playExclusive(bestReel); return; }
+    }
+    syncAmbientPlayback();
+  }, {threshold:[0, .15, .35, .5, .75, 1]});
+  allVideos.forEach(v => playObs.observe(v));
+}
+
+reducedMQ.addEventListener("change", () => {
+  reduced = reducedMQ.matches;
+  if (reduced) allVideos.forEach(v => { if (v !== storyVideo) pauseSingleVideo(v, false); });
+  else syncAmbientPlayback();
+});
+
+paintTray(false);
+})();
+</script>
+</body>
+</html>
